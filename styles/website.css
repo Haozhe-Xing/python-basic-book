@@ -727,3 +727,18 @@ dialog.diagram-reader {
   height: auto;
   cursor: zoom-out;
 }
+
+/* Keep the first exercise and its next step together on narrow screens. */
+.content .first-lesson a:any-link {
+  display: inline-block;
+  background: #294fc4;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.content .first-lesson a:any-link:hover { background: #1d3997; }
+.first-lesson a:focus-visible, summary:focus-visible {
+  outline: 3px solid #184baf;
+  outline-offset: 3px;
+}

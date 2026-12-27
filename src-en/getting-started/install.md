@@ -1,6 +1,8 @@
 # 0. Set up Python and VS Code
 
-Use **Python 3.10 or later** for the examples, including the type hints in Chapter 16C. You can try the next chapter in a browser with a Python runner. A local setup becomes useful when you want to keep several files together or open a drawing window. Our test for a working setup is simple. Save a file, run it twice and see your change on the second run.
+To change the ticket count, skip straight to [Chapter 1](hello-python.md) and use a Python runner in your browser.
+
+Use **Python 3.10 or later** for the examples, including the type hints in Chapter 16C. A local setup becomes useful when you want to keep several files together or open a drawing window. Our test for a working setup is simple. Save a file, run it twice and see your change on the second run.
 
 ## 0.1 Meet the three tools
 

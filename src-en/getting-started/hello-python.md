@@ -1,6 +1,29 @@
 # 1. Hello, Python!
 
-A sign painter gets paid by the line. How many lines will these three calls to `print` put on the sign? Predict the spaces and punctuation too.
+The Ferris wheel has 20 seats. Someone just bought ticket number 18. How many seats should the sign show now?
+
+Open a Python 3 runner in your browser, or create `sign.py` and run it as in [Chapter 0](install.md). Run these two lines once. Change both copies of `17` to `18` and run them again. If you only have this book, write the two sets of results on paper.
+
+```python
+print("20 - 17")
+print(20 - 17)
+```
+
+<details>
+<summary>Compare the two runs</summary>
+
+| | First run | After the change |
+|---|---|---|
+| First line | `20 - 17` | `20 - 18` |
+| Second line | `3` | `2` |
+
+The first line shows the text between the quotes. The second line does the subtraction. Keep just the second line if the sign only needs the number of seats left.
+
+</details>
+
+## 1.1 From code to output
+
+Now write a welcome sign. Run the first line, then replace the greeting with your own. Which of the next two lines does the addition?
 
 ```python
 print("Welcome", "to the park!")
@@ -8,9 +31,7 @@ print("Ride", 2 + 3)
 print("2 + 3")
 ```
 
-## 1.1 From code to output
-
-Paste the code into a Python 3 runner in your browser, or save it as `sign.py` and run `python sign.py` as in [Chapter 0](install.md). Here is what the painter sees.
+With the original greeting, the sign reads
 
 ```text
 Welcome to the park!

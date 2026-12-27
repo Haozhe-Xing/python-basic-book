@@ -51,6 +51,14 @@ def run(code, replies=(), **bindings):
 
 
 class ReaderExamples(unittest.TestCase):
+    def test_opening_ticket_count(self):
+        for lang in ("zh", "en"):
+            for page in ("README", "getting-started/hello-python"):
+                with self.subTest(lang=lang, page=page):
+                    code = example(page, 'print("20 - 17")', lang)
+                    self.assertEqual(run(code)[1], "20 - 17\n3\n")
+                    self.assertEqual(run(code.replace("17", "18"))[1], "20 - 18\n2\n")
+
     def test_chapter_index(self):
         chapters = re.findall(r"\[第(\d+[ABC]?)章 [^\]]+\]\(([^)]+)\.md\)", chapter("SUMMARY").read_text())
         self.assertEqual(len(chapters), 30)

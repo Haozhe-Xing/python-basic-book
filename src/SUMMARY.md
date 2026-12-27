@@ -1,10 +1,10 @@
 # Summary
 
-[开篇导言：Python 能做什么，为什么学它](README.md)
+[Python 能做什么？](README.md)
 
 ---
 
-# 准备出发（开胃）
+# 开始写程序
 
 - [第0章 安装开发环境：Python + VS Code（Windows / Mac 分讲）](getting-started/install.md)
 - [第1章 你好，Python！](getting-started/hello-python.md)

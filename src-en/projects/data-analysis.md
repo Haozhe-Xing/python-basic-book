@@ -122,7 +122,7 @@ Four scores are above the mean. That observation says nothing about why anyone r
 
 ## Practice
 
-1. Compute the median of the six scores. Then replace the lowest score with 4. What changes more, the mean or the median?
-2. Read a CSV with columns `id,score` and feed it to `report`. Reject duplicate IDs instead of silently replacing a row. Use [Chapter 16B](../functions/files-data.md) for the file-handling pattern.
+1. **An extreme score.** Compute the median of `[92, 85, 64, 96, 78, 88]`. Then replace the lowest score with 4. What changes more, the mean or the median?
+2. **Reject duplicate IDs.** Read a nonempty CSV with columns `id,score` and feed it to `report`. Each row should have an ID and an integer score from 0 to 100. Reject duplicate IDs instead of silently replacing a row. Use [Chapter 16B](../functions/files-data.md) for the file-handling pattern.
 
 [Check the median and CSV loader](../appendices/appendix-e.md#chapter-24)

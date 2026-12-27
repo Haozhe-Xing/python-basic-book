@@ -48,7 +48,7 @@ When you're stuck, explain *each line* aloud to a friend or a rubber duck. "I st
 
 ## Practice
 
-1. A loop meant to print 1 through 5 uses `range(1, 5)`. Write the shortest trace that shows what went wrong, then fix the stop value.
-2. A program averages two scores with `a + b / 2`. Find inputs where this accidentally works and where it fails. Add an assertion for each.
+1. **A missing endpoint.** A loop meant to print 1 through 5 uses `range(1, 5)`. Write the shortest trace that shows what went wrong, then fix the stop value.
+2. **A misleading test.** A program averages two scores with `a + b / 2`. Find inputs where this accidentally works and where it fails. Add an assertion for each.
 
 [Read the debugging notes](../appendices/appendix-e.md#chapter-9)

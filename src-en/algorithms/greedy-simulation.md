@@ -75,7 +75,7 @@ For `a##b` the states are `a`, empty, empty and `b`. Each event takes amortized 
 
 ## Practice
 
-1. Construct three shows for which earliest start selects only one while earliest finish selects two. Verify that touching endpoints are allowed.
-2. Write a simulation of a park with arrivals and departures given by `[3, -1, 5, -4]`. Find the final and peak occupancy. Reject an event that would make occupancy negative.
+1. **Schedule shows.** Construct three shows for which earliest start selects only one while earliest finish selects two. Verify that touching endpoints are allowed.
+2. **Track occupancy.** Write a simulation of a park with arrivals and departures given by `[3, -1, 5, -4]`. Find the final and peak occupancy. Reject an event that would make occupancy negative.
 
 [Review the schedule and simulation](../appendices/appendix-e.md#chapter-22)

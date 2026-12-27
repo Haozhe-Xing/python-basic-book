@@ -74,7 +74,9 @@
     status.className = "code-copy-status";
     status.setAttribute("aria-live", "polite");
     status.setAttribute("aria-atomic", "true");
-    pre.style.position = "relative";
+    // Use a single localized copy control, with the same fallback on file://.
+    var builtIn = pre.querySelector(".clip-button");
+    if (builtIn) builtIn.remove();
     pre.appendChild(button);
     pre.appendChild(status);
 
@@ -118,9 +120,13 @@
     document.querySelectorAll("pre").forEach(function (pre) {
       var cls = pre.className || "";
       var code = pre.querySelector('code[class*="language-"]');
-      var lang = "text";
+      var lang = labelFor("文本", "Text");
       var languageMatch = cls.match(/language-([\w-]+)/i) || (code && code.className.match(/language-([\w-]+)/i));
-      if (languageMatch) lang = languageMatch[1].toUpperCase();
+      if (languageMatch) {
+        var name = languageMatch[1].toLowerCase();
+        if (name === "python") lang = "Python";
+        else if (name !== "text") lang = name.toUpperCase();
+      }
       pre.setAttribute("data-lang", lang);
       addCopyButton(pre);
     });

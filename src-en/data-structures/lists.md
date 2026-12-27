@@ -67,7 +67,7 @@ for position, name in enumerate(absent, start=1):
 
 ## Practice
 
-1. Given `[12, 7, 12, 5]`, remove the first 12, save the final value as `last` and insert 9 at position 1. Predict each intermediate list.
-2. Produce a list of passing scores (at least 60) while keeping the original list unchanged. Test two consecutive failures and an empty list.
+1. **Trace a list.** Given `[12, 7, 12, 5]`, remove the first 12, remove the last item and store it as `last` and insert 9 at position 1. Predict each intermediate list.
+2. **Keep the originals.** Produce a list of passing scores (at least 60) while keeping the original list unchanged. Test two consecutive failures and an empty list.
 
 [Check the list edits](../appendices/appendix-e.md#chapter-10)

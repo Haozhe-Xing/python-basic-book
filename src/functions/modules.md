@@ -348,63 +348,46 @@ print(lucky_draw(today_guests))
 
 ---
 
-
 ## 随堂练习
 
-### 加练 16.A · 随机抽奖 🟢
+1. **圆的周长**　用 `math` 计算半径为 5 的圆的周长，保留两位小数。
+2. **重现抽奖结果**　从 1 到 10 中抽出三个不同的游客编号，使同一环境下能重复这次抽取。如何检查没有重复编号？
 
-用 `random` 从名单里随机抽出一名幸运游客。
+[核对两道题的解法](../appendices/appendix-e.md#第16章模块与标准库)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-16a--随机抽奖-">用 <code>random</code> 从名单里随机抽出一名幸运游客。</summary>
 
 `import random`，然后 `random.choice(names)`。模块像现成工具箱。
 
 </details>
 
----
-
-### 加练 16.B · 圆形面积 🟢
-
-用 `math.pi` 计算半径为 3 的圆面积。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-16b--圆形面积-">用 <code>math.pi</code> 计算半径为 3 的圆面积。</summary>
 
 `import math`，面积 `math.pi * 3 ** 2`。保留小数可用 f-string 格式符。
 
 </details>
 
----
-
-### 加练 16.C · 导入方式选择 🟡
-
-为什么 `import math` 比 `from math import *` 更适合初学者？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-16c--导入方式选择-">为什么 <code>import math</code> 比 <code>from math import *</code> 更适合初学者？</summary>
 
 `math.sqrt` 前缀清楚，不容易名字冲突；星号导入会倒入太多名字，出错难查。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 16.1 — 用 math 算球体积** 🟢 Easy
+### 选做 16.1 · 用 math 算球体积 {#problem-16-1}
 
 球体积公式 `V = 4/3 · π · r³`。写代码用 `math.pi` 计算半径 `r = 7` 的球体积，四舍五入到两位小数打印。
 
 **输出示例** `约 1436.76`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `import math` 后直接用 `math.pi`，幂运算用 `** 3`，最后 `round(..., 2)` 收两位小数。
 
@@ -422,9 +405,7 @@ print("约", round(volume, 2))
 
 </details>
 
----
-
-**Problem 16.2 — 用 random 模拟掷骰子** 🟡 Medium
+### 选做 16.2 · 用 random 模拟掷骰子 {#problem-16-2}
 
 写一个函数 `roll_dice()`，用 `random.randint(1, 6)` 返回一次掷骰子的点数。连续调用 5 次并打印。
 
@@ -438,7 +419,7 @@ print("约", round(volume, 2))
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `randint(1, 6)` 给出闭区间 `[1, 6]` 的随机整数；循环调用 5 次即可。
 
@@ -458,9 +439,7 @@ for _ in range(5):
 
 </details>
 
----
-
-**Problem 16.3 — from 导入与别名** 🟡 Medium
+### 选做 16.3 · from 导入与别名 {#problem-16-3}
 
 用 `from math import sqrt as s` 把 `sqrt` 别名为 `s`，再计算 `s(144)`、`s(225)` 并打印。体会"挑着导入 + 缩写"的组合用法。
 
@@ -471,7 +450,7 @@ for _ in range(5):
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `from math import sqrt as s` 既"挑着导入"又"起别名"，之后直接用 `s(...)`。
 
@@ -488,9 +467,7 @@ print(s(225))     # 15.0
 
 </details>
 
----
-
-**Problem 16.4 — 把函数拆成双文件模块** 🟡 Medium
+### 选做 16.4 · 把函数拆成双文件模块 {#problem-16-4}
 
 在同一个文件夹中创建 `helpers.py` 和 `main.py`。`helpers.py` 的顶层先打印 `helpers.py 已加载`，再定义函数 `double(number)`；`main.py` 导入 `helpers`，在自己的 `main()` 中打印 `double(21)` 的结果，并用 `if __name__ == "__main__":` 启动入口。最后执行 `uv run main.py`。
 
@@ -501,7 +478,7 @@ helpers.py 已加载
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **`helpers.py`：**
 
@@ -536,9 +513,7 @@ if __name__ == "__main__":
 
 </details>
 
----
-
-**Problem 16.5 — 🏆 Challenge：闭园幸运抽奖** 🏆 Challenge
+### 选做 16.5 · 闭园幸运抽奖 {#problem-16-5}
 
 写一个函数 `closing_lottery(guests, prizes)`，从 `guests` 随机抽一位幸运游客、从 `prizes` 随机抽一份奖品，返回形如 `"🎉 幸运游客 小明 获得 发光头箍"` 的字符串。要求：若 `guests` 为空，返回 `"今日无游客"`；若 `prizes` 为空，返回 `"今日无奖品"`；用 `random.choice` 实现。用 `closing_lottery(["小明","小红","阿强"], ["棉花糖","不限次通行证"])` 测试。
 
@@ -548,7 +523,7 @@ if __name__ == "__main__":
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 两个候选列表都先判空，再用两次 `random.choice` 分别抽游客和奖品，拼成字符串返回。
 

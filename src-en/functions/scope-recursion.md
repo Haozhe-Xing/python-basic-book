@@ -61,7 +61,7 @@ The Fibonacci sequence starts with 0 and 1. Each later value adds the previous t
 
 ## Practice
 
-1. Change `register` so that it returns a roster with Bo added while preserving the caller's list.
-2. Write a recursive function that surrounds a star with `n` pairs of parentheses. Trace the returns for `n = 2` and give a base case.
+1. **Copy the roster.** Change `register` so that it returns a roster with Bo added while preserving the caller's list.
+2. **Nested parentheses.** Write a recursive function that surrounds a star with `n` pairs of parentheses. Trace the returns for `n = 2` and give a base case.
 
 [Compare the returning values](../appendices/appendix-e.md#chapter-15)

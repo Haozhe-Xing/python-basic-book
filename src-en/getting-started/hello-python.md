@@ -1,8 +1,10 @@
 # 1. Hello, Python!
 
+## 1.0 Change a number
+
 The Ferris wheel has 20 seats. Someone just bought ticket number 18. How many seats should the sign show now?
 
-Open a Python 3 runner in your browser, or create `sign.py` and run it as in [Chapter 0](install.md). Run these two lines once. Change both copies of `17` to `18` and run them again. If you only have this book, write the two sets of results on paper.
+Select **Run** to see the first result. Select **Edit**, change both `17`s to `18` and run the code again. **Reset** restores the original example. If you opened a local copy without a Run button, save the two lines in `sign.py` and run the file as in [Chapter 0](install.md).
 
 ```python
 print("20 - 17")
@@ -45,7 +47,7 @@ Replace the first line with `print("Welcome", "to the park!", sep=" / ")`. The n
 
 ## 1.2 Draw a square
 
-On a local computer with a graphical desktop and Tk support, create `square.py`. Naming your file `turtle.py` can hide the library we want to use. Browser runners often cannot open a graphics window. You can still trace the pen on graph paper.
+On a local computer with a graphical desktop and Tk support, create `square.py`. Naming your file `turtle.py` can hide the library we want to use. The reader cannot open a turtle window. You can still trace the pen on graph paper.
 
 ```python
 import turtle
@@ -66,7 +68,7 @@ Place a pencil at the orange dot, facing right. After two sides the pen has move
 
 If you move `pen.left(90)` all the way to the left margin, the turtle walks four times in a straight line before turning once. **Indentation changes what repeats.** We'll explore the loop in [Chapter 8](../control-flow/for-loops.md).
 
-## 1.3 Design a new sign
+## 1.3 Trace a triangle {#13-design-a-new-sign}
 
 To draw a regular polygon, turn a total of 360 degrees over one circuit. A triangle needs three turns of 120 degrees each. That is the angle you turn **from your current direction**. A triangle's inside angle is 60 degrees. Try tracing both choices with a pencil.
 
@@ -74,7 +76,7 @@ If Python points to a line with `SyntaxError`, compare the quotes and parenthese
 
 ## Practice
 
-1. Print `Gate-3-Open` with three separate arguments to `print`. Which part of the call controls the dashes?
-2. Change the square into a regular hexagon with sides of 50 steps. Predict the heading after three sides and after six.
+1. **Separators.** Print `Gate-3-Open` with three separate arguments to `print`. Which part of the call controls the dashes?
+2. **Turning angles.** Change the square into a regular hexagon with sides of 50 steps. Start facing right and turn after each side. Which way do you face just after the third turn? What about the sixth? You can trace the turns on paper.
 
 [See the sign and drawing solutions](../appendices/appendix-e.md#chapter-1)

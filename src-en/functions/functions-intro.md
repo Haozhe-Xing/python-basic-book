@@ -60,7 +60,7 @@ The awards are 8, 20 and 14. The loop adds them to get 42. If you capped before 
 
 ## Practice
 
-1. Write `minutes(hours, extra=0)`. Check `minutes(2)` and `minutes(2, 15)` without printing inside the function.
-2. Write a function that adds awards for a whole list of games. Reuse `award`. An empty list should give zero. Show why a cap on the whole day gives a different result.
+1. **A default value.** Write `minutes(hours, extra=0)`. Check `minutes(2)` and `minutes(2, 15)` without printing inside the function.
+2. **A cap per game.** Write a function that adds awards for a whole list of games. Reuse `award`, which doubles birthday points before applying a 20-point limit per game. An empty list should give zero. Show why a cap on the whole day gives a different result.
 
 [Read the function solutions](../appendices/appendix-e.md#chapter-14)

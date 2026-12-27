@@ -260,56 +260,39 @@ print(f"优秀吗？{is_excellent}")
 
 ---
 
-
 ## 随堂练习
 
-### 加练 4.A · 奇偶检票 🟢
+1. **拆分时间**　把 3725 秒换成时、分、秒，只用整除和取余。再把结果换回秒数，检查是否仍是 3725。
+2. **入选条件**　两轮成绩都至少 60 分，**或者**两轮总分至少 150 分，就能入选。写出布尔表达式，依次测试 `(60, 60)`、`(59, 91)` 和 `(59, 90)`。
 
-写一个表达式判断 `x` 是否为偶数。
+[核对两道题的解法](../appendices/appendix-e.md#第4章运算符与表达式)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-4a--奇偶检票-">用 <code>x % 2 == 0</code> 判断偶数时，0、−2、−3 的结果分别是什么？</summary>
 
-`x % 2 == 0`。`%` 是取余，能被 2 整除就说明余数是 0。
+依次为 `True`、`True`、`False`。0 和 −2 都能被 2 整除，−3 除以 2 的余数是 1。
 
 </details>
 
----
-
-### 加练 4.B · 满减判断 🟢
-
-订单金额 `price` 满 50 且用户是会员 `is_member` 时打折。写出布尔表达式。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-4b--满减判断-">订单金额 <code>price</code> 满 50 且用户是会员 <code>is_member</code> 时打折。写出布尔表达式。</summary>
 
 `price >= 50 and is_member`。两个条件都成立才打折，所以用 `and`。
 
 </details>
 
----
-
-### 加练 4.C · 优先级加括号 🟡
-
-表达式 `3 + 2 * 4 > 10 and not False` 的结果是什么？建议加括号说明计算顺序。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-4c--优先级加括号-">表达式 <code>3 + 2 * 4 &gt; 10 and not False</code> 的结果是什么？建议加括号说明计算顺序。</summary>
 
 先乘法：`3 + 8 = 11`；`11 > 10` 为 True；`not False` 为 True；最后 `True and True` 为 True。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 4.1 — 奇偶判断器** 🟢 Easy
+### 选做 4.1 · 奇偶判断器 {#problem-4-1}
 
 用 `%` 写一个表达式，判断变量 `n` 是偶数还是奇数，打印 `True`（偶）或 `False`（奇）。测试 `n = 7`。
 
@@ -320,7 +303,7 @@ n = 7
 **输出示例** `False`（7 是奇数）
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 偶数能被 2 整除，即余数为 0；所以 `n % 2 == 0` 为真表示偶数。
 
@@ -335,9 +318,7 @@ print(n % 2 == 0)    # 7 % 2 = 1 ≠ 0 → False（奇数）
 
 </details>
 
----
-
-**Problem 4.2 — 成绩区间判断** 🟢 Easy
+### 选做 4.2 · 成绩区间判断 {#problem-4-2}
 
 变量 `score = 78`，用比较运算打印：是否"及格"（≥60）且"未达优秀"（<90）。
 
@@ -348,7 +329,7 @@ score = 78
 **输出示例** `True`（既不不及格，也还没到优秀）
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用 `and` 把两个比较连起来：及格 且 未达优秀。
 
@@ -363,9 +344,7 @@ print(score >= 60 and score < 90)   # True and True → True
 
 </details>
 
----
-
-**Problem 4.3 — 闰年探测器** 🟡 Medium
+### 选做 4.3 · 闰年探测器 {#problem-4-3}
 
 写一个表达式判断 `year` 是否为闰年（用本章完整公式）。测试 `year = 1900`（应为 False）和 `year = 2000`（应为 True）。
 
@@ -376,7 +355,7 @@ year = 1900
 **输出示例** `False`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 套用 `(能被4整除且不能被100整除) 或 能被400整除`。
 
@@ -396,9 +375,7 @@ print(is_leap)    # 2000%400 == 0 → True
 
 </details>
 
----
-
-**Problem 4.4 — 门禁逻辑（挑战）** 🏆 Challenge
+### 选做 4.4 · 门禁逻辑（挑战） {#problem-4-4}
 
 游乐场门禁规则：游客须满足 **（年龄 ≥ 12 且 已购票）** 或 **（是工作人员）** 才能进。设 `age=15`、`has_ticket=True`、`is_staff=False`，用 `and`/`or`/`not` 写出表达式并打印能否进入。再思考：若某人 `age=10, has_ticket=True, is_staff=False`，结果应是什么？为什么？
 
@@ -411,7 +388,7 @@ is_staff = False
 **输出示例** `True`（年龄够且购票 → 可进）
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 把规则逐字翻译：`(年龄≥12 且 已购票) 或 是工作人员`。
 

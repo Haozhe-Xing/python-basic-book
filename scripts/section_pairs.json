@@ -14,6 +14,7 @@
     ["随堂练习", "practice"]
   ],
   "getting-started/hello-python.html": [
+    ["10-在线环境跑起来等不及走这条", "10-change-a-number"],
     ["11-你的第一行代码print", "11-from-code-to-output"],
     ["12-海龟画图画出第一幅画", "12-draw-a-square"],
     ["13-让画活起来再试几个图形", "13-design-a-new-sign"],

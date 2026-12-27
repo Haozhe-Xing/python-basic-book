@@ -87,7 +87,7 @@ The short function after `key=` selects the score. Bo leads. Ava stays ahead of 
 
 ## Practice
 
-1. Trace the **first** pass of each method on `[3, 1, 4, 2]`. Mark the part whose order you can justify.
-2. Label two equal cards 2A and 2B, then put a 1 behind them. Show how selection sort reverses the two cards. How does insertion sort handle them?
+1. **One pass.** Trace the **first** pass of each method on `[3, 1, 4, 2]`. Mark the part whose order you can justify.
+2. **Ties and stability.** Label two equal cards 2A and 2B, then put a 1 behind them. Show how selection sort reverses the two cards. How does insertion sort handle them?
 
 [Compare the card movements](../appendices/appendix-e.md#chapter-19)

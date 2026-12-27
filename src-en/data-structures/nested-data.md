@@ -78,7 +78,7 @@ JSON is a text format. Notice how Python's `True` becomes `true` in the message.
 
 ## Practice
 
-1. Count total visits in the first example before and after the update. Count repeated rides as separate visits.
-2. Group products `[("pen", 2), ("map", 1), ("pen", 3)]` into a dictionary of lists, then print a total for each product.
+1. **Count visits.** A7 has ridden `["maze", "boat"]` and B2 has no rides yet. Add `"wheel"` to B2’s list. Count total rides before and after this change. Count repeated rides as separate visits.
+2. **Group by product.** Group products `[("pen", 2), ("map", 1), ("pen", 3)]` into a dictionary of lists, then print a total for each product.
 
 [Follow the nested solutions](../appendices/appendix-e.md#chapter-13)

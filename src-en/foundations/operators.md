@@ -62,7 +62,7 @@ print(leap)
 
 ## Practice
 
-1. Convert 3,725 seconds to hours, minutes and seconds with integer division and remainder. Verify the answer by rebuilding the original number.
-2. Admission requires a score of at least 60 in each of two rounds **or** a combined score of at least 150. Write a Boolean expression. Try (60, 60), (59, 91) and (59, 90).
+1. **Split a duration.** Convert 3,725 seconds to hours, minutes and seconds with integer division and remainder. Verify the answer by rebuilding the original number.
+2. **Admission rules.** Admission requires a score of at least 60 in each of two rounds **or** a combined score of at least 150. Write a Boolean expression. Try (60, 60), (59, 91) and (59, 90).
 
 [Check the results](../appendices/appendix-e.md#chapter-4)

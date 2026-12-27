@@ -313,56 +313,39 @@ champion()
 
 ---
 
-
 ## 随堂练习
 
-### 加练 12.A · 电话簿 🟢
+1. **字母计数**　统计 `"banana"` 中每个字母出现的次数，按字母顺序逐行打印字母和次数。
+2. **区分零和缺失**　服务台的记录是 `{"A": 0, "B": 4}`。输入已登记的编号，显示实际次数。未登记的编号显示 `unregistered`。为什么 `if records.get(key)` 会误判 A？
 
-创建字典保存 `小明 -> 123`、`小红 -> 456`，查小红电话。
+[核对两道题的解法](../appendices/appendix-e.md#第12章字典-dict)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-12a--电话簿-">创建字典保存 <code>小明 -&gt; 123</code>、<code>小红 -&gt; 456</code>，查小红电话。</summary>
 
 `phone = {"小明": "123", "小红": "456"}`，查 `phone["小红"]`。
 
 </details>
 
----
-
-### 加练 12.B · 安全查分 🟢
-
-查一个可能不存在的学生成绩，如果没有就返回 0。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-12b--安全查分-">一份成绩表把 0 分也视为已登记。怎样分别显示 0 和“缺考”？</summary>
 
-用 `scores.get(name, 0)`，比 `scores[name]` 更安全，不存在不会抛 `KeyError`。
+`scores.get(name, "缺考")` 只在键缺失时返回“缺考”。如果还需要区分未知姓名和缺考，须另存名单。
 
 </details>
 
----
-
-### 加练 12.C · 词频统计 🟡
-
-统计字符串 `banana` 中每个字母出现次数。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-12c--词频统计-">要让 <code>"BaNaNa"</code> 中的大小写字母合并计数，应在统计前还是统计后转成小写？</summary>
 
-遍历字符，用字典：`count[ch] = count.get(ch, 0) + 1`。结果 b:1, a:3, n:2。
+先遍历 `"BaNaNa".lower()` 最简单。先统计再改键名容易让 `N` 与 `n` 的计数互相覆盖。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 12.1 — 通讯录：增、查、防崩** 🟢 Easy
+### 选做 12.1 · 通讯录：增、查、防崩 {#problem-12-1}
 
 创建字典 `contacts = {"小明":"138", "小红":"139"}`。请：① 查"小红"的电话；② 新增"小刚":"137"；③ 用 `get` 安全地查"小美"（给默认值"未登记"）。
 
@@ -373,7 +356,7 @@ champion()
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `[]` 直接查已知 key；`=` 新增；`get(key, 默认)` 安全查未知 key。
 
@@ -390,9 +373,7 @@ print(f"小美 的电话：{contacts.get('小美', '未登记')}")
 
 </details>
 
----
-
-**Problem 12.2 — 成绩查表机** 🟡 Medium
+### 选做 12.2 · 成绩查表机 {#problem-12-2}
 
 字典 `scores = {"小明":95, "小红":88, "小刚":76}`。请遍历 `items()` 打印每个人的成绩，并算出**平均分**（用 `sum(values)/len`）。
 
@@ -405,7 +386,7 @@ print(f"小美 的电话：{contacts.get('小美', '未登记')}")
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `for name, s in scores.items()` 遍历；`sum(scores.values())` 求总分。
 
@@ -423,16 +404,14 @@ print(f"平均分：{avg:.2f}")
 
 </details>
 
----
-
-**Problem 12.3 — 投票计数** 🟡 Medium
+### 选做 12.3 · 投票计数 {#problem-12-3}
 
 有一组投票 `votes = ["A","B","A","C","B","A","C","A"]`，请用字典统计每个选项各得几票，并打印结果（提示：`count = {}`，遍历时 `count[opt] = count.get(opt, 0) + 1`）。
 
 **输出示例** `{'A': 4, 'B': 2, 'C': 2}`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 遍历每个选项，用 `get(opt, 0) + 1` 累加票数，自动处理"第一次出现"。
 
@@ -450,9 +429,7 @@ print(count)
 
 </details>
 
----
-
-**Problem 12.4 — 🏆 Challenge：两科总分排行榜** 🏆 Challenge
+### 选做 12.4 · 两科总分排行榜 {#problem-12-4}
 
 有语文 `chinese = {"小明":95, "小红":88, "小刚":76}` 和数学 `math = {"小明":90, "小红":100, "小刚":82}` 两份成绩单。请合并成"每人两科总分"的字典 `total`，再找出**总分冠军**（不允许直接对 `total` 用 `max(total.values())` 后还得反查名字——请用遍历记录最优，呼应本章擂台题）。
 
@@ -463,7 +440,7 @@ print(count)
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 先遍历一人，把两科加起来写进 `total`；再遍历 `total.items()`，"边走边记"最高分与名字。
 

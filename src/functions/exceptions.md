@@ -297,7 +297,7 @@ if __name__ == "__main__":
 
 ---
 
-## 16A.8 Common Mistakes
+## 16A.8 常见错误与修正 {#16a8-common-mistakes}
 
 ### 把整个程序都塞进 try
 ```python
@@ -341,7 +341,7 @@ def parse_age(text):
 
 ---
 
-## 16A.9 Chapter Summary
+## 16A.9 本章回顾 {#16a9-chapter-summary}
 
 - **异常发生在运行时**：语法正确的程序也可能遇到异常。
 - **`try` 放风险操作**：范围尽量小。
@@ -352,9 +352,17 @@ def parse_age(text):
 
 捕获得太少，程序会在可恢复的问题上停止；捕获得太多，又会藏住真正的缺陷。只捕获你能够解释并处理的具体异常。
 
-## 16A.10 Practice Problems
+## 16A.10 随堂练习 {#16a10-practice-problems}
 
-### Problem 16A.1 安全计算年龄 🟢 Easy
+1. **退出售票机**　保留 16A.7 售票机的 `q` 指令，再允许输入 `quit`，忽略大小写和两端空格。怎样让 `"  Quit  "` 安静退出，避免机器提示输入有误？
+2. **区分两类错误**　写 `parse_score(text)`，只接受 0 到 100 的整数。输入 `"A"` 和 `"101"` 时给出不同的错误说明，并试一试两个端点。
+
+[核对两道题的解法](../appendices/appendix-e.md#chapter-16a错误与异常处理)
+
+## 选做题
+
+
+### 选做 16A.1 · 安全计算年龄 {#problem-16a1-安全计算年龄--easy}
 
 编写 `parse_age(text)`：把文本转成整数，只接受 `0` 到 `120`；失败时抛出带清楚消息的 `ValueError`。
 
@@ -379,7 +387,7 @@ print(parse_age(" 12 "))
 
 </details>
 
-### Problem 16A.2 安全除法 🟡 Medium
+### 选做 16A.2 · 安全除法 {#problem-16a2-安全除法--medium}
 
 编写 `divide(left, right)`。转换失败时返回 `"请输入数字"`，除数为零时返回 `"除数不能为 0"`，成功时返回计算结果。
 
@@ -405,7 +413,7 @@ print(divide("10", "0"))
 
 </details>
 
-### Problem 16A.3 判断执行顺序 🟡 Medium
+### 选做 16A.3 · 判断执行顺序 {#problem-16a3-判断执行顺序--medium}
 
 先写出下面程序的输出顺序，再运行验证。
 ```python
@@ -436,7 +444,7 @@ C
 
 </details>
 
-### Problem 16A.4 电影票输入器 🏆 Challenge
+### 选做 16A.4 · 电影票输入器 {#problem-16a4-电影票输入器--challenge}
 
 编写 `ask_ticket_count()`，反复询问，只接受 `1` 到 `6` 的整数。错误时打印原因并继续，正确时返回票数。不要用 `assert` 校验输入。
 

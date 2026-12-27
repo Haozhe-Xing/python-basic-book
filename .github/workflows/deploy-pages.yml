@@ -30,7 +30,7 @@ jobs:
       - name: Build bilingual editions and keep existing Chinese URLs
         run: |
           mdbook build
-          python3 scripts/build_bilingual.py
+          PYTHON_BOOK_RUNTIME=required python3 scripts/build_bilingual.py --pages
           cp -R book-bilingual/zh book-bilingual/en book/
 
       - name: Upload artifact

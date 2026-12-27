@@ -2,7 +2,9 @@
 
 Until now, changing the number of tickets meant editing a line of Python. Let's let a visitor place an order. The program will ask for a name, read two quantities and print a receipt.
 
-## 5.1 Ask one question
+## 5.1 Read a line of text {#51-ask-one-question}
+
+In the web edition, put `Ava` on the first line of **Input** and `3` on the second, then select **Run**. Each call to `input()` reads one line. In a terminal you can type each reply as the program asks for it.
 
 ```python
 name = input("Name? ").strip()
@@ -12,7 +14,7 @@ print("Double as text", reply * 2)
 print("Double as a count", int(reply) * 2)
 ```
 
-Try the name `Ava` and the count `3`. The first doubling gives `33`. The second gives `6`. When you press Enter, `input` returns the typed text without the final line break. Even a row of digits arrives as a string. In an f-string, `!r` shows quotes around that text, which makes accidental spaces easier to spot.
+With `Ava` and `3`, the first doubling gives `33`. The second gives `6`. When you press Enter, `input` returns the typed text without the final line break. Even a row of digits arrives as a string. In an f-string, `!r` shows quotes around that text, which makes accidental spaces easier to spot.
 
 ![Typing 3 gives the string "3". Repeating it twice gives "33". Converting it to an integer before doubling gives 6.](../images/f1-io-flow.svg)
 
@@ -58,7 +60,7 @@ print(int(a) * 30 + int(c) * 18)
 
 ## Practice
 
-1. Read width and height as decimal numbers on one line. Print the area to two decimal places. For `2.5 3` the only output should be `7.50`.
-2. Write a terminal quiz that asks a visitor their name and the number of minutes spent in the park. Print the duration as hours and minutes. Check the boundary at 60.
+1. **Decimal places.** Read width and height as decimal numbers on one line. Print the area to two decimal places. For `2.5 3` the only output should be `7.50`.
+2. **The first hour.** Ask a visitor for their name and how many minutes they spent in the park, on separate lines. Print the duration as hours and minutes. Test 59 minutes and 60 minutes.
 
 [Review the input and output solutions](../appendices/appendix-e.md#chapter-5)

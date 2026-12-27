@@ -63,7 +63,7 @@ A million sorted IDs need at most 20 middle positions checked. An unsuccessful l
 
 ## Practice
 
-1. Trace the search for 9 in the ten tickets. Write every pair of endpoints, including the final empty interval.
-2. Show a three-element list where binary search misses a present target because the list is out of order. Which discarded region hid it?
+1. **Trace the bounds.** Use binary search to find 9 in `[2, 5, 8, 12, 17, 23, 28, 34, 41, 50]`. Include both endpoints and round the middle index down. Write every pair of endpoints, including the final empty interval.
+2. **A counterexample.** Show a three-element list where binary search misses a present target because the list is out of order. Which discarded region hid it?
 
 [Check the search traces](../appendices/appendix-e.md#chapter-18)

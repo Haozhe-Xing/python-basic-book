@@ -334,56 +334,39 @@ for guest in guests:
 
 ---
 
-
 ## 随堂练习
 
-### 加练 14.A · 门票函数 🟢
+1. **默认参数**　写函数 `minutes(hours, extra=0)`，返回总分钟数。在函数外检查 `minutes(2)` 和 `minutes(2, 15)` 的结果。
+2. **每局积分上限**　每局积分由 `award(points, birthday=False)` 计算，生日先翻倍，每局最多得 20 分。复用它计算一整天多局的总分。空列表得 0 分。举一例说明为什么不能把 20 分的上限用在全天总分上。
 
-写函数 `ticket_total(price, count)` 返回总价。
+[核对两道题的解法](../appendices/appendix-e.md#第14章函数入门)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-14a--门票函数-">写函数 <code>ticket_total(price, count)</code> 返回总价。</summary>
 
 `def ticket_total(price, count): return price * count`。用 `return` 交出结果，别只 `print`。
 
 </details>
 
----
-
-### 加练 14.B · 问候复用 🟢
-
-写函数 `greet(name)` 返回 `你好，name`，并调用两次。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-14b--问候复用-">写函数 <code>greet(name)</code> 返回 <code>你好，name</code>，并调用两次。</summary>
 
 函数定义一次，可用不同参数调用多次：`greet("小明")`、`greet("小红")`。
 
 </details>
 
----
-
-### 加练 14.C · 重构重复代码 🟡
-
-如果三处都要打印同样格式的排行榜标题，你会怎样用函数减少重复？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-14c--重构重复代码-">如果三处都要打印同样格式的排行榜标题，你会怎样用函数减少重复？</summary>
 
 写一个 `print_title(title)` 函数，把重复的装饰线和标题输出放进去，需要时调用。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 14.1 — 写个求平方的函数** 🟢 Easy
+### 选做 14.1 · 写个求平方的函数 {#problem-14-1}
 
 写一个函数 `square(n)`，返回 `n` 的平方。然后调用它算出 `square(7)` 并打印。
 
@@ -391,7 +374,7 @@ for guest in guests:
 **输出示例** `49`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 函数接收一个数，用 `**` 运算符求平方，再用 `return` 交回结果。
 
@@ -408,9 +391,7 @@ print(square(7))     # 49
 
 </details>
 
----
-
-**Problem 14.2 — 带默认参数的问候** 🟡 Medium
+### 选做 14.2 · 带默认参数的问候 {#problem-14-2}
 
 写一个函数 `welcome(name, vip=False)`：普通游客打印 `"欢迎，{name}！"`，VIP 打印 `"🌟 贵宾欢迎，{name}！"`。分别用 `welcome("小明")` 和 `welcome("王总", vip=True)` 调用。
 
@@ -421,7 +402,7 @@ print(square(7))     # 49
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用 `if` 判断 `vip` 这个布尔参数，决定打印哪句话。默认值 `vip=False` 让普通调用可省略。
 
@@ -442,9 +423,7 @@ welcome("王总", vip=True)
 
 </details>
 
----
-
-**Problem 14.3 — 重构：把重复代码变成函数** 🟡 Medium
+### 选做 14.3 · 重构：把重复代码变成函数 {#problem-14-3}
 
 下面这段"散装代码"重复了三遍同样的格式。把它重构成一个函数 `report(subject, score)`，再调用三次。
 
@@ -462,7 +441,7 @@ print("科目 英语 得分 76")
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 把"科目 X 得分 Y"这一定型文字封装成函数，两个变化的部分变成参数 `subject` 和 `score`。
 
@@ -481,9 +460,7 @@ report("英语", 76)
 
 </details>
 
----
-
-**Problem 14.4 — 🏆 Challenge：迷你计算器** 🏆 Challenge
+### 选做 14.4 · 迷你计算器 {#problem-14-4}
 
 写一个函数 `calculator(a, b, op)`，根据 `op` 的值（`"+"`、`"-"`、`"*"`、`"/"`）返回 `a` 和 `b` 的对应运算结果。处理除零：当 `op` 是 `"/"` 且 `b == 0` 时，返回字符串 `"除数不能为0"`。用 `calculator(10, 5, "+")`、`calculator(10, 0, "/")` 测试。
 
@@ -494,7 +471,7 @@ report("英语", 76)
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用 `if / elif / else` 分支匹配不同的 `op`；除法先特判 `b == 0`。
 

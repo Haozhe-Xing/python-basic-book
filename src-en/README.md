@@ -2,7 +2,7 @@
 
 You’ll write **a text adventure** that tracks the key in your backpack, and **a grade calculator** that finds the class average and draws a bar chart.
 
-First, show a result on screen. You’ve sold 17 of 20 seats on a Ferris wheel. **Which line prints `3`?** Take a guess. No installation needed.
+A Ferris wheel has 20 seats. You’ve sold 17 tickets. The two lines below differ by a pair of quotation marks. Predict which line will show the number of free seats, then select **Run**.
 
 ```python
 print("20 - 17")
@@ -21,15 +21,15 @@ The second line works out how many seats are left. The first shows the subtracti
 
 </details>
 
-Another ticket sells. Change both `17`s to `18`. What will you see?
+Another ticket sells. Select **Edit**, change both `17`s to `18` and run the code again. **Reset** brings back the original example.
 
 <div class="first-lesson">
 
-[Try the change in Chapter 1 →](getting-started/hello-python.md)
+[Build the ticket sign in Chapter 1 →](getting-started/hello-python.md)
 
 </div>
 
-You can use a Python editor in your browser. When you want to save a program on your computer or open a drawing window, follow the [setup instructions in Chapter 0](getting-started/install.md).
+In the web edition, try any example with a **Run** button right on the page. To save programs or open a `turtle` drawing window, follow the [setup instructions in Chapter 0](getting-started/install.md).
 
 ## Python at the amusement park
 
@@ -82,4 +82,4 @@ If this is your first program, follow [Chapter 1](getting-started/hello-python.m
 
 One person predicts the output. The other runs the program. If the two disagree, find the first line that surprised you. Swap roles and change just one thing, like the quotation marks in the opening example.
 
-Check a practice question in [the answer key](appendices/appendix-e.md), look up an error in [the troubleshooting guide](appendices/appendix-b.md) or try an example from [the glossary](GLOSSARY.md).
+The two practice questions in each chapter match across languages. Check your work in [the answer key](appendices/appendix-e.md), look up an error in [the troubleshooting guide](appendices/appendix-b.md) or try an example from [the glossary](GLOSSARY.md).

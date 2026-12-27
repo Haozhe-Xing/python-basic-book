@@ -108,8 +108,6 @@ def check_programs(folder):
         if re.search(r"^import turtle$", source, re.MULTILINE):
             drawings += 1
             continue
-        if key == ("appendix-e", 21):
-            source = "from test_fare import fare\n" + source + "\ntest_invalid_type()\n"
         data, expected = CASES.get(key, ("", ""))
         result = subprocess.run([sys.executable, "-c", source], cwd=folder, input=data,
                                 capture_output=True, text=True, timeout=8)

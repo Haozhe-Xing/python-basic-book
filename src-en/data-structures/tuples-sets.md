@@ -54,7 +54,7 @@ A set needs items whose hash and equality stay consistent while stored. A coordi
 
 ## Practice
 
-1. Count different stops on the route `[(0, 0), (1, 0), (0, 0), (0, 1)]`. Print them in sorted order.
-2. In `"Red blue red BLUE green"`, count distinct words ignoring case. Compare them with `{"red", "gold"}` and report words missing from the sentence.
+1. **Count stops.** Count different stops on the route `[(0, 0), (1, 0), (0, 0), (0, 1)]`. Print them in sorted order.
+2. **Find a missing word.** In `"Red blue red BLUE green"`, count distinct words ignoring case. Compare them with `{"red", "gold"}` and report words missing from the sentence.
 
 [Compare sets and coordinates](../appendices/appendix-e.md#chapter-11)

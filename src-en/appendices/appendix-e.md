@@ -1,8 +1,8 @@
 # E. Practice answers and hints
 
-This key covers the English edition’s 60 end-of-chapter exercises, two per chapter. The Chinese edition has a separate set. If you compare solutions, check the task and its rules first. For example, which step sizes does the staircase problem allow?
+Both editions share the same 60 practice questions, two per chapter. The Chinese edition also offers optional problems with solutions below each one.
 
-A correct answer can look different from yours. Compare the inputs, the decisions and the result. When they differ, mark the first step where your values part company. Each chapter link below returns to the questions.
+If your output differs, trace the same input through both programs. Find the first step where the values disagree. The chapter links take you back to the questions.
 
 ## Chapter 0
 
@@ -335,10 +335,17 @@ def load_scores(filename):
 
 [Type hints and automated tests](../functions/testing-types.md#practice)
 
-1. Add this function to `test_fare.py`. Run it by calling `test_invalid_type()` or using pytest. Allow only the expected exception.
+1. Catch just `TypeError`. If `fare("5")` returns normally, the `else` branch makes the test fail. The example includes `fare` so you can run it here.
 2. Keep both 60s and the original order. A copy made before the call detects accidental mutation.
 
 ```python
+def fare(count: int) -> int:
+    if type(count) is not int:
+        raise TypeError("Expected an integer")
+    if not 1 <= count <= 10:
+        raise ValueError("Choose from 1 to 10")
+    return count * (27 if count >= 5 else 30)
+
 def test_invalid_type():
     try:
         fare("5")
@@ -350,6 +357,7 @@ def test_invalid_type():
 def passing(scores: list[int]) -> list[int]:
     return [value for value in scores if value >= 60]
 
+test_invalid_type()
 data = [60, 59, 60, 81]
 before = data.copy()
 assert passing(data) == [60, 60, 81]
@@ -389,7 +397,7 @@ assert data == before and passing([]) == []
 [Stacks, queues and linked lists](../algorithms/basic-structures.md#practice)
 
 1. Add `"}": "{"` to `pairs` and add `{` to the opening characters. The examples give True, False and False. The second fails on its first closing brace.
-2. A queue removes A then B, leaving C then D. A stack with B initially on top removes B then C, leaving A at the bottom and D on top.
+2. The queue serves A then B, leaving C and D. C goes next. With B initially on top, the stack removes B then C, leaving A at the bottom and D on top. D goes next.
 
 ## Chapter 22
 

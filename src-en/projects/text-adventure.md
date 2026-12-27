@@ -138,7 +138,7 @@ Now play once using ` NORTH ` with spaces and capitals. Check that `quit` works 
 
 ## Practice
 
-1. Add a tower above the library, with a route back. Which two entries must change? Check every exit again.
-2. Give the amulet a purpose. Print a different victory message for players carrying it without requiring it to win. Supply a command sequence for both endings.
+1. **Add a tower.** Add a tower above the library, with a route back. Which two entries must change? Check every exit again.
+2. **Two endings.** Give the amulet a purpose. Print a different victory message for players carrying it without requiring it to win. Supply a command sequence for both endings.
 
 [Compare the tower and alternate ending](../appendices/appendix-e.md#chapter-23)

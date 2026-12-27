@@ -59,7 +59,7 @@ For further reading, try the [Python tutorial](https://docs.python.org/3/tutoria
 
 ## Practice
 
-1. Change the last two visit counts to 20 and 30. Without rerunning, predict the new mean absolute error. Why must the prediction stay at 20?
-2. Write a four-line README for one project. Include a command, sample input or data, expected output and one limitation. Identify the Git command that reviews a staged version.
+1. **Test a forecast.** Start with `[18, 20, 22, 25, 15, 19, 23]`. Predict the last two days using the mean of the first five. Change the last two actual counts to 20 and 30. Without rerunning, predict the new mean absolute error. Why must the prediction stay at 20?
+2. **Share a project.** Write a four-line README for one project. Include a command, sample input or data, expected output and one limitation. Identify the Git command that reviews a staged version.
 
 [Check the prediction and a sample README](../appendices/appendix-e.md#chapter-26)

@@ -1,36 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第1章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">⏱️ ~30 min read</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">🎯 Beginner</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">约 30 分钟</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">入门</span>
 </div>
 
 # Chapter 1: 你好，Python！
 
-> 📝 **Before You Continue:** 装好本地环境（[第0章](install.md)）或准备用**在线环境**都行。两种都讲，你挑顺手的。
+在屏幕上写一句 `欢迎入园`，再把它改成你自己的名字。你改的是哪几个字符？哪些符号一直没动？
 
-有一种快乐很特别：你敲几行字，电脑就**真的照做了**。这一章就要让你体验它——先让电脑说句话，再让一只"海龟"替你画出第一幅画。这就是编程最上头的地方：**你下指令，世界（的窗口）就变了。**
+先用 `print("欢迎入园")` 试一次。引号围住要显示的文字，括号把它交给 `print`。再试着删掉引号，读一读报错中提到的名字。
 
-<div class="story-scene">
-<strong>🎬 开场小剧场：第一声咒语</strong>
-<p>小派站在游乐场控制台前，屏幕黑黑的，什么都没有。他敲下第一句 <code>print("你好，Python！")</code>，按下运行，电脑真的回了一句话。</p>
-<p>海龟画笔 turtle 也探出脑袋：“别只让屏幕说话，给我几条前进和转弯的命令，我还能把你的想法画出来。”第一章，就是让你亲眼看见代码改变世界。</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用在线环境或本地环境跑第一段代码。</li>
-<li>用 <code>print()</code> 让电脑输出文字。</li>
-<li>理解引号和括号为什么不能乱丢。</li>
-<li>请出 <code>turtle</code> 画出第一幅图。</li>
-<li>学会运行、观察输出、修改参数再运行。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：引号逃跑怪</strong>
-<p>它会偷偷拿走文字两边的英文引号，让 Python 把普通文字当成陌生指令。打败它的口诀是：<b>要原样输出的文字，必须用英文引号包住</b>。</p>
-</div>
+[第0章](install.md)
 
 ---
 
@@ -41,9 +21,9 @@
 2. 新建一个 **Python** 文件 / 笔记本。
 3. 直接敲下面 1.1 的 `print` 代码，点"运行"。
 
-> 💡 **Key Insight:** 在线环境把"安装 Python + 编辑器"打包成了网页，你只要会打字就能跑。等尝到甜头，再回头看 [第0章](install.md) 装本地环境也不迟。
+> 💡 **要点** 在线环境把"安装 Python + 编辑器"打包成了网页，你只要会打字就能跑。等尝到甜头，再回头看 [第0章](install.md) 装本地环境也不迟。
 
-> 📝 **Note:** 下面 1.2 的**海龟画图**在部分在线环境里看不到图形窗口（它要弹窗）。`print` 版在哪都能跑；海龟画不出图时，先练 `print`，本地环境装好后再补画图体验。
+> 📝 **注意** 下面 1.2 的**海龟画图**在部分在线环境里看不到图形窗口（它要弹窗）。`print` 版在哪都能跑；海龟画不出图时，先练 `print`，本地环境装好后再补画图体验。
 
 ---
 
@@ -112,14 +92,15 @@ t.right(90)              # 右转
 t.forward(100)            # 边③
 t.right(90)              # 右转
 t.forward(100)            # 边④，回到起点
+t.right(90)               # 恢复初始朝向
 turtle.done()             # 保持窗口（在线环境可能可省略）
 ```
 
 ![海龟画正方形：四步走](../images/turtle-square.svg)
 
-上图左边是海龟走过的轨迹（四边 + 四个转角），右边是对应的代码。**每两行 = "画一条边 + 转个直角"**，重复四次，正方形就闭合了。
+从左上角出发，海龟依次向右、向下、向左、向上走。第四次前进后，它已经回到起点，却还朝上。最后一次右转让它重新朝右。试着暂时删掉最后一次右转，看看位置和朝向分别有什么变化。
 
-> 💡 **Key Insight:** 重复的结构你已经看见了——"前进、右转"说了四次。将来学 **`for` 循环**（第二篇），这两行能缩成一句 `for _ in range(4):`。这就是"先能跑，再学更省事写法"的节奏。
+> 💡 **要点** 重复的结构你已经看见了——"前进、右转"说了四次。将来学 **`for` 循环**（第二篇），可以把这两行缩进，放到 `for _ in range(4):` 下面。这就是"先能跑，再学更省事写法"的节奏。
 
 ---
 
@@ -131,7 +112,7 @@ import turtle
 t = turtle.Turtle()
 
 # 画一个三角形：前进、右转，重复写三次
-# 现在每一行都和 1.2 的正方形代码一样，只是转角改成 120 度。
+# 每条边长 120 步，画完一条边就右转 120 度。
 t.forward(120)
 t.right(120)
 t.forward(120)
@@ -145,25 +126,11 @@ turtle.done()
 
 ---
 
-## 🏅 本章通关徽章：第一声咒语师
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“第一声咒语师”徽章：</strong>
-<ul>
-<li>能用 <code>print()</code> 输出一句话。</li>
-<li>能解释为什么文字要放进英文引号。</li>
-<li>能运行代码并观察输出区。</li>
-<li>能用 <code>turtle</code> 画出一个简单图形。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 1
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
-| 1 | 引号用成中文引号 | `print("你好")` | Python 只认英文 `" "` | 切换输入法，用英文引号 |
+| 1 | 用弯引号包住文字 | `print(“你好”)` | 弯引号不能标记字符串的起止，会触发 `SyntaxError` | 用直引号写 `print("你好")` |
 | 2 | `print` 少了括号 | `print "你好"` | 现代 Python 必须带 `()` | 写成 `print("你好")` |
 | 3 | 海龟画不出图（在线环境） | 代码对但没窗口 | 在线环境弹不了图形窗口 | 先练 `print` 版，本地装好再画 |
 | 4 | 漏写 `import turtle` | `turtle.Turtle()` 报红 | 没"请进"工具就用 | 开头加上 `import turtle` |
@@ -171,9 +138,9 @@ turtle.done()
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -181,34 +148,32 @@ turtle.done()
 | 在线环境 | 浏览器即用，零安装 | 不被环境卡住，先跑起来 |
 | `turtle` 海龟 | `forward` 前进、`right/left` 转弯 | 用画画获得即时成就感 |
 | 抽象 | 把"想做"写成"指令"让机器执行 | 编程最底层的心智模型 |
-| 循环伏笔 | "前进+右转"重复四次可缩成一句 | 为第二篇 `for` 循环埋期待 |
+| 循环 | 四次重复同一对命令 | 第 8 章用 `for` 控制次数 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 一定要先装环境才能学吗？**
 > A: 不用。第 1.0 节的在线环境零安装就能跑 `print` 和大部分内容；海龟画图若在线看不到窗口，本地装好后再补。
 
-**Q2: 引号为什么非用英文的？**
-> A: Python 的语法规则只认英文符号。中文引号 `""` 会被当成普通文字，导致它找不到字符串开头，于是报错。
+**Q2: 字符串里可以写中文吗？**
+> A: 可以。`print("你好")` 和 `print('你好')` 都能运行。`print(“你好”)` 的弯引号不能用来包住字符串，但可以放在直引号里面，如 `print('他说“你好”')`。
 
 **Q3: `turtle.done()` 一定要写吗？**
 > A: 本地 VS Code 运行时写上能"保持窗口不秒关"；在线环境常可省略。漏了通常也不影响画图，只是窗口可能一闪而过。
 
-**Q4: 那个 `for` 循环看不懂怎么办？**
-> A: 完全正常，本章只是让你"见一眼"。第二篇会专门、慢慢讲循环，到时候回看 1.3 会特别顺。
+**Q4: 为什么三角形转 120 度？**
+> A: 海龟沿边向前，转的是外角。三次转完一整圈，每次要转 `360 ÷ 3 = 120` 度。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
-- **第二篇 · 循环 `for` 与 `while`** 正式拆开 1.3 里你照抄的循环，让你真正掌控"重复"。
+- **[第 8 章 循环 `for`](../control-flow/for-loops.md)** 学会让电脑重复执行第 1.3 节里手写了三遍的命令。
 - **第一篇 · 变量与数据类型** 教你把 `t.forward(100)` 里的 `100` 存进变量，画图画得更灵活。
 - **第六篇 · 综合项目** 会把这些积木拼成完整小作品（包括"算法游乐场"的第一块招牌）。
 
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 1.A · 让电脑介绍你 🟢
 
@@ -243,7 +208,7 @@ turtle.done()
 <details>
 <summary>💡 提示 / 答案要点</summary>
 
-`你好，Python！` 没有引号，Python 会把它当成变量/指令名。修复：`print("你好，Python！")`。
+没有引号，中文逗号和感叹号会被当成代码的一部分，引发语法错误。把整句文字括起来，写成 `print("你好，Python！")`。
 
 </details>
 
@@ -260,7 +225,7 @@ turtle.done()
 
 用 `print()` 打印三行：你的名字、一句"我在学 Python"、以及 `1 + 1 =` 和计算结果。
 
-**Sample Output:**
+**输出示例**
 ```
 小明
 我在学 Python
@@ -268,9 +233,9 @@ turtle.done()
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 三行独立 `print`，第三行用逗号把文字和算式隔开，Python 会先算出 `1+1` 再拼接。
+**思路** 三行独立 `print`，第三行用逗号把文字和算式隔开，Python 会先算出 `1+1` 再拼接。
 
 ```python
 print("小明")
@@ -278,7 +243,7 @@ print("我在学 Python")
 print("1 + 1 =", 1 + 1)   # 逗号后接表达式，自动求值
 ```
 
-**Key points:**
+**要点**
 - 每个 `print(...)` 输出一行。
 - 逗号分隔的多个内容会空格拼在一起。
 
@@ -290,13 +255,13 @@ print("1 + 1 =", 1 + 1)   # 逗号后接表达式，自动求值
 
 修改 1.2 的代码，把边长改成 `150`，画出更大的正方形。
 
-**Sample Input:** （改 `forward(100)` → `forward(150)`，其余不变）
-**Sample Output:** 一个边长 150 的正方形
+**输入示例** （改 `forward(100)` → `forward(150)`，其余不变）
+**输出示例** 一个边长 150 的正方形
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 只改前进的步数，转角 `right(90)` 不变（正方形永远转直角）。
+**思路** 只改前进的步数，转角 `right(90)` 不变（正方形永远转直角）。
 
 ```python
 import turtle
@@ -308,10 +273,11 @@ t.right(90)
 t.forward(150)
 t.right(90)
 t.forward(150)
+t.right(90)
 turtle.done()
 ```
 
-**Key points:**
+**要点**
 - 改变"前进距离"就改变大小，结构不用动。
 - 这正是"抽象"的体现：命令不变，参数一改，结果就变。
 
@@ -323,14 +289,14 @@ turtle.done()
 
 把 1.3 三角形代码中的每个 `t.right(120)` 改为 `t.right(72)`，再把“前进 + 右转”手动补到五组。它会画出什么正多边形？运行你改好的代码验证猜想。
 
-**Sample Output:** 一个正五边形
+**输出示例** 一个正五边形
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 正 `n` 边形每次转角 = `360 / n`。`360 / 5 = 72`，做 5 次“前进、右转”正好绕一圈闭合，所以是正五边形。
+**思路** 正 `n` 边形每次转角 = `360 / n`。`360 / 5 = 72`，做 5 次“前进、右转”正好绕一圈闭合，所以是正五边形。
 
-**Key points:**
+**要点**
 - 规律：边数 `n` ↔ 转角 `360/n`。
 - 第 1 章先把命令写开，确保每一行都认识；第 8 章再用 `for` 缩短重复。
 

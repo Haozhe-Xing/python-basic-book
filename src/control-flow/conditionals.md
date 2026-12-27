@@ -1,38 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第6章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">⏱️ ~35 min read</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">🎯 Beginner</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">约 35 分钟</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">入门</span>
 </div>
 
 # Chapter 6: 条件判断 if —— 让程序学会"做选择"
 
-> 📝 **Before You Continue:** 这一章要拿"变量"当原料（[第2章 变量](../foundations/variables.md)）、用"比较"下判断（[第4章 运算符](../foundations/operators.md)）、还可能要"问用户要一个数"（[第5章 输入与输出](../foundations/input-output.md)）。如果这几样还没熟，先回去扫一眼；都准备好了，我们就让程序第一次**自己做决定**。
+儿童票只卖给未满 12 岁的游客。今天恰好过 12 岁生日，应该买哪一张？
 
-你有没有这种经历：进电梯前想"如果到 3 楼就按 3，否则按别的"；考试完了想"如果分数 ≥ 90 就是 A，否则再看 ≥ 80……"。**做选择**，是人每天都干的事。这一章，我们教 Python 也学会这件大事——用 `if` 让它**根据情况走不同的路**。会做选择的程序，才像一个"能动脑子"的助手，而不是只会死板复述的录音机。
+把 11 岁、12 岁和 13 岁的答案写在纸上。程序跑完，再查是哪条条件决定了中间那个人的票价。边界上的例子最能帮你看清 `<` 和 `<=` 差在哪儿。
 
-> 💡 **Key Insight:** 程序里一旦有了"如果……就……否则……"，它就从"计算器"升级成了"会决策的小机器人"。这也是**决策树**、**游戏 AI** 最底层的积木。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：入口门卫开始判断</strong>
-<p>算法游乐场入口排起长队。小派原本想让所有游客都直接进场，结果儿童区、过山车、鬼屋全乱套了：身高不够的游客也跑进了高空项目。</p>
-<p>入口门卫 if 拿起规则牌：“如果身高够，就放行；否则去适合的区域。程序想变聪明，第一步就是学会看条件、走分岔路。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用 <code>if</code> 写出最简单的判断。</li>
-<li>用 <code>else</code> 处理条件不成立的情况。</li>
-<li>用 <code>elif</code> 搭出多岔路口。</li>
-<li>用逻辑运算组合多个条件。</li>
-<li>把判断画成一棵决策树。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：单等号伪装怪</strong>
-<p>它会把 <code>==</code> 偷换成 <code>=</code>，让“判断是否相等”变成“赋值”。打败它的口诀是：<b>赋值用单等，判断用双等</b>。</p>
-</div>
+[第2章 变量](../foundations/variables.md) · [第4章 运算符](../foundations/operators.md) · [第5章 输入与输出](../foundations/input-output.md)
 
 ---
 
@@ -63,13 +41,11 @@
 
 ## 🔍 计算思维聚焦：决策树（Decision Tree）
 
-**决策树**是计算思维里一个超好用的概念：把"一连串判断"画成一棵树，每个判断点都是一次**分叉**——"是"走左边，"否"走右边，直到走到一个叶子（结论）。
-
-这一整章，你写的每一个 `if / elif / else`，本质上都是在**长一棵决策树**。比如成绩分等级：
+把每个条件画成一个分叉，沿着标有“是”或“否”的箭头继续，就得到一棵**决策树**。到达末端的等级时，判断结束。
 
 ![决策树：用 if 给成绩分等级](../images/f2-decision-tree.svg)
 
-> 🧠 **Mental Model:** 把 `if` 想成"岔路口的路牌"。程序跑到路口，看一眼条件：成立就走左边，不成立就走右边。多个路口连起来，就是一张决策地图。
+> 试着让 83 分沿图走一次。够 90 分吗？沿“否”向下。够 80 分吗？沿“是”到 B，后面的条件就不用检查了。
 
 ---
 
@@ -101,7 +77,7 @@ else:
     print("戴墨镜 🕶️")
 ```
 
-> ⚠️ **Warning:** `=` 是"赋值"（把右边塞给左边），`==` 才是"判断是否相等"。`if x = 5:` 会直接报错——这是新手最常见的坑。记住口诀：**判断用双等 `==`**。
+> ⚠️ **提醒** `=` 是"赋值"（把右边塞给左边），`==` 才是"判断是否相等"。`if x = 5:` 会直接报错——这是新手最常见的坑。记住口诀：**判断用双等 `==`**。
 
 ---
 
@@ -127,9 +103,9 @@ else:
 
 *图：`score = 83` 先让 `score >= 90` 失败，再命中 `score >= 80`；命中后整条 `if / elif / else` 链停止。*
 
-> 💡 **Pro Tip:** 写 `elif` 链时，**把最严格（最难满足）的条件放最上面**。比如先判断 `>= 90` 再判断 `>= 80`。如果反过来先写 `>= 60`，那么 95 分也会先命中它，永远到不了 A——顺序错了，结果就错了。
+> 💡 **小技巧** 写 `elif` 链时，**把最严格（最难满足）的条件放最上面**。比如先判断 `>= 90` 再判断 `>= 80`。如果反过来先写 `>= 60`，那么 95 分也会先命中它，永远到不了 A——顺序错了，结果就错了。
 
-> 🐛 **Common Bug:** 有人写 `if score >= 60: ... elif score >= 80: ...`，发现 90 分却只打印"C 及格"。原因就是顺序颠倒，90 先满足了 `>= 60` 就走了。改法：把大数条件调到前面。
+> 🐛 **常见错误** 有人写 `if score >= 60: ... elif score >= 80: ...`，发现 90 分却只打印"C 及格"。原因就是顺序颠倒，90 先满足了 `>= 60` 就走了。改法：把大数条件调到前面。
 
 ---
 
@@ -159,7 +135,7 @@ print("你的等级是：", grade)
 你的等级是： B
 ```
 
-> 📝 **Note:** `input()` 读进来的是**文字**，所以要 `int(...)` 转成数字才能和 90、80 比大小。忘了转，会报 `TypeError`（类型错误），第 9 章我们会专门拆这种报错。
+> 📝 **注意** `input()` 读进来的是**文字**，所以要 `int(...)` 转成数字才能和 90、80 比大小。忘了转，会报 `TypeError`（类型错误），第 9 章我们会专门拆这种报错。
 
 ### 回接：让第 5 章门票问答机按年龄选票价
 
@@ -178,7 +154,9 @@ else:
 print(f"你的票价是 {price} 元")
 ```
 
-这里的关键不是重新学习 `input()`，而是：不同年龄会让程序走向不同的赋值语句，最后再统一输出 `price`。
+![11 满足小于 12，刚满 12 就进入右侧。](../images/birthday-test.svg)
+
+图里只检查第一个条件。输入 12，程序会接着试 `age >= 60`，也不满足，最后走到 `else`，所以票价是 30 元。再试试 59 岁和 60 岁。
 
 ---
 
@@ -200,7 +178,7 @@ else:
 
 > 🧠 **Mental Model:** 嵌套 if 就像"先过第一道门，进门后再过第二道门"。外层 if 是"大关卡"，内层 if 是"小关卡"。
 
-> ⚠️ **Warning:** 嵌套层数别太多（一般不超过 3 层）。层数比俄罗斯套娃还多时，人脑很容易绕晕，也更容易出 bug。如果发现自己嵌套了四五层，多半该想想：**能不能把条件合并，或者用第 4 章已学过的逻辑运算 `and` / `or` 一次判断？**
+> ⚠️ **提醒** 嵌套层数别太多（一般不超过 3 层）。层数比俄罗斯套娃还多时，人脑很容易绕晕，也更容易出 bug。如果发现自己嵌套了四五层，多半该想想：**能不能把条件合并，或者用第 4 章已学过的逻辑运算 `and` / `or` 一次判断？**
 
 ---
 
@@ -212,20 +190,23 @@ else:
 import random
 
 options = ["石头", "剪刀", "布"]
-player = input("请出（石头/剪刀/布）：")
-computer = random.choice(options)
-
-print("你出了：", player)
-print("电脑出了：", computer)
-
-if player == computer:
-    print("平局 🤝")
-elif (player == "石头" and computer == "剪刀") or \
-     (player == "剪刀" and computer == "布") or \
-     (player == "布" and computer == "石头"):
-    print("你赢了！🎉")
+player = input("请出（石头/剪刀/布）：").strip()
+if player not in options:
+    print("无效出拳，本局不计分。")
 else:
-    print("你输了，再来一局？😼")
+    computer = random.choice(options)
+
+    print("你出了：", player)
+    print("电脑出了：", computer)
+
+    if player == computer:
+        print("平局 🤝")
+    elif (player == "石头" and computer == "剪刀") or \
+         (player == "剪刀" and computer == "布") or \
+         (player == "布" and computer == "石头"):
+        print("你赢了！🎉")
+    else:
+        print("你输了，再来一局？😼")
 ```
 
 **运行示例：**
@@ -236,9 +217,9 @@ else:
 你赢了！🎉
 ```
 
-> 💡 **Key Insight:** 这里用 `and`（并且）和 `or`（或者）把多个小条件拼成了一个大条件。`(A 且 B) 或 (C 且 D)` 这种"组合拳"，正是决策树里"一个分叉要同时满足好几件事"的写法。
+> 💡 **要点** 这里用 `and`（并且）和 `or`（或者）把多个小条件拼成了一个大条件。`(A 且 B) 或 (C 且 D)` 这种"组合拳"，正是决策树里"一个分叉要同时满足好几件事"的写法。
 
-> 📝 **Note:** 那行结尾的 `\` 是"换行继续符"，告诉 Python"这行没完，下一行还是我"。它让长条件读起来更清爽。刚学可以先不写 `\`，把整条条件放一行。
+> 📝 **注意** 那行结尾的 `\` 是"换行继续符"，告诉 Python"这行没完，下一行还是我"。它让长条件读起来更清爽。刚学可以先不写 `\`，把整条条件放一行。
 
 > 🧮 **算法小课堂（前置彩蛋）：** 你刚才写的"判断胜负"本质是在枚举**所有 winning 的组合**。将来算法篇讲"暴力枚举 / 状态判断"时，你会认出它——很多问题都能先列出"哪些情况算赢"，再逐条检查。第 18 章起系统讲算法时，这就是你的老朋友。
 
@@ -273,21 +254,7 @@ status = "成年" if age >= 18 else "未成年"
 
 ---
 
-## 🏅 本章通关徽章：入口门卫助手
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“入口门卫助手”徽章：</strong>
-<ul>
-<li>能用 <code>if</code> 和 <code>else</code> 写出二选一判断。</li>
-<li>能用 <code>elif</code> 处理多个分支。</li>
-<li>能分清 <code>=</code> 和 <code>==</code>。</li>
-<li>能把一串判断想象成一棵决策树。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 6
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -300,9 +267,9 @@ status = "成年" if age >= 18 else "未成年"
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -313,7 +280,7 @@ status = "成年" if age >= 18 else "未成年"
 | `==` vs `=` | 双等判断、单等赋值 | 混用是头号报错源 |
 | 三元表达式 | `a if 条件 else b` | 二选一赋值时更短 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: `if` 后面一定要写 `else` 吗？**
 > A: 不一定要。如果"不成立时啥也不做"，可以只写 `if` 不写 `else`。只有"两种情况都要处理"时才加 `else`。
@@ -327,7 +294,7 @@ status = "成年" if age >= 18 else "未成年"
 **Q4: 三元表达式能替代所有 `if` 吗？**
 > A: 不能，也不该。它只适合"二选一赋值"这种极简场景。分支多、要做多件事时，完整 `if / elif / else` 更清晰。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第7章 循环 while](while-loops.md)** 会教你"反复判断 + 做事"，比如猜数字游戏里不断 `if` 比较大小。
 - **[第8章 循环 for 与 range](for-loops.md)** 讲"机械重复"，常和 `if` 搭配：循环里套判断（如"只打印偶数"）。
@@ -337,9 +304,7 @@ status = "成年" if age >= 18 else "未成年"
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 6.A · 身高门卫 🟢
 
@@ -393,13 +358,13 @@ status = "成年" if age >= 18 else "未成年"
 
 让用户输入一个整数，如果是偶数打印 `"偶数"`，否则打印 `"奇数"`。
 
-**Sample Input:** `7`
-**Sample Output:** `奇数`
+**输入示例** `7`
+**输出示例** `奇数`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 偶数能被 2 整除（余数为 0），用取余 `%` 判断。
+**思路** 偶数能被 2 整除（余数为 0），用取余 `%` 判断。
 
 ```python
 n = int(input("输入一个整数："))
@@ -409,7 +374,7 @@ else:
     print("奇数")
 ```
 
-**Key points:**
+**要点**
 - `n % 2 == 0` 是"判断是否被 2 整除"的标准写法。
 - 别忘了 `int(input(...))` 把输入转成数字。
 
@@ -417,20 +382,20 @@ else:
 
 ---
 
-**Problem 6.2 — 阶梯电价** 🟡 Medium
+**Problem 6.2 — 根据年龄计算门票价格** 🟡 Medium
 
-某游乐场门票：年龄 < 6 免费，6–17 半价（20 元），18–59 全价（40 元），≥ 60 优惠（25 元）。输入年龄，输出应付票价。
+某游乐场门票：年龄 < 6 免费，6–17 半价（20 元），18–59 全价（40 元），≥ 60 优惠（25 元）。输入非负整数年龄，输出应付票价。
 
-**Sample Input:** `15`
-**Sample Output:** `半价 20 元`
+**输入示例** `15`
+**输出示例** `半价 20 元`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 四个互斥区间，用 `if / elif / else` 链，注意把范围边界写对。
+**思路** 四个互斥区间，用 `if / elif / else` 链，注意把范围边界写对。
 
 ```python
-age = int(input("输入年龄："))
+age = int(input())
 if age < 6:
     print("免费")
 elif age <= 17:
@@ -441,7 +406,7 @@ else:
     print("优惠 25 元")
 ```
 
-**Key points:**
+**要点**
 - 区间判断要衔接好：上一个是 `< 6`，下一个用 `<= 17`，不会重叠也不会漏。
 - 最严格/最小的范围放在最前面更稳妥。
 
@@ -453,13 +418,13 @@ else:
 
 年份 `y` 是闰年，当且仅当：(1) 能被 400 整除；或 (2) 能被 4 整除但不能被 100 整除。输入年份，打印 `"闰年"` 或 `"平年"`。
 
-**Sample Input:** `2000` / `1900` / `2024`
-**Sample Output:** `闰年` / `平年` / `闰年`
+**输入示例** `2000` / `1900` / `2024`
+**输出示例** `闰年` / `平年` / `闰年`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 把规则翻译成"或"组合。闰年 = 能被400整除，或者（能被4整除 且 不能被100整除）。
+**思路** 把规则翻译成"或"组合。闰年 = 能被400整除，或者（能被4整除 且 不能被100整除）。
 
 ```python
 y = int(input("输入年份："))
@@ -469,7 +434,7 @@ else:
     print("平年")
 ```
 
-**Key points:**
+**要点**
 - `and` 的优先级比 `or` 高，但加括号更清楚，也避免歧义。
 - 注意 `!=`（不等于）的写法。
 
@@ -479,20 +444,24 @@ else:
 
 **Problem 6.4 — ⚔️ 挑战擂台：石头剪刀布（带比分）** 🏆 Challenge
 
-把 6.5 的石头剪刀布升级成"三局两胜"：连续玩，记录你赢了几场、电脑赢了几场，谁先到 2 就结束并宣布总冠军。（提示：可以用后面才正式学的"循环"先试着写，或先写"只玩三局"的简化版。）
+把 6.5 的石头剪刀布升级成先赢两场的比赛。平局不加分，非法输入不算一局。提示：这里可以先试用第 7 章的 `while` 循环。
 
-**Sample Output（示意）:**
-```
-第 1 局：你出了 石头，电脑出了 布 → 你输
-第 2 局：你出了 布，电脑出了 石头 → 你赢
-第 3 局：你出了 剪刀，电脑出了 布 → 你赢
+一次可能的对局（含玩家输入）：
+
+```text
+第 1 局，请出（石头/剪刀/布）：石头
+你出了 石头，电脑出了 布 → 你输
+第 2 局，请出（石头/剪刀/布）：布
+你出了 布，电脑出了 石头 → 你赢
+第 3 局，请出（石头/剪刀/布）：剪刀
+你出了 剪刀，电脑出了 布 → 你赢
 🏆 你以 2:1 拿下总冠军！
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用一个 `while` 循环（第 7 章会细讲）不断对局，直到某方赢满 2 场；每局复用 6.5 的胜负判断逻辑。
+**思路** 用一个 `while` 循环（第 7 章会细讲）不断对局，直到某方赢满 2 场；每局复用 6.5 的胜负判断逻辑。
 
 ```python
 import random
@@ -502,7 +471,10 @@ cpu_win = 0
 round_num = 1
 
 while you_win < 2 and cpu_win < 2:
-    player = input(f"第 {round_num} 局，请出（石头/剪刀/布）：")
+    player = input(f"第 {round_num} 局，请出（石头/剪刀/布）：").strip()
+    if player not in options:
+        print("请重新出拳，本局不计分。")
+        continue
     computer = random.choice(options)
     print(f"你出了 {player}，电脑出了 {computer}", end=" → ")
     if player == computer:
@@ -517,12 +489,15 @@ while you_win < 2 and cpu_win < 2:
         cpu_win += 1
     round_num += 1
 
-print(f"🏆 {'你' if you_win > cpu_win else '电脑'} 以 {you_win}:{cpu_win} 拿下总冠军！")
+if you_win == 2:
+    print(f"🏆 你以 {you_win}:{cpu_win} 拿下总冠军！")
+else:
+    print(f"🏆 电脑以 {cpu_win}:{you_win} 拿下总冠军！")
 ```
 
-**Key points:**
+**要点**
 - `while ... and ...` 让循环在"双方都没到 2 胜"时继续。
-- 这里提前用到了 `while` 和 `+=`，看不懂先记住思路，第 7 章回来会豁然开朗。
+- `continue` 让程序重新询问。因为还没有抽取电脑的出拳、更新比分或增加局号，输入空行不会让你输掉一局。
 
 </details>
 
@@ -554,7 +529,7 @@ print(f"转盘停在 {spin} → {prize}")
 
 **现在游乐场多了「抽奖转盘」**：用一串 `if / elif / else` 把"转到哪个数"映射到"中什么奖"，门槛越低的奖，中奖区间越大。这正是决策树在真实项目里的样子。
 
-> 💡 **Pro Tip:** 想让大奖更稀有？把 `spin <= 5` 改成 `spin <= 2` 就行。改数字不改动结构，这就是"参数化"的小雏形。
+> 💡 **小技巧** 想让大奖更稀有？把 `spin <= 5` 改成 `spin <= 2` 就行。改数字不改动结构，这就是"参数化"的小雏形。
 
 ---
 

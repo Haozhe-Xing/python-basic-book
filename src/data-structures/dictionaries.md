@@ -1,38 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第12章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">⏱️ ~35 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(217,119,6,0.2);">🎯 Intermediate</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">约 35 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(217,119,6,0.2);">进阶</span>
 </div>
 
 # Chapter 12: 字典 dict —— 像查字典一样，用"名字"直接找到"值"
 
-> 📝 **Before You Continue:** 建议先读 [第10章 列表](lists.md)（字典常和列表搭配）和 [第11章 元组与集合](tuples-sets.md)（字典的 **key 必须可哈希（hashable）**，所以列表不能当 key；元组只有在其中每个元素都可哈希时才能当 key）。[for 循环](../control-flow/for-loops.md) 这章也要用。
+知道票号 `"A17"`，怎么找到这张票剩下的积分？如果积分刚好为零，又该怎样把它和从未登记过的票区分开？
 
-你有没有过这种经历：老师抱来一摞试卷，想查"小明考了多少分"，只能从头一张张翻，翻到小明那张才算完。要是能像查字典——**直接翻到"小"字头，一眼看到"小明 → 95"**——该多快？
+把票号作为键，积分作为值。先检查键在不在，再读取数值。等学到 `get` 时，想一想把默认值设为 0 会丢掉哪条信息。
 
-**字典（dict）** 就是干这个的。它存的是一对一对的 **`key: value`（键: 值）**：用"名字"（key）直接查到"内容"（value），不用从第一个数到最后一个。通讯录、成绩查表、游戏排行榜、甚至网页上的用户数据，背后全是字典。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：档案室老板开门</strong>
-<p>游乐场游客越来越多，排队队长 list 忙坏了。老板要查“小明的积分”，小派只能从队头开始翻，一边翻一边念：“第 0 个不是，第 1 个不是……”</p>
-<p>这时，档案室老板 dict 推开门：“别数了。给我一个名字，我直接把档案抽出来。”从今天开始，游乐场多了一间按 <code>key</code> 查 <code>value</code> 的档案室。</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用 <code>{key: value}</code> 建一间档案室。</li>
-<li>用 <code>d[key]</code> 和 <code>get()</code> 查资料。</li>
-<li>用赋值完成新增和修改。</li>
-<li>用 <code>pop</code> / <code>del</code> 删除资料。</li>
-<li>用 <code>keys()</code>、<code>values()</code>、<code>items()</code> 巡查整间档案室。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：KeyError 幽灵</strong>
-<p>它藏在不存在的钥匙后面。你写 <code>scores["小美"]</code>，但档案室没有“小美”，程序就会炸。打败它的武器是 <code>get("小美", 默认值)</code>。</p>
-</div>
+[第10章 列表](lists.md) · [第11章 元组与集合](tuples-sets.md) · [for 循环](../control-flow/for-loops.md)
 
 ---
 
@@ -55,7 +33,7 @@ print(scores["小明"])     # 95  （用名字直接查分，不用数第几个�
 
 上图左边蓝框是 key（名字），右边绿框是 value（分数），中间箭头就是"查表"这件事。和列表"数到第几个"相比，字典是"按名字取"，更符合人的直觉。
 
-> 📝 **Note:** 字典的 key 必须可哈希（hashable），常见的字符串、数字可以，**列表不能当 key**。元组也要看内部元素：`("坐标", 3, 5)` 可哈希，包含列表的元组 `("标签", [1, 2])` 不可哈希，仍然不能当 key。value 则什么都能放，包括列表、字典自己。
+> 📝 **注意** 字典的 key 必须可哈希（hashable），常见的字符串、数字可以，**列表不能当 key**。元组也要看内部元素：`("坐标", 3, 5)` 可哈希，包含列表的元组 `("标签", [1, 2])` 不可哈希，仍然不能当 key。value 则什么都能放，包括列表、字典自己。
 
 ---
 
@@ -74,7 +52,7 @@ print(scores.get("小美"))           # None（小美不在，返回 None）
 print(scores.get("小美", "查无此人")) # 查无此人（给了默认值）
 ```
 
-> ⚠️ **Warning:** `scores["小美"]` 在 key 不存在时会抛 `KeyError` 让程序崩；`scores.get("小美", 0)` 永远温和。写用户输入查表、或不确定 key 在不在时，**优先用 `get`**。
+> ⚠️ **提醒** `scores["小美"]` 在 key 不存在时会抛 `KeyError` 让程序崩；`scores.get("小美", 0)` 永远温和。写用户输入查表、或不确定 key 在不在时，**优先用 `get`**。
 
 ---
 
@@ -88,7 +66,7 @@ scores["小明"] = 99        # key "小明" 已存在 → 改成 99
 print(scores)              # {'小明': 99, '小红': 88}
 ```
 
-> 💡 **Key Insight:** 字典里"同一个 key 只保留一份"。所以你随时可以用 `scores[name] = new_score` 来"更新某人成绩"，不用担心出现两个"小明"。这正是排行榜能实时刷新的原理。
+> 💡 **要点** 字典里"同一个 key 只保留一份"。所以你随时可以用 `scores[name] = new_score` 来"更新某人成绩"，不用担心出现两个"小明"。这正是排行榜能实时刷新的原理。
 
 ---
 
@@ -103,7 +81,7 @@ del scores["小红"]           # del 直接删，不返回值
 print(scores)                # {'小明': 95}
 ```
 
-> 🐛 **Common Bug:** `pop` 一个不存在的 key 会报 `KeyError`。要安全可写 `scores.pop("小美", None)`——查不到就返回 `None` 而不报错，类似 `get` 的脾气。
+> 🐛 **常见错误** `pop` 一个不存在的 key 会报 `KeyError`。要安全可写 `scores.pop("小美", None)`——查不到就返回 `None` 而不报错，类似 `get` 的脾气。
 
 ---
 
@@ -185,7 +163,7 @@ else:
     print(f"没找到 {name} 的成绩")
 ```
 
-> 📝 **Note:** 用 `input()` 时，用户输入的空格、大小写都可能导致查不到。实际项目里常先 `.strip()` 去空格、统一大小写再查。这里先掌握核心机制。
+> 📝 **注意** 用 `input()` 时，用户输入的空格、大小写都可能导致查不到。实际项目里常先 `.strip()` 去空格、统一大小写再查。这里先掌握核心机制。
 
 ### 🔍 计算思维聚焦：映射 / 查表（抽象建模——用"名字"直接查到"值"）
 
@@ -285,21 +263,7 @@ champion()
 
 ---
 
-## 🏅 本章通关徽章：档案室管理员
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“档案室管理员”徽章：</strong>
-<ul>
-<li>能说清 <code>key</code> 和 <code>value</code> 的关系。</li>
-<li>能用 <code>d[key]</code> 精准查值，也知道什么时候用 <code>get</code> 更安全。</li>
-<li>能完成字典的增、改、删。</li>
-<li>能用 <code>items()</code> 同时遍历键和值。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 12
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -312,9 +276,9 @@ champion()
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -327,7 +291,7 @@ champion()
 | key 可哈希 | 字符串/数字可；元组须所有元素都可哈希；列表不可 | 决定什么能当 key |
 | 映射思维 | A→B 一步定位 | 数据库、缓存、查表的底层 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 字典和列表到底该用哪个？**
 > A: 问自己"怎么找数据"。如果"按第几个"找 → 列表；如果"按名字/编号直接查" → 字典。成绩查表按名字查，用字典；一排按座位排的成绩，用列表。两者常配合：列表存顺序，字典存详情。
@@ -341,7 +305,7 @@ champion()
 **Q4: 一个 key 能对应多个值吗？**
 > A: 一个 key 只能对应**一个** value，但你可以让这个 value 本身是个**列表**，比如 `{"小明": [95, 88, 76]}` 存小明多次成绩。这正好引出下一章的"嵌套数据"。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第13章 嵌套数据](nested-data.md)** 把"value 是列表/字典"玩到极致，做出"每个游客一份完整档案"。
 - **[函数篇：作用域与递归](../functions/scope-recursion.md)** 和 **[模块](../functions/modules.md)** 会让你把本章的排行榜封装成可复用的函数/模块。
@@ -350,9 +314,7 @@ champion()
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 12.A · 电话簿 🟢
 
@@ -404,25 +366,25 @@ champion()
 
 创建字典 `contacts = {"小明":"138", "小红":"139"}`。请：① 查"小红"的电话；② 新增"小刚":"137"；③ 用 `get` 安全地查"小美"（给默认值"未登记"）。
 
-**Sample Output:**
+**输出示例**
 ```
 小红 的电话：139
 小美 的电话：未登记
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `[]` 直接查已知 key；`=` 新增；`get(key, 默认)` 安全查未知 key。
+**思路** `[]` 直接查已知 key；`=` 新增；`get(key, 默认)` 安全查未知 key。
 
 ```python
 contacts = {"小明": "138", "小红": "139"}
-print("小红 的电话：", contacts["小红"])
+print(f"小红 的电话：{contacts['小红']}")
 contacts["小刚"] = "137"
-print("小美 的电话：", contacts.get("小美", "未登记"))
+print(f"小美 的电话：{contacts.get('小美', '未登记')}")
 ```
 
-**Key points:**
+**要点**
 - 已知存在的 key 用 `contacts["小红"]` 直接取。
 - 未知 key 用 `get` 避免 `KeyError`。
 
@@ -434,7 +396,7 @@ print("小美 的电话：", contacts.get("小美", "未登记"))
 
 字典 `scores = {"小明":95, "小红":88, "小刚":76}`。请遍历 `items()` 打印每个人的成绩，并算出**平均分**（用 `sum(values)/len`）。
 
-**Sample Output:**
+**输出示例**
 ```
 小明 考了 95
 小红 考了 88
@@ -443,9 +405,9 @@ print("小美 的电话：", contacts.get("小美", "未登记"))
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `for name, s in scores.items()` 遍历；`sum(scores.values())` 求总分。
+**思路** `for name, s in scores.items()` 遍历；`sum(scores.values())` 求总分。
 
 ```python
 scores = {"小明": 95, "小红": 88, "小刚": 76}
@@ -455,7 +417,7 @@ avg = sum(scores.values()) / len(scores)
 print(f"平均分：{avg:.2f}")
 ```
 
-**Key points:**
+**要点**
 - `scores.values()` 直接拿到所有分数，配合 `sum` 求和。
 - `len(scores)` 是人数（key 的个数）。
 
@@ -467,12 +429,12 @@ print(f"平均分：{avg:.2f}")
 
 有一组投票 `votes = ["A","B","A","C","B","A","C","A"]`，请用字典统计每个选项各得几票，并打印结果（提示：`count = {}`，遍历时 `count[opt] = count.get(opt, 0) + 1`）。
 
-**Sample Output:** `{'A': 4, 'B': 2, 'C': 2}`
+**输出示例** `{'A': 4, 'B': 2, 'C': 2}`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 遍历每个选项，用 `get(opt, 0) + 1` 累加票数，自动处理"第一次出现"。
+**思路** 遍历每个选项，用 `get(opt, 0) + 1` 累加票数，自动处理"第一次出现"。
 
 ```python
 votes = ["A", "B", "A", "C", "B", "A", "C", "A"]
@@ -482,7 +444,7 @@ for opt in votes:
 print(count)
 ```
 
-**Key points:**
+**要点**
 - `count.get(opt, 0)` 让"还没出现过的选项"从 0 起算，避免 KeyError。
 - 这种模式（字典当计数器）极常用：词频、票数、出现次数统计全靠它。
 
@@ -494,16 +456,16 @@ print(count)
 
 有语文 `chinese = {"小明":95, "小红":88, "小刚":76}` 和数学 `math = {"小明":90, "小红":100, "小刚":82}` 两份成绩单。请合并成"每人两科总分"的字典 `total`，再找出**总分冠军**（不允许直接对 `total` 用 `max(total.values())` 后还得反查名字——请用遍历记录最优，呼应本章擂台题）。
 
-**Sample Output:**
+**输出示例**
 ```
 总分榜： {'小明': 185, '小红': 188, '小刚': 158}
 👑 冠军：小红，188 分
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 先遍历一人，把两科加起来写进 `total`；再遍历 `total.items()`，"边走边记"最高分与名字。
+**思路** 先遍历一人，把两科加起来写进 `total`；再遍历 `total.items()`，"边走边记"最高分与名字。
 
 ```python
 chinese = {"小明": 95, "小红": 88, "小刚": 76}
@@ -521,7 +483,7 @@ for name, s in total.items():
 print(f"👑 冠军：{best_name}，{best_score} 分")
 ```
 
-**Key points:**
+**要点**
 - 合并两份字典用"按名字相加"，`total[name] = chinese[name] + math[name]`。
 - 查冠军用遍历记录最优（不用 `max` 反向定位），逻辑清晰也更通用——这种写法在算法题里比 `max` 更灵活（比如要并列第一时也方便扩展）。
 

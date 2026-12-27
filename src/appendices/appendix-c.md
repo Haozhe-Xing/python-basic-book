@@ -38,12 +38,12 @@ import this
 | 10 | Errors should never pass silently. | 错误不应被悄悄放过。 | 出错了就要让它"叫"出来。 | 第 9 章（别掩盖 bug） |
 | 11 | Unless explicitly silenced. | 除非你明确让它闭嘴。 | 想忽略错误，得写清楚、有意为之。 | 第 9 章（异常处理留伏笔） |
 | 12 | In the face of ambiguity, refuse the temptation to guess. | 面对歧义，拒绝猜测的诱惑。 | 看不懂就问清/查文档，别瞎蒙。 | 第 18 章（二分条件要精确） |
-| 13 | There should be one— and preferably only one —obvious way to do it. | 应当只有一种、且最好只一种明显的做法。 | 好方案通常唯一且显然。 | 第 16 章（模块/标准库的惯用法） |
+| 13 | There should be one— and preferably only one —obvious way to do it. | 应该有一种显而易见的做法，最好只有一种。 | 几种写法都行时，选读者容易认出的那种。 | 第 16 章（模块/标准库的惯用法） |
 | 14 | Although that way may not be obvious at first unless you're Dutch. | 尽管那个做法起初并不明显（除非你是荷兰人）。 | 幽默：龟叔是荷兰人，有些"显然"对他明显。 | 第 16 章（多读标准库就懂了） |
 | 15 | Now is better than never. | 现在做总比不做好。 | 别拖延，先写一版出来。 | 第 26 章（动手比空想重要） |
 | 16 | Although never is often better than *right* now. | 尽管"不做"常比"立刻瞎做"好。 | 但该想清楚时别急着写，先想后码。 | 第 26 章（先设计再实现） |
 | 17 | If the implementation is hard to explain, it's a bad idea. | 如果实现很难解释，那它就是个坏主意。 | 讲不清的代码，多半设计错了。 | 第 14 章 / 第 15 章（递归要讲得通） |
-| 18 | If the implementation is easy to explain, it may be a good idea. | 如果实现很容易解释，那它可能是个好主意。 | 能讲明白的，通常就是好方案。 | 第 14 章（好函数一眼懂） |
+| 18 | If the implementation is easy to explain, it may be a good idea. | 如果实现很容易解释，那它可能是个好主意。 | 能讲清楚是个好迹象，还要拿例子测试。 | 第 14 章（好函数一眼懂） |
 | 19 | Namespaces are one honking great idea — let's do more of those! | 命名空间是个绝妙的主意，咱们多用用！ | 把名字分门别类放好，不打架。 | 第 16 章（模块 = 命名空间） |
 
 ---

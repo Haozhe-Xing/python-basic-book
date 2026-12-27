@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="640" height="245" role="img" aria-labelledby="title desc">
+<title id="title">The birthday test</title>
+<desc id="desc">At 12, age &lt; 12 is false.</desc>
+<rect x="1" y="1" width="638" height="243" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<text x="27" y="40" text-anchor="start" font-weight="690" font-size="23" fill="#142945">Which side includes 12?</text>
+<path d="M320 61 V219" stroke="#546883" stroke-width="1.8" fill="none" stroke-dasharray="5 6"/>
+<rect x="24" y="68" width="282" height="141" rx="14" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="165" y="106" text-anchor="middle" font-weight="730" font-size="24" fill="#2753c4">age &lt; 12</text>
+<rect x="50" y="125" width="64" height="62" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<circle cx="50" cy="156" r="5" fill="#e6edff" stroke="none" stroke-width="2"/>
+<circle cx="114" cy="156" r="5" fill="#e6edff" stroke="none" stroke-width="2"/>
+<text x="82" y="165" text-anchor="middle" font-weight="750" font-size="26" fill="#2753c4">9</text>
+<rect x="133" y="125" width="64" height="62" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<circle cx="133" cy="156" r="5" fill="#e6edff" stroke="none" stroke-width="2"/>
+<circle cx="197" cy="156" r="5" fill="#e6edff" stroke="none" stroke-width="2"/>
+<text x="165" y="165" text-anchor="middle" font-weight="750" font-size="26" fill="#2753c4">10</text>
+<rect x="216" y="125" width="64" height="62" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<circle cx="216" cy="156" r="5" fill="#e6edff" stroke="none" stroke-width="2"/>
+<circle cx="280" cy="156" r="5" fill="#e6edff" stroke="none" stroke-width="2"/>
+<text x="248" y="165" text-anchor="middle" font-weight="750" font-size="26" fill="#2753c4">11</text>
+<rect x="334" y="68" width="282" height="141" rx="14" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="475" y="106" text-anchor="middle" font-weight="730" font-size="24" fill="#057568">age ≥ 12</text>
+<rect x="360" y="125" width="64" height="62" rx="10" fill="#057568" stroke="none" stroke-width="1.5"/>
+<circle cx="360" cy="156" r="5" fill="#d7f5eb" stroke="none" stroke-width="2"/>
+<circle cx="424" cy="156" r="5" fill="#d7f5eb" stroke="none" stroke-width="2"/>
+<text x="392" y="165" text-anchor="middle" font-weight="750" font-size="26" fill="#fff">12</text>
+<rect x="443" y="125" width="64" height="62" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<circle cx="443" cy="156" r="5" fill="#d7f5eb" stroke="none" stroke-width="2"/>
+<circle cx="507" cy="156" r="5" fill="#d7f5eb" stroke="none" stroke-width="2"/>
+<text x="475" y="165" text-anchor="middle" font-weight="750" font-size="26" fill="#057568">13</text>
+<rect x="526" y="125" width="64" height="62" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<circle cx="526" cy="156" r="5" fill="#d7f5eb" stroke="none" stroke-width="2"/>
+<circle cx="590" cy="156" r="5" fill="#d7f5eb" stroke="none" stroke-width="2"/>
+<text x="558" y="165" text-anchor="middle" font-weight="750" font-size="26" fill="#057568">14</text>
+</g>
+</svg>

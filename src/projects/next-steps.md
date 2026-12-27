@@ -1,41 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第26章</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">⏱️ ~30 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">🎯 Intermediate</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">约 30 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">进阶</span>
 </div>
 
 # Chapter 26: 下一步去哪？（路线地图 + Git 入门）
 
-> 📝 **Before You Continue:** 你已亲手做完三个项目：
-> - [第23章 互动文字冒险](text-adventure.md) —— 字典 + 函数 + 状态机
-> - [第24章 数据小分析](data-analysis.md) —— 列表/字典 + 排序 + 可视化
-> - [第25章 算法挑战擂台](algorithm-arena.md) —— 二分 / 去重排序 / 递归 DP
->
-> 这一章不再写新代码，而是给你一张**地图**：往哪走、怎么走、带什么工具走。
+从前面三个项目里挑一个，给它加一条新要求。比如让古堡游戏能保存进度，或者在成绩表里正确处理并列第一。
 
-走到这里，你已经不是"零基础"了——你会用 Python 表达想法、组织数据、写出能跑的小作品，甚至能解 USACO Bronze 风格的题。接下来不是"学完了"，而是"**选一条路继续深入**"。本章给你四条常见路线 + 一个必备工具（Git）+ 一份资源清单，最后送你一句话。
+修改前先用 Git 存下能运行的版本。完成后请同学从头试一次，把他最先问你的问题记下来。那往往就是下一次值得改的地方。
 
-<div class="story-scene">
-<strong>🎬 开场小剧场：毕业路线图导师递来地图</strong>
-<p>算法游乐场终于建成了：入口、灯光、档案室、擂台、数据看板都能运行。小派站在出口却有点迷茫：“接下来我该去哪？”</p>
-<p>毕业路线图导师 roadmap 把地图摊开：“你不是结束了，而是有资格选择路线了。竞赛、AI、Web、开源，每条路都从今天的 Python 地基长出来。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>盘点自己已经掌握的 Python 和算法能力。</li>
-<li>选择算法竞赛、AI、Web 或开源路线。</li>
-<li>理解 Git 为什么是长期学习的底座工具。</li>
-<li>学会用作品集记录自己的项目。</li>
-<li>制定下一阶段的学习计划。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：学完就丢怪</strong>
-<p>它会让你看完一本书就停下，不复盘、不做项目、不保存代码。打败它的方法是：把作品放进 Git 仓库，选一条路线继续做下去。</p>
-</div>
+[第23章 互动文字冒险](text-adventure.md) · [第24章 数据小分析](data-analysis.md) · [第25章 算法挑战擂台](algorithm-arena.md)
 
 ---
 
@@ -47,7 +22,7 @@
 - **算法直觉**：知道"慢的解"和"快的解"差在哪（O(n) vs O(n²) vs O(log n)）。
 - **项目经验**：三个完整可运行的作品，能写进你的"作品集"。
 
-> 💡 **Key Insight:** 这些能力是"可迁移"的——不管你选哪条路线，它们都是底盘。路线不同，只是"往上叠什么"不同。
+> 💡 **要点** 这些能力是"可迁移"的——不管你选哪条路线，它们都是底盘。路线不同，只是"往上叠什么"不同。
 
 下面这张图把四条路线和它们共用的底座（Git）一次摆清，你可以把它当作本章的"总地图"：
 
@@ -60,11 +35,11 @@
 ## 26.2 🚀 路线 A：算法竞赛（USACO）
 如果你喜欢"解谜 + 比快慢"，这是最纯粹的思维训练。
 
-- **下一步目标**：从 Bronze 刷到 Silver。Silver 会考堆、二分答案、前缀和、简单图论——[第25章](algorithm-arena.md) 的二分和 DP 正是地基。
+- **下一步目标**　从 [第 25 章](algorithm-arena.md) 的查找和递推练起。准备从 Bronze 进阶到 Silver 时，可以接着练前缀和、二分答案、堆和简单图遍历。练习顺序可以按自己的薄弱点调整，参赛时以当场题目和规则为准。
 - **怎么练**：每天 1–2 道，先保证写对，再逼自己想更快的解法。
 - **心态**：竞赛不是为了奖牌，而是把"脑子练快、写码写稳"——这对做任何事都有用。
 
-> 📝 **Note:** 国内也有类似赛事（如 CSP-J/S、NOIP），路线相通。先打地基，再按自己所在体系选赛。
+> 📝 **注意** 国内也有类似赛事（如 CSP-J/S、NOIP），路线相通。先打地基，再按自己所在体系选赛。
 
 ---
 
@@ -107,7 +82,7 @@
 你的文件夹  --git add-->  暂存区(准备存档的东西)  --git commit-->  历史存档(永久快照)  --git push-->  GitHub(云端备份)
 ```
 
-### 最常用的几条命令
+以下命令按用途分组。第一次用 Git，先看下方的安装与署名检查。第 1 至 3 步就能在本地保存版本。第 4、5 步用于发布到自己的空仓库，第 6 步适用于另一个文件夹里的副本。请把尖括号及其中的文字换成实际地址。
 
 ```bash
 # 1) 在一个文件夹里"开启"版本管理（只需一次）
@@ -115,7 +90,7 @@ git init
 
 # 2) 把改动"放进暂存区"（告诉 Git：这些文件我要存）
 git add adventure.py          # 只存某个文件
-git add .                     # 存当前目录所有改动
+# 想暂存整个目录时，先用 git status 核对文件，再考虑 git add .
 
 # 3) "存档"——提交一次快照，并写一句说明
 git commit -m "完成了古堡探险的第一版"
@@ -135,9 +110,9 @@ git pull                      # 之后拉取别人/其他设备的更新
 
 > 🤔 **Why 要 `add` 再 `commit` 两步？** `add` 是"挑选这一批要存什么"，`commit` 是"真正拍快照"。分开让你能灵活地"这次只存档游戏逻辑、不存档调试用的临时文件"——精细控制每一次存档的内容。
 
-> ⚠️ **Warning:** 第一次 `push` 前要在 GitHub 网页建一个**空仓库**，并用 `git remote add origin <地址>` 把本地和云端连起来。别把密码写进代码再 `push`——敏感信息（密钥、token）永远放本地配置文件，别提交。
+> ⚠️ **提醒** 第一次 `push` 前要在 GitHub 网页建一个**空仓库**，并用 `git remote add origin <地址>` 把本地和云端连起来。别把密码写进代码再 `push`——敏感信息（密钥、token）永远放本地配置文件，别提交。
 
-**全新环境第一次用 Git，先做这三件事**（每台电脑只需做一次）：
+**第一次使用时怎样检查环境？**
 
 **① 确认 Git 已经装好**
 
@@ -147,24 +122,29 @@ git --version
 
 能打印出版本号（例如 `git version 2.4x`）就说明可用。提示"找不到命令"，就去 [git-scm.com](https://git-scm.com/) 下载安装，装完**关掉终端重新打开**再试。
 
-**② 设置署名和邮箱**
+**② 在项目目录检查提交署名**
 
 ```bash
-git config --global user.name "你的名字"
-git config --global user.email "你的邮箱"
+git config --get user.name
+git config --get user.email
 ```
 
-这两行决定每次"存档"上署名是谁。**不设置就提交，会直接报错 `Author identity unknown`**，提交失败——这不是代码问题，补上配置即可。
+如果已经是想用的名字和邮箱，就保留它们。没有显式配置时，Git 有时能从环境推断身份。如果看到 `Author identity unknown`，说明它无法确定可用的署名。
 
-邮箱会写进每一条提交记录里对外可见，建议用一个愿意公开的地址；GitHub 也提供 `你的用户名@users.noreply.github.com` 这种隐私邮箱可以用。
+提交记录里会包含邮箱。希望隐藏个人邮箱时，从 GitHub 的邮箱设置复制分配给自己的完整 noreply 地址。有的地址含有数字 ID 和加号，别凭用户名拼写。
 
-**③ 第一次推送要做一次认证**
+要为这个项目设置署名，先在项目目录里运行 `git init`，再把下方引号里的内容换成自己的信息。若想把设置作为这台电脑上当前用户的默认值，可在 `git config` 后加 `--global`。仓库自己的配置可以覆盖这个默认值。
 
-现在的 GitHub 不接受用密码推送。第一次 `git push` 时会自动弹出浏览器让你登录授权（macOS 弹出钥匙串、Windows 弹出 Git Credential Manager），跟着提示走一遍，之后就不用再输了。
+```bash
+git config user.name "你的名字"
+git config user.email "你选用的提交邮箱"
+```
 
-> 📝 **上面这段命令速查的前提：** 已经装好 Git、配置过署名邮箱、并完成过首次认证。这三件事都做过以后，平时的流程就只剩下 `add → commit → push` 三步。
+**③ 推送时检查远程地址**
 
-> 💡 **Key Insight:** Git 不是"写代码"的工具，而是"**保护你写代码成果**"的工具。哪怕你只走 AI 或 Web 一条路，养成"每次完成一点就 `commit`"的习惯，将来一定感谢现在的自己。
+只在本地提交不需要 GitHub 登录。准备推送时，用 `git remote -v` 查看地址。HTTPS 地址可能由凭据管理器处理，也可能引导你在浏览器授权。GitHub 不接受账号密码作为 HTTPS 推送凭据。使用 SSH 地址时，Git 会通过配置好的 SSH 密钥认证。已有有效凭据时，推送可能没有登录提示。
+
+> 💡 **要点** Git 不是"写代码"的工具，而是"**保护你写代码成果**"的工具。哪怕你只走 AI 或 Web 一条路，养成"每次完成一点就 `commit`"的习惯，将来一定感谢现在的自己。
 
 ---
 
@@ -180,7 +160,7 @@ git config --global user.email "你的邮箱"
 | 题库 | USACO 官网(usaco.org)、LeetCode、Codeforces | 刷题练手感 |
 | 社区 | GitHub、Stack Overflow、国内技术论坛 | 提问、读源码、找伙伴 |
 
-> 📝 **Note:** 资源在精不在多。挑**一门课 + 一个题库**坚持半年，远胜收藏 20 个链接从不打开。
+> 📝 **注意** 资源在精不在多。挑**一门课 + 一个题库**坚持半年，远胜收藏 20 个链接从不打开。
 
 ---
 
@@ -198,21 +178,7 @@ git config --global user.email "你的邮箱"
 
 ---
 
-## 🏅 本章通关徽章：路线图制定者
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“路线图制定者”徽章：</strong>
-<ul>
-<li>能盘点自己已经完成的项目和能力。</li>
-<li>能在竞赛、AI、Web、开源中选择下一条路线。</li>
-<li>能说清 Git 对长期学习和作品管理的作用。</li>
-<li>能给自己写出下一阶段 4 周学习计划。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 26
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -224,9 +190,9 @@ git config --global user.email "你的邮箱"
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 内容 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -235,7 +201,7 @@ git config --global user.email "你的邮箱"
 | 资源策略 | 少而精，立刻行动 | 收藏≠掌握 |
 | 计算思维 | 拆问题/抽象/自动化 | 一辈子的超能力，超越代码本身 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 我该先选哪条路线？**
 > A: 跟着"让你最上头"的那个走。喜欢解谜选竞赛，喜欢让数据说话选 AI，喜欢做能用的东西选 Web，喜欢读别人代码选开源。**兴趣**是最好的续航电池。
@@ -246,7 +212,7 @@ git config --global user.email "你的邮箱"
 **Q3: 不打算当程序员，这些还有用吗？**
 > A: 极有用。计算思维帮你更清晰地拆解任何复杂问题，Git 帮你管理任何"会变动的文件"，而"让想法变成现实"的掌控感，会渗透到你学习和生活的方方面面。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 这是全书的**最后一章**——没有"下一章"，只有"你自己的下一章"。你可以把本章当作一份**出发地图**：
 
@@ -258,9 +224,7 @@ git config --global user.email "你的邮箱"
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 26.A · 路线选择 🟢
 
@@ -315,9 +279,9 @@ git config --global user.email "你的邮箱"
 从四条路线（竞赛 / AI / Web / 开源）里选**一条**作为接下来三个月的主线，用三句话写下：① 为什么选它；② 这周要做的第一件小事；③ 怎么判断自己"在进步"。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 这不是编程题，而是"给自己定目标"的练习。示例（选 Web）：
+**思路** 这不是编程题，而是"给自己定目标"的练习。示例（选 Web）：
 
 ```
 ① 我选 Web，因为我想做出同学能直接打开用的小工具。
@@ -325,7 +289,7 @@ git config --global user.email "你的邮箱"
 ③ 进步标志：能独立从零跑起一个本地网页，并解释每段代码在干嘛。
 ```
 
-**Key points:**
+**要点**
 - 目标要具体、可检验，别写"我要变强"这种空话。
 - 写下来 = 给自己一个承诺。
 
@@ -338,27 +302,20 @@ git config --global user.email "你的邮箱"
 在第23章的 `adventure.py` 所在文件夹里，执行 `git init`，把文件 `add` 并 `commit` 一次，提交说明写"迷雾古堡探险 v1"。验证 `git log` 能看到这条记录。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 按 26.6 的四步来。
+在 VS Code 中打开 `adventure.py` 所在文件夹并新建终端。先运行 `git init`，按 26.6 检查当前项目的署名和邮箱。确认无误后再执行下面的命令。
 
 ```bash
-cd <adventure.py 所在文件夹>
-
-# 全新环境第一次用 Git 才需要这两行（做过一次就永久生效）
-git config --global user.name "你的名字"
-git config --global user.email "你的邮箱"
-
-git init
 git add adventure.py
 git commit -m "迷雾古堡探险 v1"
 git log --oneline          # 应看到一条提交记录
 ```
 
-**Key points:**
+**要点**
 - `git log` 是"查看存档历史"，能确认提交成功。
 - 出错时 `git status` 会告诉你当前处在哪一步。
-- `commit` 报 `Author identity unknown` 就是漏了那两行 `git config`——补上再提交即可，不用重新 `init`。
+- 若出现 `Author identity unknown`，回到 26.6 检查署名，补好缺失的信息再提交。无需重新初始化仓库。
 
 </details>
 
@@ -366,30 +323,34 @@ git log --oneline          # 应看到一条提交记录
 
 **Problem 26.3 — 把成绩项目改成"可复用函数"** 🟡 Medium
 
-把 [第24章](data-analysis.md) 的统计逻辑，封装成一个函数 `report(scores: dict)`，打印最高/最低/平均并画出文本柱状图。这样换一份数据只要调用一次。
+把[第 24 章](data-analysis.md)的统计逻辑封装成 `report(scores: dict)`，打印最高分、最低分、平均分，并按分数从高到低画文本柱状图。沿用每整格 2 分、半格 1 分的规则。空字典和无效分数应抛出 `ValueError`。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 把第24章散落的代码收进一个函数。
+**思路** 先检查数据，再计算统计量。用整除求整格数，用余数决定是否补半格。
 
 ```python
-def report(scores):
+def report(scores: dict):
+    if not scores:
+        raise ValueError("至少需要一条成绩")
+    for name, score in scores.items():
+        if type(score) is not int or not 0 <= score <= 100:
+            raise ValueError(f"{name} 的分数应为 0 到 100 的整数")
     hi = max(scores.values())
     lo = min(scores.values())
     avg = sum(scores.values()) / len(scores)
     print(f"最高 {hi} / 最低 {lo} / 平均 {avg:.2f}")
     ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     for name, s in ranked:
-        print(f"{name} | {'█' * (s // 2)} {s}")
+        bar = "█" * (s // 2) + "▌" * (s % 2)
+        print(f"{name} | {bar} {s}")
 
 # 换数据只要换字典
 report({"A": 70, "B": 90, "C": 85})
 ```
 
-**Key points:**
-- 封装后"数据"和"逻辑"彻底分离，正是工程化的第一步。
-- 这也为你"作品集"里可复用的小工具打了样。
+对比 84 分和 85 分。两行都有 42 个整格，85 分多半格。再试 0 分和 1 分，只有后者能看到半格。
 
 </details>
 
@@ -400,15 +361,15 @@ report({"A": 70, "B": 90, "C": 85})
 去 GitHub 找一个你用过/感兴趣的项目，读它的 `README` 和文档，找一处**错别字、过时链接或不清楚的说明**，按项目 `CONTRIBUTING` 指引提一个修正（文档类 PR 最友好）。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 这是"协作入门"，不写算法，只练流程。
+**思路** 这是"协作入门"，不写算法，只练流程。
 
 1. 在 GitHub 打开目标仓库 → 点 `Fork` 复制到你自己账号。
 2. 改那一处文档 → `git commit` → `git push` 到你 Fork。
 3. 回原仓库点 `New Pull Request`，写清"改了什么、为什么"。
 
-**Key points:**
+**要点**
 - 文档 PR 几乎不会被拒，是安全的第一次协作。
 - 重点不是改了什么，而是**走通"fork→改→提 PR"全流程**——之后改代码就轻车熟路。
 
@@ -421,9 +382,9 @@ report({"A": 70, "B": 90, "C": 85})
 结合你选的路线，设计下一个完整小项目（1 段描述 + 用到的 3 个本书知识点 + 一个最小可运行原型的目标）。例如竞赛路线："写一个'给定数组找两数之和下标'的小工具，用到列表、循环、字典；原型能读输入并打印结果。"
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用"描述 + 知识点 + 原型目标"三要素框定范围，避免眼高手低。
+**思路** 用"描述 + 知识点 + 原型目标"三要素框定范围，避免眼高手低。
 
 ```
 路线：Web
@@ -432,7 +393,7 @@ report({"A": 70, "B": 90, "C": 85})
 原型目标：本地能跑起来，添加一条待办后页面出现它，刷新不丢(用文件存)。
 ```
 
-**Key points:**
+**要点**
 - "最小可运行原型"比"宏大蓝图"重要——先让它能跑，再慢慢加。
 - 明确用到的本书知识点，能帮你确认"地基够不够"。
 

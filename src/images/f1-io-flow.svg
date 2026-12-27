@@ -32,5 +32,5 @@
 
   <!-- 例子说明 -->
   <rect x="40" y="210" width="680" height="34" rx="8" fill="#1e293b"/>
-  <text x="380" y="232" text-anchor="middle" font-size="14" fill="#94a3b8" font-family="Courier New, monospace">键盘输入 "小龙,14"  →  算票价/判断  →  屏幕打印 "欢迎 小龙！票价30元"</text>
+  <text x="380" y="232" text-anchor="middle" font-size="14" fill="#94a3b8" font-family="Courier New, monospace">输入“小龙”和“2”  →  30 × int("2") = 60  →  标准票 2 张，共 60 元</text>
 </svg>

@@ -1,44 +1,22 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第21章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">⏱️ ~40 min read</span>
-  <span style="background:#fef2f2; color:#ef4444; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(239,68,68,0.2);">🎯 Advanced</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">约 40 分钟</span>
+  <span style="background:#fef2f2; color:#ef4444; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(239,68,68,0.2);">拓展</span>
 </div>
 
 # Chapter 21: 基础数据结构（栈 / 队列 / 链表模拟）
 
-> 📝 **Before You Continue:** 先读完 [列表 list](../data-structures/lists.md)（知道 Python 的 `list` 能 `append`、`pop`、用下标取数）。本章在列表之上，认识三种"有性格"的数据结构：栈、队列、链表——它们不是新语言特性，而是**用已有的工具，按特定规则组织数据**。
+三位游客依次排队，下一位上车的是最早来的人。三次输入依次写进编辑器，点一次撤销，消失的却是最后一次输入。
 
-你去食堂打饭，队伍有头有尾（先来先打）；你叠盘子，只能从最上面拿（最后放的先拿）；你玩解谜游戏，想反悔就一步步"撤销"——这些日常场景，背后就是三种最基础的数据结构。选对结构，程序能快一半；选错，代码又绕又慢。**数据结构的核心，就是"让数据按你需要的顺序进出"。**
+把这三次操作写成 A、B、C。队列先取出 A，栈先取出 C。再试一种规则，让每张卡写明下一张在哪里，看看把新卡插到中间需要改哪几条记录。
 
-<div class="story-scene">
-<strong>🎬 开场小剧场：三位管理员吵起来了</strong>
-<p>游乐场仓库来了三批物品：一摞盘子、一队游客、一串寻宝线索。小派想全都用同一种列表管理，结果撤销操作乱了、排队顺序错了、线索也接不上。</p>
-<p>栈管理员说：“最后来的先处理。”队列管理员说：“先来的先服务。”链表向导说：“我不靠编号，我靠下一站线索。”这章就是认识三种有性格的数据结构。</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用一摞盘子理解栈的后进先出。</li>
-<li>用食堂排队理解队列的先进先出。</li>
-<li>用寻宝线索理解链表的一节接一节。</li>
-<li>知道什么时候用 <code>deque</code> 而不是普通列表。</li>
-<li>把“数据怎么进出”当成选择结构的第一问题。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：队列 pop(0) 卡顿怪</strong>
-<p>它看起来能工作，但每次从队头弹出都要让后面所有人往前挪。打败它的武器是 <code>collections.deque</code> 和 <code>popleft()</code>。</p>
-</div>
+[列表 list](../data-structures/lists.md)
 
 ---
 
 ## 🧮 算法小课堂（接第17章首发）
 
-> **不同结构适合不同操作，选对结构程序快一半。**
->
-> 第17章我们学会给算法"称重"（Big-O）。但光会称重不够——很多时候**瓶颈不在算法，而在你存数据的方式**。比如"总从一头进出"用栈最快，"两端分别进出"用队列最自然。本章三样结构，就是给你的工具箱按"进出顺序"分类。
+> 一摞盘子从最上面取，排队的人从队首离开。先想清楚下一个应该取谁，再决定用 `list` 的末尾还是 `deque` 的两端来操作。最后再看看节点之间怎样用引用连成链表。
 
 ---
 
@@ -69,11 +47,11 @@ print(stack)              # ['小明', '小红']
 ['小明', '小红']
 ```
 
-> 💡 **Key Insight:** 栈最适合"最后发生的，最先处理"的场景——比如浏览器"后退"按钮、文本编辑器"撤销（Ctrl+Z）"、函数调用（没错，第20章的递归就是靠系统的栈在背后记录每一步的！）。
+> 💡 **要点** 栈最适合"最后发生的，最先处理"的场景——比如浏览器"后退"按钮、文本编辑器"撤销（Ctrl+Z）"、函数调用（没错，第20章的递归就是靠系统的栈在背后记录每一步的！）。
 
 ### 🧠 Mental Model: 栈像一摞盘子
 
-![栈 vs 队列对比](../images/alg2-stack-queue.svg)
+![栈在顶端放入、取出，C 先出。队列从右端加入，从左端取出，甲先出。](../images/alg2-stack-queue.svg)
 
 上图左边就是栈：只能从 TOP 那一端 push/pop，最后放上去的 C 最先被取走。
 
@@ -105,7 +83,7 @@ print(q)              # deque(['乙', '丙'])
 deque(['乙', '丙'])
 ```
 
-> ⚠️ **Warning:** 别用普通 `list` 的 `pop(0)` 当队列！每出队一次，后面所有元素都要往前挪，n 个人排队总操作数约 O(n²)。人多就卡。`deque.popleft()` 才是正解，O(1)。
+> ⚠️ **提醒** 别用普通 `list` 的 `pop(0)` 当队列！每出队一次，后面所有元素都要往前挪，n 个人排队总操作数约 O(n²)。人多就卡。`deque.popleft()` 才是正解，O(1)。
 
 > 🤔 **Why 叫 deque？** `deque` = **d**ouble-**e**nded **que**ue（双端队列）：两端都能快速进出。它既能当队列（尾进头出），也能当栈用，是个"全能选手"。
 
@@ -143,22 +121,30 @@ while cur is not None:
 3
 ```
 
-> 💡 **Key Insight:** 链表的强项是：**在已经找到插入/删除位置，并拿到所需节点引用的前提下**，改一下 `next` 指针就能用 O(1) 完成操作，不用挪动其他节点。若还要先查找位置，查找本身通常是 O(n)；"找第 k 个"也得从头数过去（不能像 `list[k]` 直接跳到）。**没有万能结构，只有合不合适。**
+```text
+cur
+ ↓
+ n1                 n2                 n3
+[data 1 | next] → [data 2 | next] → [data 3 | next] → None
+```
 
-> 📝 **Note:** 真实工程里 Python 常用 `list` 或 `deque` 代替手写链表（它们更快更好用）。但链表是**理解"指针/引用"和后面树、图算法**的基石——竞赛里很多数据结构都建立在它的思想上。
+第一次打印 1 后，`cur = cur.next` 让 `cur` 指向 n2。再走两步，它依次指向 n3 和 `None`。变的是 `cur`，三个节点之间的连线没有变。回到 `n1` 仍能读完整条链。
+> 💡 **要点** 链表的强项是：**在已经找到插入/删除位置，并拿到所需节点引用的前提下**，改一下 `next` 指针就能用 O(1) 完成操作，不用挪动其他节点。若还要先查找位置，查找本身通常是 O(n)；"找第 k 个"也得从头数过去（不能像 `list[k]` 直接跳到）。**没有万能结构，只有合不合适。**
 
-🔍 **计算思维聚焦（抽象与建模 Abstraction & Modeling）：** 栈、队列、链表都不是新东西，而是**同一种 `list` 数据，换一种"进出规则"和组织方式**。这就是抽象的力量——把"顺序"这件事，建模成不同性格的结构，分别适配不同问题。
+> 📝 **注意** 真实工程里 Python 常用 `list` 或 `deque` 代替手写链表（它们更快更好用）。但链表是**理解"指针/引用"和后面树、图算法**的基石——竞赛里很多数据结构都建立在它的思想上。
+
+把甲、乙、丙按顺序放进去。要先取出丙，就按栈的规则操作。要先取出甲，就按队列的规则操作。栈和队列规定了进出顺序，链表描述的是节点之间怎样连接。
 
 ---
 
 ## 21.4 三种结构怎么选（速查表）
 | 结构 | 进出规则 | 典型场景 | Python 实现 | 关键操作代价 |
 |------|---------|---------|------------|------------|
-| **栈 Stack** | 后进先出 LIFO | 撤销、函数调用、括号匹配 | `list.append` / `list.pop` | 两端 O(1) |
-| **队列 Queue** | 先进先出 FIFO | 排队、任务调度、广度优先搜索 | `collections.deque` | 两端 O(1) |
-| **链表 List** | 顺着 `next` 串 | 频繁中间插入/删除、建模链式关系 | `Node` 类 | 已找到位置后插入 O(1)，查找/随机访问 O(n) |
+| **栈 Stack** | 后进先出 LIFO | 撤销、函数调用、括号匹配 | `list` 末尾的 `append` 和 `pop()` | 追加均摊 O(1)，末尾弹出 O(1) |
+| **队列 Queue** | 先进先出 FIFO | 排队、任务调度、广度优先搜索 | `deque` 右端 `append`，左端 `popleft` | 两端添加和取出均为 O(1) |
+| **链表 Linked List** | 顺着 `next` 走 | 在已知节点后插入 | `Node` 对象 | 已有节点引用时在其后插入 O(1)，从头查找 O(n) |
 
-> ⚡ **Pro Tip:** 写题时先问自己一句："数据该从哪头进、哪头出？"——答案几乎直接告诉你该用栈还是队列。这是竞赛里省时间的肌肉记忆。
+> ⚡ **小技巧** 写题时先问自己一句："数据该从哪头进、哪头出？"——答案几乎直接告诉你该用栈还是队列。这是竞赛里省时间的肌肉记忆。
 
 ---
 
@@ -220,21 +206,7 @@ print("请", served, "入场！剩下：", list(ticket_line))
 
 ---
 
-## 🏅 本章通关徽章：结构管理员
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“结构管理员”徽章：</strong>
-<ul>
-<li>能用“叠盘子”解释栈的后进先出。</li>
-<li>能用“排队打饭”解释队列的先进先出。</li>
-<li>能说出为什么队列推荐用 <code>deque</code>。</li>
-<li>能用“线索串联”解释链表的基本想法。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 21
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -246,9 +218,9 @@ print("请", served, "入场！剩下：", list(ticket_line))
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -257,10 +229,10 @@ print("请", served, "入场！剩下：", list(ticket_line))
 | 链表 | `Node` + `next` 指针串起来 | 已找到位置后插入快，理解树/图的基础 |
 | 选结构 | 先看"从哪进从哪出" | 选对结构，程序快一半 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 既然 `list` 能当栈也能当队列，为什么还要学 `deque`？**
-> A: `list` 当栈没问题（末尾进出 O(1)），但**当队列**从头部 `pop(0)` 要挪动整列，人多就慢。排队请用 `deque`，两端都 O(1)。
+> A: 列表末尾追加偶尔要扩容，连续追加多次，平均到每次是 O(1)，这就是“均摊”。列表从头部 `pop(0)` 要移动后面的元素。用 `deque.popleft()` 从左端取出就能省掉这些移动。
 
 **Q2: 链表比 `list` 好在哪儿？值得手写吗？**
 > A: 已经找到位置并拿到所需节点引用时，链表能通过改指针快速完成中间插入/删除；若要先查找位置，仍通常需要 O(n)。Python 里 `list`/`deque` 通常更好用。学链表主要为了**理解指针思想**——它为后面树、图、动态数据结构打底，竞赛里常考。
@@ -268,7 +240,7 @@ print("请", served, "入场！剩下：", list(ticket_line))
 **Q3: 栈和队列能互相替代吗？**
 > A: 不能。它们进出顺序相反：栈处理"最近的"，队列处理"最早的"。场景错配会出逻辑 bug（比如用栈排食堂队，先来的反而最后打饭）。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第22章 贪心与模拟](greedy-simulation.md)** 的"模拟题"里，排队、状态维护经常用到队列和栈。
 - **[项目三：算法挑战擂台](../projects/algorithm-arena.md)** 中，括号匹配、广度优先搜索等题都直接用到本章结构。
@@ -277,9 +249,7 @@ print("请", served, "入场！剩下：", list(ticket_line))
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 21.A · 撤销栈 🟢
 
@@ -314,7 +284,7 @@ print("请", served, "入场！剩下：", list(ticket_line))
 <details>
 <summary>💡 提示 / 答案要点</summary>
 
-因为头部弹出后，后面元素都要前移，单次 O(n)。`deque.popleft()` 两端操作是 O(1)。
+因为列表头部弹出后，后面的元素都要前移，单次 O(n)。`deque.popleft()` 从左端弹出，单次 O(1)。
 
 </details>
 
@@ -333,13 +303,13 @@ print("请", served, "入场！剩下：", list(ticket_line))
 
 用栈实现：输入 `"()()()"`，输出它是否完全配对（True/False）。可参考擂台题思路。
 
-**Sample Input:** `"()()()"`
-**Sample Output:** `True`
+**输入示例** `"()()()"`
+**输出示例** `True`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 左括号入栈；右括号时若栈空则失败，否则弹一个；最后栈空即成功。
+**思路** 左括号入栈；右括号时若栈空则失败，否则弹一个；最后栈空即成功。
 
 ```python
 def is_balanced(s):
@@ -358,7 +328,7 @@ print(is_balanced("()()()"))   # True
 print(is_balanced("(()"))      # False
 ```
 
-**Key points:** 输出 `True`。栈的"后进先出"恰好匹配括号"后开的先闭合"。
+**要点** 输出 `True`。栈的"后进先出"恰好匹配括号"后开的先闭合"。
 
 </details>
 
@@ -368,13 +338,13 @@ print(is_balanced("(()"))      # False
 
 有 5 位游客依次到来：`["小明","小红","小刚","小美","小帅"]`。每轮窗口叫号（队首）入场，请模拟并打印每轮"谁入场、还剩谁"。
 
-**Sample Input:** `names = ["小明","小红","小刚","小美","小帅"]`
-**Sample Output:** 依次打印 `请 小明 入场！... 请 小帅 入场！`
+**输入示例** `names = ["小明","小红","小刚","小美","小帅"]`
+**输出示例** 依次打印 `请 小明 入场！... 请 小帅 入场！`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 全部入队后，不断 `popleft()` 直到队空，每轮打印队首姓名与剩余名单。
+**思路** 全部入队后，不断 `popleft()` 直到队空，每轮打印队首姓名与剩余名单。
 
 ```python
 from collections import deque
@@ -387,7 +357,7 @@ while q:
     print(f"请 {served} 入场！剩下：{list(q)}")
 ```
 
-**Key points:** 严格按 FIFO 出队，`小明`最先、`小帅`最后。这就是队列"先来先服务"的本色。
+**要点** 严格按 FIFO 出队，`小明`最先、`小帅`最后。这就是队列"先来先服务"的本色。
 
 </details>
 
@@ -399,13 +369,17 @@ while q:
 
 给定一个单向链表 `1 → 2 → 3`，写代码把它**反转**成 `3 → 2 → 1`，并遍历打印。要求用 `Node` 类，手动改 `next` 指针。
 
-**Sample Input:** `1 → 2 → 3`
-**Sample Output:** `3 2 1`
+**输入示例** `1 → 2 → 3`
+**输出示例** `3 2 1`
 
 <details>
-<summary>💡 进阶选读 / 阅读理解：Solution (click to reveal)</summary>
+<summary>💡 进阶选读 / 阅读理解：展开参考解答</summary>
 
-**Approach:** 三指针法——`prev`（已反转部分的头）、`cur`（当前节点）、`nxt`（暂存下一个）。每步把 `cur.next` 指向 `prev`，再整体右移。
+先用手指按住节点 2。第一轮要让节点 1 的 `next` 改指 `None`。改完再顺着节点 1 找，还能找到节点 2 吗？
+
+![反转前，三个节点都在右边。每轮把右边的第一个节点接到左边的最前面。](../images/reverse-links.svg)
+
+`prev` 指向左边的链头，`cur` 指向右边的链头。改动 `cur.next` 之前，先用 `nxt` 记下右边的第二个节点。它就是下一轮的 `cur`。最后一轮右边只剩节点 3，记下的 `nxt` 是 `None`，循环就此结束。
 
 ```python
 class Node:
@@ -436,7 +410,7 @@ while head is not None:
 print(" ".join(out))   # 3 2 1
 ```
 
-**Key points:** 反转链表是链表最经典题，核心是"边走边改 `next` 指向"，并用 `nxt` 提前存好下一个，避免断链后找不到路。
+盖住图的最后一行。第二轮结束时，`prev` 指向节点 2，`cur` 指向节点 3。最后一次执行 `cur.next = prev`，会把哪两个节点连起来？从节点 3 出发，试着读出整条链。
 
 </details>
 
@@ -448,11 +422,11 @@ print(" ".join(out))   # 3 2 1
 
 不用 `deque`，只用两个**栈**（`list` 的 `append`/`pop`）实现一个"队列"：支持 `enqueue(x)`（入队）和 `dequeue()`（出队，返回队首）。说明思路并给出可运行代码。
 
-**Sample Input:** 依次 `enqueue(1)`, `enqueue(2)`, `enqueue(3)`, 再 `dequeue()`
-**Sample Output:** `1`（队首先出）
+**输入示例** 依次 `enqueue(1)`, `enqueue(2)`, `enqueue(3)`, 再 `dequeue()`
+**输出示例** `1`（队首先出）
 
 <details>
-<summary>💡 进阶选读 / 阅读理解：Solution (click to reveal)</summary>
+<summary>💡 进阶选读 / 阅读理解：展开参考解答</summary>
 
 **思路：** 一个栈 `in_stack` 负责接新元素（入队直接 `append`）。出队时，若 `out_stack` 空，就把 `in_stack` 所有元素倒进 `out_stack`——这一"倒"，顺序就反过来了，`out_stack` 的栈顶正好是**最早入队**的那个。之后从 `out_stack` `pop` 即可。
 
@@ -479,4 +453,6 @@ print(q.dequeue())   # 1
 print(q.dequeue())   # 2
 ```
 
-**Key points:** 每个元素最多被"倒"一次，均摊下来每次进出仍是 O(1)。这是竞赛里"用简单结构拼出复杂结构"的经典思维训练——也呼应了第20章分治"把问题换角度拆"。
+**要点** 每个元素最多被"倒"一次，均摊下来每次进出仍是 O(1)。这是竞赛里"用简单结构拼出复杂结构"的经典思维训练——也呼应了第20章分治"把问题换角度拆"。
+
+</details>

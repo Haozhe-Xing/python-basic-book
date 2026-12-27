@@ -25,10 +25,13 @@ jobs:
       - name: Install mdBook
         uses: taiki-e/install-action@v2
         with:
-          tool: mdbook
+          tool: mdbook@0.5.4
 
-      - name: Build book
-        run: mdbook build
+      - name: Build bilingual editions and keep existing Chinese URLs
+        run: |
+          mdbook build
+          python3 scripts/build_bilingual.py
+          cp -R book-bilingual/zh book-bilingual/en book/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

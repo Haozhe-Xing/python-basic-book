@@ -11,3 +11,7 @@ book/
 
 # WorkBuddy 本地数据（如需团队共享可移除此行）
 .workbuddy/
+
+# Optional Chinese and English editions
+/book-bilingual/
+__pycache__/

@@ -82,6 +82,8 @@ def check_binary_search(namespace: dict[str, object]) -> None:
 def check_dedupe_and_sort(namespace: dict[str, object]) -> None:
     dedupe = function(namespace, "dedupe_and_sort")
     assert dedupe([5, 3, 9, 3, 5, 1, 9, 7, 1]) == [1, 3, 5, 7, 9]
+    assert dedupe([-1, 2, -1, 0]) == [-1, 0, 2]
+    assert dedupe([7, 7, 7]) == [7]
     assert dedupe([]) == []
 
 
@@ -237,6 +239,13 @@ def check_data_analysis(namespace: dict[str, object]) -> None:
     assert namespace.get("average") == sum(scores.values()) / len(scores)
     assert ranked == [("小丽", 96), ("小明", 92), ("小芳", 88), ("小刚", 85), ("小红", 78), ("小强", 64)]
 
+    draw = function(namespace, "render_text_chart")
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        draw([("零", 0), ("偶", 84), ("奇", 85)])
+    assert output.getvalue().splitlines()[-3:] == [
+        "零 |  0", "偶 | " + "█" * 42 + " 84", "奇 | " + "█" * 42 + "▌ 85"]
+
 
 def check_ticket_validation(namespace: dict[str, object]) -> None:
     parse = function(namespace, "parse_ticket_count")
@@ -300,10 +309,10 @@ TESTS = [
     ExampleTest("退格模拟", "src/algorithms/greedy-simulation.md", "def type_and_backspace(s):", check_backspace, block_index=2),
     ExampleTest("贪心找零", "src/algorithms/greedy-simulation.md", "def min_coins(amount):", check_coins, block_index=3),
     ExampleTest("最短总等待", "src/algorithms/greedy-simulation.md", "def total_wait(times):", check_waiting_time, block_index=4),
-    ExampleTest("文字冒险：非法移动、拿钥匙与通关", "src/projects/text-adventure.md", "def play():", check_text_adventure, block_index=5),
+    ExampleTest("文字冒险：非法移动、拿钥匙与通关", "src/projects/text-adventure.md", "迷雾古堡探险 —— 一个用字典 + 函数驱动的互动文字冒险", check_text_adventure),
     ExampleTest("游客档案：建档、去重计分与冠军", "src/data-structures/nested-data.md", "# 算法游乐场 · 完整游客档案（嵌套数据版）", check_visitor_profiles, block_index=13),
     ExampleTest("游客档案：JSON 导出与读回", "src/data-structures/nested-data.md", "text = json.dumps(data, ensure_ascii=False, indent=2)", check_visitor_export, block_index=17),
-    ExampleTest("班级成绩：统计与排行榜", "src/projects/data-analysis.md", "ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)", check_data_analysis, block_index=8),
+    ExampleTest("班级成绩：统计与排行榜", "src/projects/data-analysis.md", "ranked = rank_scores(scores)", check_data_analysis, block_index=8),
     ExampleTest("异常处理：票数转换与范围校验", "src/functions/exceptions.md", "def parse_ticket_count(text):", check_ticket_validation, block_index=10),
     ExampleTest("文件数据：JSON 与 CSV 往返", "src/functions/files-data.md", "def save_json(path, players):", check_file_round_trip, block_index=16),
     ExampleTest("类型与测试：计分边界", "src/functions/testing-types.md", "def level_for_score(score: int) -> str:", check_score_rule_tests, block_index=15),

@@ -3,7 +3,7 @@
   <rect x="0" y="0" width="800" height="430" fill="#f8f9fc"/>
 
   <!-- 标题 -->
-  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e293b">贪心选择：每步都拿「当下最好」的那个</text>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e293b">贪心找零 · 用 25、10、5、1 分硬币凑出 67 分</text>
 
   <defs>
     <marker id="grArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -66,6 +66,6 @@
 
   <!-- 对比栏 -->
   <rect x="0" y="350" width="800" height="80" rx="0" fill="#1e293b"/>
-  <text x="400" y="382" text-anchor="middle" font-size="14" fill="#e2e8f0" font-family="Courier New, monospace">贪心：25+25+10+5+1+1 = 6 枚 ✅ 最少</text>
-  <text x="400" y="410" text-anchor="middle" font-size="14" fill="#94a3b8" font-family="Courier New, monospace">若乱选（如全用 1 分）→ 要 67 枚。每步选当下最优，恰好全局最优。</text>
+  <text x="400" y="382" text-anchor="middle" font-size="14" fill="#e2e8f0" font-family="Courier New, monospace">金额　25 + 25 + 10 + 5 + 1 + 1 = 67 分</text>
+  <text x="400" y="410" text-anchor="middle" font-size="14" fill="#94a3b8" font-family="Courier New, monospace">枚数　2 + 1 + 1 + 2 = 6 枚（全用 1 分则需要 67 枚）</text>
 </svg>

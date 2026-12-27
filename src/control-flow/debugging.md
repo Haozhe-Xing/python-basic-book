@@ -1,38 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第9章</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">⏱️ ~30 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">🎯 Intermediate</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">约 30 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">进阶</span>
 </div>
 
 # Chapter 9: 调试与调试思维 —— 像侦探一样"破案"
 
-> 📝 **Before You Continue:** 本章是前面三章的"体检课"——你要能看懂 [第6章 条件判断](conditionals.md)、[第7章 while](while-loops.md)、[第8章 for](for-loops.md) 写出的代码，才会知道它"哪里病了"。变量与运算符（[第2章](../foundations/variables.md)、[第4章](../foundations/operators.md)）也是读报错的基础。
+你写了一个倒数程序，想看到 `3 2 1`，屏幕却显示 `3 2`。没有红色报错，结果还是少了一项。
 
-先说句大实话：**写代码一定会写错，连高手也是。** 区别不在于"会不会出错"，而在于"出错后能不能又快又稳地抓到它"。这一章，我们不当"背语法的学生"，而当"破案侦探"：程序行为不对 → 读线索（报错/输出）→ 提假设 → 缩小范围 → 修复 → 验证。这套**调试思维**，比多记十个语法都值钱。
+在循环条件前记下计数器的值。它走到 1 了吗？如果到了却没有打印，先检查判断条件。一次只改一个地方，用刚才的输入重跑，再补一个从 1 开始的测试。
 
-> 💡 **Key Insight:** 调试不是"瞎改碰运气"，而是一套**可复用的系统方法**。学会了它，你以后学任何新语言、新框架都不怕——因为"定位问题"的能力是通用的。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：调试侦探接案</strong>
-<p>游乐场灯光矩阵突然不亮了。小派急得乱改代码，一会儿改变量名，一会儿删循环，结果问题越来越多。红色报错像一张皱巴巴的案发现场照片。</p>
-<p>调试侦探 debug 推了推放大镜：“别乱动现场。先读报错，再看变量，再缩小范围。bug 不是怪物，是留下线索的小偷。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>读懂报错里“谁、在哪、怎么了”。</li>
-<li>用 <code>print</code> 插探针观察中间值。</li>
-<li>把大范围问题一步步缩小。</li>
-<li>区分语法错误、名字错误、类型错误和缩进错误。</li>
-<li>修复后重新运行验证。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：乱改碰运气怪</strong>
-<p>它会诱惑你不看报错、直接乱删乱改。打败它的流程是：先读线索，提出假设，只改一处，重新验证。</p>
-</div>
+[第6章 条件判断](conditionals.md) · [第7章 while](while-loops.md) · [第8章 for](for-loops.md) · [第2章](../foundations/variables.md) · [第4章](../foundations/operators.md)
 
 ---
 
@@ -60,7 +38,7 @@ print("你好"          # ❌ 少了右括号
 ```
 SyntaxError: '(' was never closed
 ```
-> 📝 **Note:** 语法错是"写错格式"，Python **根本没运行**就先报错。看它指出的位置附近，找缺的括号、冒号、引号。第 6 章的 `if x = 5`（应为 `==`）也属于这类。
+> 📝 **注意** 语法错是"写错格式"，Python **根本没运行**就先报错。看它指出的位置附近，找缺的括号、冒号、引号。第 6 章的 `if x = 5`（应为 `==`）也属于这类。
 
 ### 🩺 错题诊所 ②：NameError（名字没定义）
 
@@ -71,7 +49,7 @@ print(x)              # ❌ x 从没定义过
 ```
 NameError: name 'x' is not defined
 ```
-> 💡 **Pro Tip:** 名字错最常见于**拼写不一致**——前面写 `score`、后面用 `scroe`。看到 `NameError`，先 Ctrl+F 搜这个名字，八成是打字手滑。
+> 💡 **小技巧** 名字错最常见于**拼写不一致**——前面写 `score`、后面用 `scroe`。看到 `NameError`，先 Ctrl+F 搜这个名字，八成是打字手滑。
 
 ### 🩺 错题诊所 ③：TypeError（类型不对）
 
@@ -95,7 +73,7 @@ print("你好")        # ❌ if 下面没缩进
 ```
 IndentationError: expected an indented block after 'if' statement
 ```
-> ⚠️ **Warning:** Python 靠缩进分块，该缩进的没缩进（或缩进忽多忽少）就会报这个。统一用 **4 个空格** 缩进，别把空格和 Tab 混用，能避开 90% 的缩进错。
+> ⚠️ **提醒** Python 靠缩进分块，该缩进的没缩进（或缩进忽多忽少）就会报这个。统一用 **4 个空格** 缩进，别把空格和 Tab 混用，能避开 90% 的缩进错。
 
 ---
 
@@ -141,7 +119,7 @@ print("剩余票数：", remaining)
 
 这里的 `remaining` 是程序根据内部数据算出的状态；如果断言失败，说明前面的程序逻辑破坏了"剩余票数应在 0 到总票数之间"这个不变量。
 
-> 💡 **Pro Tip:** `assert` 适合检查程序内部本应始终成立的不变量，帮助尽早暴露 bug；外部用户输入要用 `if` 等正常逻辑校验。运行 `python -O` 时，断言语句会被移除，所以不能依赖它做输入校验、安全检查或正式业务规则。
+> 💡 **小技巧** `assert` 适合检查程序内部本应始终成立的不变量，帮助尽早暴露 bug；外部用户输入要用 `if` 等正常逻辑校验。运行 `python -O` 时，断言语句会被移除，所以不能依赖它做输入校验、安全检查或正式业务规则。
 
 ---
 
@@ -168,7 +146,7 @@ print("剩余票数：", remaining)
 
 真卡住时，试试 **橡皮鸭法（Rubber Duck Debugging）**：找一只玩具鸭（或任意玩偶、甚至对空气），把你的代码**一行行讲给它对**。"这行是让 i 加 1，这行是把 i 加进 total……"——往往讲到某一行，你自己就突然发现："等等，这里逻辑不对！"
 
-> 📝 **Note:** 这法子看着像玄学，实则极有效：讲出口时，你被迫**把模糊的直觉变成精确的语言**，漏洞就暴露了。很多程序员工位上真有一只橡皮鸭。
+> 📝 **注意** 这法子看着像玄学，实则极有效：讲出口时，你被迫**把模糊的直觉变成精确的语言**，漏洞就暴露了。很多程序员工位上真有一只橡皮鸭。
 
 ---
 
@@ -217,21 +195,7 @@ print("和是", total)
 
 ---
 
-## 🏅 本章通关徽章：调试侦探
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“调试侦探”徽章：</strong>
-<ul>
-<li>能从报错信息里找出错误类型和位置。</li>
-<li>能用 <code>print</code> 观察关键变量。</li>
-<li>能把大范围问题一步步缩小。</li>
-<li>能做到“一次只改一处，然后重新验证”。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 9
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -244,9 +208,9 @@ print("和是", total)
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -257,7 +221,7 @@ print("和是", total)
 | 橡皮鸭法 | 讲给鸭听，讲着讲着就懂 | 逼自己把逻辑说精确 |
 | 删探针 | 调完清理调试代码 | 保持代码干净 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 报错信息太长是啥意思，要全看吗？**
 > A: 不用全看。抓**最后一行**的错误类型（SyntaxError/NameError…）和**箭头 `^` 指的位置**，那是最准确的"案发地"。上面的堆栈是调用链，初学先忽略。
@@ -271,7 +235,7 @@ print("和是", total)
 **Q4: 有没有比 print 更高级的调试法？**
 > A: 有，叫"断点调试"（debugger，如 VS Code 的调试器），能让程序**暂停在某行**、查看所有变量。但 `print` 调试够用到初学结束；想进阶时再学断点也不迟。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第10章 列表](../data-structures/lists.md) 起的数据结构**：数据结构一复杂，bug 也更隐蔽，`print` 和 `assert` 更是日常。
 - **[函数篇 · 作用域与递归](../functions/scope-recursion.md)**：递归出错时，"二分定位 + 断言"能救你于水火。
@@ -281,9 +245,7 @@ print("和是", total)
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 9.A · 报错分类 🟢
 
@@ -343,7 +305,7 @@ if score > 60
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
 **诊断：** `SyntaxError`（语法错）——`if` 行末尾**少了冒号 `:`**。Python 在解析阶段就报错，根本没运行。
 
@@ -353,7 +315,7 @@ if score > 60:        # ✅ 补冒号
     print("及格")
 ```
 
-**Key points:**
+**要点**
 - 看到 `SyntaxError` 先检查括号、冒号、引号是否配对。
 - `if / elif / else / while / for` 后面都必须有 `:`。
 
@@ -371,20 +333,20 @@ print("分数：" + score)
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
 **诊断：** `TypeError`——`"分数："` 是文字（str），`score` 是数字（int），不能 `+` 硬拼。
 
-**药方 A（用逗号，Python 自动拼接不同类型）：**
+**改法 A**　分开传给 `print`，用 `sep=""` 去掉默认的空格。
 ```python
-print("分数：", score)
+print("分数：", score, sep="")
 ```
 **药方 B（先把数字变文字）：**
 ```python
 print("分数：" + str(score))
 ```
 
-**Key points:**
+**要点**
 - 文字和数字相加必报 TypeError。
 - 用逗号最省心；要拼成单一字符串就用 `str()` 转换。
 
@@ -404,7 +366,7 @@ while i < 5:
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
 **诊断思路（二分定位）：** 在循环前后各插探针：`print("进循环前 i=", i)` 和循环后 `print("出循环 i=", i)`。会发现出循环时 `i == 5`，而条件是 `i < 5`——所以 `i == 5` 那一轮**没进去**，5 被漏掉。病根：条件 `< 5` 不含 5。
 
@@ -417,7 +379,7 @@ while i <= 5:        # ✅ 用 <= 才包含 5
 ```
 输出：`1 2 3 4 5`
 
-**Key points:**
+**要点**
 - "差一步 / 多一步"（off-by-one）是循环最常见的病，根子常在边界条件。
 - 探针看"进/出循环那一刻的变量值"，一眼锁定。
 
@@ -441,7 +403,7 @@ print("偶数和 =", sum)
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
 **两个语法错误 + 一个命名隐患：**
 1. 🔴 **语法错**：`while i <= n` 少了冒号 → `SyntaxError`。补 `:`。
@@ -460,7 +422,7 @@ while i <= n:              # ✅ 补冒号
 print("偶数和 =", total)
 ```
 
-**Key points:**
+**要点**
 - 先修让程序跑不起来的两个语法错误，再处理命名隐患。
 - `sum` 是 Python 内置函数名，用它当变量会"遮蔽"内置功能，养成避开内置名的习惯。
 
@@ -509,7 +471,7 @@ if points >= 100:
 
 **现在游乐场做了一次"体检升级"**：我们用本章的读报错 + 名字排查 + 缩进检查，把三个 bug 全揪了出来。从下章起，等学到 [列表](../data-structures/lists.md)，我们还能用"列表"把游客和排行榜管起来——到时候 `print` 和 `assert` 会派上更大用场。
 
-> 💡 **Pro Tip:** 维护旧代码时，先用 `assert` 把"输入输出该长啥样"钉死，再动手改——改坏了断言会立刻报警，比事后才发现安全得多。
+> 💡 **小技巧** 维护旧代码时，先用 `assert` 把"输入输出该长啥样"钉死，再动手改——改坏了断言会立刻报警，比事后才发现安全得多。
 
 ---
 

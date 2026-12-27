@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="426" viewBox="0 0 680 426" role="img" aria-labelledby="name description" lang="en">
+<title id="name">Where is the rest of the chain?</title>
+<desc id="description">Each pass moves one node to the front of the reversed chain. After three passes the order is 3, 2, 1.</desc>
+<defs><marker id="blue" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#2b51be"/></marker><marker id="sea" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#096e63"/></marker><marker id="gray" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#415e7a"/></marker><marker id="amber" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a44618"/></marker></defs>
+<g font-family="system-ui, Arial, sans-serif">
+<rect x="1" y="1" width="678" height="424" rx="20" fill="#f4f7fc" stroke="#c9d7e9" stroke-width="1.5"/>
+<rect x="20" y="20" width="68" height="32" rx="10" fill="#142f51" stroke="none" stroke-width="1.5"/>
+<text x="54.0" y="42.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="650">21</text>
+<text x="103" y="42.82" text-anchor="start" font-size="23" fill="#142f51" font-weight="700">Where is the rest of the chain?</text>
+<text x="67" y="103.12" text-anchor="middle" font-size="18" fill="#415e7a" font-weight="600">Pass</text>
+<text x="245" y="103.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">previous</text>
+<text x="510" y="103.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">current</text>
+<path d="M378 80V366" stroke="#c9d7e9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<text x="67" y="150.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">0</text>
+<text x="109" y="149.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<rect x="389" y="123" width="38" height="42" rx="10" fill="#e2eafb" stroke="#2b51be" stroke-width="1.5"/>
+<text x="408.0" y="150.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">1</text>
+<path d="M429 144L451 144" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<rect x="454" y="123" width="38" height="42" rx="10" fill="#e2eafb" stroke="#2b51be" stroke-width="1.5"/>
+<text x="473.0" y="150.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">2</text>
+<path d="M494 144L516 144" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<rect x="519" y="123" width="38" height="42" rx="10" fill="#e2eafb" stroke="#2b51be" stroke-width="1.5"/>
+<text x="538.0" y="150.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">3</text>
+<path d="M559 144L581 144" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<text x="587" y="149.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<text x="67" y="212.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">1</text>
+<rect x="106" y="185" width="38" height="42" rx="10" fill="#d9f4eb" stroke="#096e63" stroke-width="1.5"/>
+<text x="125.0" y="212.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">1</text>
+<path d="M146 206L168 206" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<text x="174" y="211.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<rect x="389" y="185" width="38" height="42" rx="10" fill="#e2eafb" stroke="#2b51be" stroke-width="1.5"/>
+<text x="408.0" y="212.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">2</text>
+<path d="M429 206L451 206" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<rect x="454" y="185" width="38" height="42" rx="10" fill="#e2eafb" stroke="#2b51be" stroke-width="1.5"/>
+<text x="473.0" y="212.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">3</text>
+<path d="M494 206L516 206" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<text x="522" y="211.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<text x="67" y="274.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">2</text>
+<rect x="106" y="247" width="38" height="42" rx="10" fill="#d9f4eb" stroke="#096e63" stroke-width="1.5"/>
+<text x="125.0" y="274.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">2</text>
+<path d="M146 268L168 268" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<rect x="171" y="247" width="38" height="42" rx="10" fill="#d9f4eb" stroke="#096e63" stroke-width="1.5"/>
+<text x="190.0" y="274.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">1</text>
+<path d="M211 268L233 268" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<text x="239" y="273.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<rect x="389" y="247" width="38" height="42" rx="10" fill="#e2eafb" stroke="#2b51be" stroke-width="1.5"/>
+<text x="408.0" y="274.46" text-anchor="middle" font-size="19" fill="#2b51be" font-weight="700">3</text>
+<path d="M429 268L451 268" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<text x="457" y="273.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<text x="67" y="336.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">3</text>
+<rect x="106" y="309" width="38" height="42" rx="10" fill="#d9f4eb" stroke="#096e63" stroke-width="1.5"/>
+<text x="125.0" y="336.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">3</text>
+<path d="M146 330L168 330" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<rect x="171" y="309" width="38" height="42" rx="10" fill="#d9f4eb" stroke="#096e63" stroke-width="1.5"/>
+<text x="190.0" y="336.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">2</text>
+<path d="M211 330L233 330" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<rect x="236" y="309" width="38" height="42" rx="10" fill="#d9f4eb" stroke="#096e63" stroke-width="1.5"/>
+<text x="255.0" y="336.46" text-anchor="middle" font-size="19" fill="#096e63" font-weight="700">1</text>
+<path d="M276 330L298 330" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<text x="304" y="335.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<text x="392" y="335.78" text-anchor="start" font-size="17" fill="#415e7a" font-weight="550" font-family="Menlo, Consolas, monospace">None</text>
+<text x="340" y="399.12" text-anchor="middle" font-size="18" fill="#142f51" font-weight="600">Pass 0 shows the starting state. Each pass redirects one link.</text>
+</g></svg>

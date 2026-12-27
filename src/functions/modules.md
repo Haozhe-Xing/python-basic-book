@@ -1,36 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第16章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">⏱️ ~30 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">🎯 Intermediate</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">约 30 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">进阶</span>
 </div>
 
 # Chapter 16: 模块与标准库 —— 不重复造轮子
 
-> 📝 **Before You Continue:** 这一章是"函数篇"的收尾，也接上 [第0章 0.4 的包管理彩蛋](../getting-started/install.md)。你已会写函数（[第14章](functions-intro.md)）甚至递归（[第15章](scope-recursion.md)）。现在学怎么**组织函数成模块**，以及**直接借用别人写好的函数**。
+同学给了你两行代码，第一行写 `import math`，第二行写 `print(math.sqrt(81))`。把第二行里的 `math.` 去掉，为什么就找不到这个函数了？
 
-想象你要造一辆车。你会从螺丝钉开始自己炼钢吗？当然不——你直接去买现成的轮胎、发动机、电路板，拼起来就行。写程序也一样：**Python 自带一大箱"现成零件"（标准库），网上还有成千上万个别人做好的"零件包"（第三方库）。** 这一章教你如何把这些零件"拼"进自己的程序——这就是 **`import`（导入）**。
+观察每种导入方式往当前文件里放了哪些名字。如果两个模块都定义了同名函数，写出模块名还能帮你认出调用的是哪一个。
 
-<div class="story-scene">
-<strong>🎬 开场小剧场：标准库装备箱打开</strong>
-<p>算法游乐场要装一个圆形喷泉，小派准备自己写圆周率、自己算平方根、自己造随机数。工具仓库管理员 module 听完差点把扳手掉地上。</p>
-<p>他打开一只大箱子：“别重复造轮子。<code>math</code>、<code>random</code>、<code>datetime</code> 都是现成装备。会 <code>import</code>，就等于会借用整个 Python 世界的工具。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>掌握三种常见 <code>import</code> 写法。</li>
-<li>用 <code>math</code> 完成数学计算。</li>
-<li>用 <code>random</code> 做随机抽奖。</li>
-<li>认识标准库和第三方库的区别。</li>
-<li>学会把自己的代码组织成模块。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：星号导入污染怪</strong>
-<p>它会把一大堆名字倒进你的代码里，让变量名互相撞车。打败它的习惯是：少用 <code>from xxx import *</code>，优先写清楚模块名前缀。</p>
-</div>
+[第0章 0.4 的包管理彩蛋](../getting-started/install.md) · [第14章](functions-intro.md) · [第15章](scope-recursion.md)
 
 ---
 
@@ -55,7 +35,7 @@ print(m.sqrt(25))                # 5.0
 | `from math import sqrt` | 直接写 `sqrt` | 只用其中一两个，图省事 |
 | `import math as m` | 写 `m.` 前缀 | 模块名长（如 `matplotlib`），缩写更清爽 |
 
-> ⚠️ **Warning:** `from math import *`（星号导入所有）虽然能"不写前缀直接用一切"，但会**把一堆名字倒进你的命名空间**，极易和你自己的变量撞名、还难排查。**初学者尽量避免 `import *`**，用前三种更安全。
+> ⚠️ **提醒** `from math import *`（星号导入所有）虽然能"不写前缀直接用一切"，但会**把一堆名字倒进你的命名空间**，极易和你自己的变量撞名、还难排查。**初学者尽量避免 `import *`**，用前三种更安全。
 
 ### 一个 `.py` 文件就是一个模块
 
@@ -153,7 +133,7 @@ r = 5
 print("半径", r, "的圆面积 ≈", round(circle_area(r), 2))   # 半径 5 的圆面积 ≈ 78.54
 ```
 
-> 💡 **Key Insight:** 注意 `round(值, 2)` 把结果保留到两位小数——打印给用户看时，"≈ 78.54" 比一长串小数友好得多。这是让输出"体面"的小技巧。
+> 💡 **要点** 注意 `round(值, 2)` 把结果保留到两位小数——打印给用户看时，"≈ 78.54" 比一长串小数友好得多。这是让输出"体面"的小技巧。
 >
 > 顺带记一下：`round` 是"取最近的值"而不是"逢五进一"（`round(2.5)` 得 `2`，[第2章有完整说明](../foundations/variables.md)）。所以它适合**显示**用的修约，不适合拿来做金额结算。
 
@@ -167,8 +147,10 @@ import random
 
 print(random.randint(1, 6))        # ① 闭区间随机整数 [1, 6]，像掷骰子
 print(random.choice(["红", "黄", "蓝"]))   # ② 从列表里随机抽一个
-print(round(random.random(), 2))   # ③ [0,1) 随机小数，保留两位
+print(round(random.random(), 2))   # ③ 先取随机小数，再舍入
 ```
+
+`random.random()` 给出的数大于等于 0、小于 1。舍入后可能到达 1，例如 `round(0.999, 2)` 得 `1.0`。`round(0.5, 2)` 打印出来仍是 `0.5`。要显示两位小数，可以写 `print(f"{0.5:.2f}")`，结果是 `0.50`。
 
 **案例：游乐场抽奖机**
 
@@ -209,7 +191,7 @@ print(os.getcwd())          # 当前工作目录（你程序"站在"哪个文件
 print(os.listdir("."))      # 列出当前目录中的文件名和文件夹名
 ```
 
-> 📝 **Note:** 上面的 `os` 示例只是在查询工作目录和目录内容，不是在读写文件内容。**路径处理与文件读写将在后续 Chapter 16B 专门讲解**，到时会区分 `pathlib`、内置的 `open()` 与 `os` 各自负责什么。
+> 📝 **注意** 上面的 `os` 示例只是在查询工作目录和目录内容，不是在读写文件内容。**路径处理与文件读写将在后续 Chapter 16B 专门讲解**，到时会区分 `pathlib`、内置的 `open()` 与 `os` 各自负责什么。
 
 ---
 
@@ -257,7 +239,7 @@ uv run main.py
 
 > 📝 **pip 兼容说明：** 如果你正在维护一个没有使用 uv 的旧项目，可以用 `python -m pip install requests`。这种写法明确让当前 `python` 对应的 pip 安装依赖；本书新项目仍以 `uv add` 和 `uv run` 为主线。
 
-> ⚠️ **Warning:** 第三方包来自外部开发者。初学阶段只添加来源可靠、用途明确的包，并认真核对包名，避免装到名称相似的可疑包。
+> ⚠️ **提醒** 第三方包来自外部开发者。初学阶段只添加来源可靠、用途明确的包，并认真核对包名，避免装到名称相似的可疑包。
 
 ### 🔍 计算思维聚焦：复用（Reuse）
 
@@ -302,7 +284,7 @@ print(lucky_draw(today_guests))
 
 多次运行时，结果通常会变化，也可能碰巧连续抽中同一项——`random.choice` 给出的是**伪随机**结果。**现在游乐场多了"随机事件引擎"：`lucky_draw(guests)` 一个函数，借 `random` + `datetime` 两块现成拼图，就实现了"抽幸运游客 + 送随机奖品 + 打时间戳"。** 你没写一行伪随机数生成算法，却拥有了课堂版抽奖机。
 
-> ⚡ **Pro Tip:** 真实项目里 `today_guests` 会来自第 10-13 章用列表/字典管理的游客数据。模块的价值正在于此：你前面攒的"数据零件"和这里攒的"功能零件"，可以无缝拼装。这个示例用于学习和模拟；涉及奖品价值、公平审计或安全要求的真实抽奖，不能直接把 `random` 当作可靠方案。
+> ⚡ **小技巧** 真实项目里 `today_guests` 会来自第 10-13 章用列表/字典管理的游客数据。模块的价值正在于此：你前面攒的"数据零件"和这里攒的"功能零件"，可以无缝拼装。这个示例用于学习和模拟；涉及奖品价值、公平审计或安全要求的真实抽奖，不能直接把 `random` 当作可靠方案。
 
 ---
 
@@ -314,25 +296,11 @@ print(lucky_draw(today_guests))
 
 ---
 
-## 🏅 本章通关徽章：工具仓库管理员
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“工具仓库管理员”徽章：</strong>
-<ul>
-<li>能写出三种常见 <code>import</code> 方式。</li>
-<li>能用 <code>math</code>、<code>random</code> 等标准库解决小问题。</li>
-<li>能解释为什么不推荐 <code>import *</code>。</li>
-<li>能把自己的函数拆成模块复用。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 16
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
-| 1 | 没 import 就用 | `print(pi)` | `pi` 不在当前命名空间 | 先 `import math` 或 `from math import pi` |
+| 1 | 导入与调用不配套 | `import math` 后写 `print(pi)` | 只引入了 `math` 这个名字 | 用 `import math` 配 `print(math.pi)`，或用 `from math import pi` 配 `print(pi)` |
 | 2 | `from x import *` 污染命名 | `from math import *` 后变量冲突 | 倒进一堆名字，难排查 | 用 `import math` 或精准 `from math import sqrt` |
 | 3 | 以为 `random` 能保证真随机 | 用于密码或要求公平审计的真实抽奖 | 它生成伪随机序列，不能提供这类安全保证 | 安全随机使用 `secrets` 等合适方案 |
 | 4 | 两个模块文件分散放置 | `main.py` 找不到 `helpers` | 初学示例中，Python 无法从当前文件夹找到模块 | 先把 `helpers.py` 和 `main.py` 放在同一文件夹 |
@@ -343,9 +311,9 @@ print(lucky_draw(today_guests))
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -358,7 +326,7 @@ print(lucky_draw(today_guests))
 | `datetime` / `os` | 时间格式化 / 查看当前目录环境 | 获取时间和程序运行位置 |
 | `uv` | `uv add` 添加依赖，`uv run` 在项目环境中运行 | 可复现地管理第三方库 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: `import math` 和 `from math import sqrt` 哪个好？**
 > A: 没有绝对好坏。用到很多 math 功能、且想避免名字冲突时，用 `import math`（调用写 `math.sqrt`）；只偶尔用一两个、想少打字，用 `from math import sqrt`。关键是保持一个文件里的风格一致、可读。
@@ -372,7 +340,7 @@ print(lucky_draw(today_guests))
 **Q4: 为什么写了 `main()` 还要再写保护条件？**
 > A: `main()` 不会自动执行，它只是把入口逻辑集中起来。`if __name__ == "__main__":` 表示“只有直接运行这个文件时才调用 `main()`”；当文件被导入时，函数可以复用，但入口不会意外启动。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第17章 · 大 O 记法](../algorithms/big-o.md)** 起，算法篇正式开始——你会亲手实现排序、搜索，理解"库函数背后的原理"。
 - **第六篇 · 综合项目**（[文本冒险](../projects/text-adventure.md)、[数据分析](../projects/data-analysis.md)、[算法擂台](../projects/algorithm-arena.md)）会大量 `import` 标准库与第三方库，把今天学的"拼图"拼成完整作品。
@@ -381,9 +349,7 @@ print(lucky_draw(today_guests))
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 16.A · 随机抽奖 🟢
 
@@ -435,12 +401,12 @@ print(lucky_draw(today_guests))
 
 球体积公式 `V = 4/3 · π · r³`。写代码用 `math.pi` 计算半径 `r = 7` 的球体积，四舍五入到两位小数打印。
 
-**Sample Output:** `约 1436.76`
+**输出示例** `约 1436.76`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `import math` 后直接用 `math.pi`，幂运算用 `** 3`，最后 `round(..., 2)` 收两位小数。
+**思路** `import math` 后直接用 `math.pi`，幂运算用 `** 3`，最后 `round(..., 2)` 收两位小数。
 
 ```python
 import math
@@ -450,7 +416,7 @@ volume = 4 / 3 * math.pi * r ** 3
 print("约", round(volume, 2))
 ```
 
-**Key points:**
+**要点**
 - `4 / 3` 在 Python 3 里是浮点除法，结果正确；若写成 `4 // 3` 会变整数 `1`，是常见坑。
 - `round(值, 2)` 让输出清爽。
 
@@ -462,7 +428,7 @@ print("约", round(volume, 2))
 
 写一个函数 `roll_dice()`，用 `random.randint(1, 6)` 返回一次掷骰子的点数。连续调用 5 次并打印。
 
-**Sample Output:**（伪随机结果示例；实际结果可能不同，也可能出现重复）
+**输出示例**（伪随机结果示例；实际结果可能不同，也可能出现重复）
 ```
 3
 6
@@ -472,9 +438,9 @@ print("约", round(volume, 2))
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `randint(1, 6)` 给出闭区间 `[1, 6]` 的随机整数；循环调用 5 次即可。
+**思路** `randint(1, 6)` 给出闭区间 `[1, 6]` 的随机整数；循环调用 5 次即可。
 
 ```python
 import random
@@ -486,7 +452,7 @@ for _ in range(5):
     print(roll_dice())
 ```
 
-**Key points:**
+**要点**
 - `for _ in range(5)` 里 `_` 表示"我不用这个循环变量"，是 Python 习惯写法。
 - `random` 生成伪随机结果；多次结果可能变化，也可能重复。
 
@@ -498,16 +464,16 @@ for _ in range(5):
 
 用 `from math import sqrt as s` 把 `sqrt` 别名为 `s`，再计算 `s(144)`、`s(225)` 并打印。体会"挑着导入 + 缩写"的组合用法。
 
-**Sample Output:**
+**输出示例**
 ```
 12.0
 15.0
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `from math import sqrt as s` 既"挑着导入"又"起别名"，之后直接用 `s(...)`。
+**思路** `from math import sqrt as s` 既"挑着导入"又"起别名"，之后直接用 `s(...)`。
 
 ```python
 from math import sqrt as s
@@ -516,7 +482,7 @@ print(s(144))     # 12.0
 print(s(225))     # 15.0
 ```
 
-**Key points:**
+**要点**
 - 别名 `as s` 之后，原名 `sqrt` 在本文件不可用了，统一用 `s`。
 - 这种写法适合"只用一个函数"又"想少打字"的场景。
 
@@ -528,14 +494,14 @@ print(s(225))     # 15.0
 
 在同一个文件夹中创建 `helpers.py` 和 `main.py`。`helpers.py` 的顶层先打印 `helpers.py 已加载`，再定义函数 `double(number)`；`main.py` 导入 `helpers`，在自己的 `main()` 中打印 `double(21)` 的结果，并用 `if __name__ == "__main__":` 启动入口。最后执行 `uv run main.py`。
 
-**Sample Output:**
+**输出示例**
 ```text
 helpers.py 已加载
 42
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
 **`helpers.py`：**
 
@@ -563,7 +529,7 @@ if __name__ == "__main__":
     main()
 ```
 
-**Key points:**
+**要点**
 - `import helpers` 会执行 `helpers.py` 的顶层代码，所以先看到“已加载”。
 - `helpers.double(21)` 用“模块名.函数名”明确指出函数来自哪里。
 - 两个文件放在同一文件夹，并从该文件夹执行 `uv run main.py`。
@@ -576,15 +542,15 @@ if __name__ == "__main__":
 
 写一个函数 `closing_lottery(guests, prizes)`，从 `guests` 随机抽一位幸运游客、从 `prizes` 随机抽一份奖品，返回形如 `"🎉 幸运游客 小明 获得 发光头箍"` 的字符串。要求：若 `guests` 为空，返回 `"今日无游客"`；若 `prizes` 为空，返回 `"今日无奖品"`；用 `random.choice` 实现。用 `closing_lottery(["小明","小红","阿强"], ["棉花糖","不限次通行证"])` 测试。
 
-**Sample Output:**（伪随机结果示例）
+**输出示例**（伪随机结果示例）
 ```
 🎉 幸运游客 小红 获得 不限次通行证
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 两个候选列表都先判空，再用两次 `random.choice` 分别抽游客和奖品，拼成字符串返回。
+**思路** 两个候选列表都先判空，再用两次 `random.choice` 分别抽游客和奖品，拼成字符串返回。
 
 ```python
 import random
@@ -605,7 +571,7 @@ print(closing_lottery(["小明", "小红", "阿强"],
                       ["棉花糖", "不限次通行证"]))
 ```
 
-**Key points:**
+**要点**
 - `guests` 和 `prizes` 都会传给 `random.choice`，所以两个列表都必须判空。
 - 函数返回字符串而非直接 `print`，调用处可自由决定怎么展示——这正是第 14 章封装思想的延续。
 - `random.choice` 适合这个课堂模拟，但它提供的是伪随机结果，不应用于有安全或公平审计要求的真实抽奖。

@@ -1,41 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第10章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">⏱️ ~35 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(217,119,6,0.2);">🎯 Intermediate</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">约 35 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(217,119,6,0.2);">进阶</span>
 </div>
 
 # Chapter 10: 列表 list —— 把一堆东西排好队
 
-> 📝 **Before You Continue:** 建议先读完 [变量与数据类型](../foundations/variables.md)（知道怎么存一个数/一句话），以及 [for 循环](../control-flow/for-loops.md)（待会儿我们要"挨个看"列表里的每一项）。如果你还没装环境，[第〇章：安装开发环境](../getting-started/install.md) 能帮你跑起来。
+候车队里依次站着小安、小北和小成。小安上车，小东排到队尾。要把现在排第一的人叫到窗口，该读哪个位置？
 
-想象你是班长，要收全班 45 个人的作业。你有两个选择：
+把名单按顺序写下来，每做一次改动就重新标下标。队头一直在位置 0，站在这里的人却会变。只有三个人时，最后一位的下标是多少？
 
-- **方案 A**：在讲台上摆 45 个散落的纸团，喊谁的名字就去茫茫纸堆里翻；
-- **方案 B**：弄一个作业筐，按座位顺序把作业一本本排进去，第 1 本、第 2 本……想找谁，数到第几本就行。
-
-**列表（list）** 就是方案 B——它是 Python 里用来"把一堆东西按顺序排列、统一管理"的容器。从成绩单、班级点名，到你将来写的算法题（比如"给学生分数排序""找最高分"），几乎处处都要用到它。这一章，我们就把列表玩明白。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：排队队长登场</strong>
-<p>算法游乐场开门了，第一批游客冲进入口。售票员小派一开始很认真：<code>visitor1</code>、<code>visitor2</code>、<code>visitor3</code>……可第 100 个游客出现时，他彻底崩溃：“难道我要写到 <code>visitor100</code> 吗？”</p>
-<p>这时，排队队长 list 走了过来：“别慌。让他们排成一队，我负责编号。你想找第一个，就喊 <code>visitors[0]</code>；想挨个检查，就交给 <code>for</code>。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>把一堆散装变量收进一个列表。</li>
-<li>用索引找到队伍里的指定位置。</li>
-<li>用切片一次取出一段队伍。</li>
-<li>用 <code>append</code>、<code>insert</code>、<code>pop</code> 管理队伍变化。</li>
-<li>用 <code>for</code> 遍历整支队伍。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：下标越界怪</strong>
-<p>它最爱在你写 <code>names[4]</code> 时突然跳出来——明明只有 4 个元素，最大编号却是 3。打败它的口诀是：<b>第 1 个是 0，最后一个是长度减 1</b>。</p>
-</div>
+[变量与数据类型](../foundations/variables.md) · [for 循环](../control-flow/for-loops.md) · [第〇章：安装开发环境](../getting-started/install.md)
 
 ---
 
@@ -76,7 +51,7 @@ empty = []                               # 空列表：先备好筐，待会儿�
 ## 10.3 索引：用"第几个"精准取出（从 0 开始！）
 要从列表里拿某一项，用 `列表[编号]`。这个"编号"在编程里叫**索引（index）**。
 
-> ⚠️ **Warning:** Python（以及绝大多数编程语言）的索引**从 0 开始**，不是从 1！第一个元素的编号是 `0`，第二个是 `1`……这是新手最容易栽的坑。
+> ⚠️ **提醒** Python（以及绝大多数编程语言）的索引**从 0 开始**，不是从 1！第一个元素的编号是 `0`，第二个是 `1`……这是新手最容易栽的坑。
 
 ```python
 names = ["小明", "小红", "小刚", "小美"]
@@ -101,9 +76,9 @@ print(names[-1])   # 小美（最后一个）
 print(names[-2])   # 小刚（倒数第二）
 ```
 
-> 💡 **Pro Tip:** 取"最后一个"最稳妥的写法是 `names[-1]`，这样哪怕你不知道列表有多长，也不会写错编号。
+> 💡 **小技巧** 取"最后一个"最稳妥的写法是 `names[-1]`，这样哪怕你不知道列表有多长，也不会写错编号。
 
-> 🐛 **Common Bug:** 索引超出范围会报错 `IndexError`。比如只有 4 个元素，你写 `names[4]`（最大合法是 `names[3]`），程序就崩。取之前先想清楚：编号必须小于"元素个数"。
+> 🐛 **常见错误** 索引超出范围会报错 `IndexError`。比如只有 4 个元素，你写 `names[4]`（最大合法是 `names[3]`），程序就崩。取之前先想清楚：编号必须小于"元素个数"。
 
 ---
 
@@ -140,7 +115,7 @@ names.insert(1, "阿强")     # 在编号 1 处插入，原来的"小红"往后�
 print(names)                # ['小明', '阿强', '小红', '小刚']
 ```
 
-> 💡 **Key Insight:** `append` 是"排队进站，排到队尾"；`insert` 是"插队到指定位置"。绝大多数时候你只需要 `append`，因为顺序不重要时往末尾加最快。
+> 💡 **要点** `append` 是"排队进站，排到队尾"；`insert` 是"插队到指定位置"。绝大多数时候你只需要 `append`，因为顺序不重要时往末尾加最快。
 
 ---
 
@@ -162,7 +137,7 @@ names.remove("小刚")        # 按内容删
 print(names)                # ['小红']
 ```
 
-> ⚠️ **Warning:** `remove(值)` 只会删**第一个**匹配的；如果要删的值根本不在列表里，会报 `ValueError`。删之前可以先用 10.9 的 `in` 判断一下在不在。
+> ⚠️ **提醒** `remove(值)` 只会删**第一个**匹配的；如果要删的值根本不在列表里，会报 `ValueError`。删之前可以先用 10.9 的 `in` 判断一下在不在。
 
 ---
 
@@ -176,7 +151,28 @@ scores[2] = 80              # 把编号 2（原本 76）改成 80
 print(scores)               # [95, 88, 80, 100]
 ```
 
-> 📝 **Note:** "改"和"增"别搞混：`scores[2] = 80` 是**改已有的第 3 个**；`append` 是**新增一个到末尾**。编号已经存在就是改，编号越界（比如列表只有 4 个，你写 `scores[9] = 1`）就会报错——你不能改一个不存在的格子。
+> 📝 **注意** "改"和"增"别搞混：`scores[2] = 80` 是**改已有的第 3 个**；`append` 是**新增一个到末尾**。编号已经存在就是改，编号越界（比如列表只有 4 个，你写 `scores[9] = 1`）就会报错——你不能改一个不存在的格子。
+
+---
+
+### 一张成绩单，两个名字
+
+门口的显示屏和计分台都要读取成绩。如果计分台把第二个分数从 5 改成 9，哪一份记录还会保留原分数？
+
+```python
+scores = [8, 5, 7]
+desk = scores
+snapshot = scores.copy()
+desk[1] = 9
+print(scores)     # [8, 9, 7]
+print(snapshot)   # [8, 5, 7]
+```
+
+![scores 和 desk 指向同一个列表，snapshot 仍保留修改前的分数](../images/alias.svg)
+
+`desk = scores` 让两个名字指向同一个列表。通过 `desk[1]` 改动其中一项，`scores` 也能看到变化。`copy()` 另建了一份外层列表，适合这里保存整数成绩的场景。如果每一项本身又是列表，里面的列表仍可能共享，读到[第 13 章](nested-data.md)时可以再试一次。
+
+把修改那行换成 `desk = [8, 9, 7]` 会怎样？这次只让 `desk` 改指另一个列表，`scores` 仍然是 `[8, 5, 7]`。
 
 ---
 
@@ -226,7 +222,7 @@ if "小美" not in names:
     print("小美今天缺席！")
 ```
 
-> 💡 **Pro Tip:** `in` 也适用于字符串（判断子串），但那是字符串章的事。这里记住：**列表用 `in` 查"有没有这个值"，返回 True/False**。
+> 💡 **小技巧** `in` 也适用于字符串（判断子串），但那是字符串章的事。这里记住：**列表用 `in` 查"有没有这个值"，返回 True/False**。
 
 ---
 
@@ -271,7 +267,7 @@ print("签到最后：", present)
 签到最后： ['小明', '小红', '小刚', '小美']
 ```
 
-> 📝 **Note:** `scores.index(值)` 会返回该值**第一次出现**的编号；若值不在列表里会报 `ValueError`，所以生产代码里常先 `if 值 in 列表` 判断。`index` 和 `in` 是一对好搭档。
+> 📝 **注意** `scores.index(值)` 会返回该值**第一次出现**的编号；若值不在列表里会报 `ValueError`，所以生产代码里常先 `if 值 in 列表` 判断。`index` 和 `in` 是一对好搭档。
 
 ### 🔍 计算思维聚焦：序列（有序排列的世界）
 
@@ -353,21 +349,7 @@ for i, visitor in enumerate(visitors):
 
 ---
 
-## 🏅 本章通关徽章：排队队长助手
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“排队队长助手”徽章：</strong>
-<ul>
-<li>能解释为什么 45 个成绩应该放进一个列表，而不是写 45 个变量。</li>
-<li>能用 <code>lst[0]</code>、<code>lst[-1]</code>、<code>lst[1:4]</code> 取元素和片段。</li>
-<li>能用 <code>append</code>、<code>insert</code>、<code>pop</code> 管理列表。</li>
-<li>能用 <code>for item in lst</code> 遍历整支队伍。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 10
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -376,13 +358,13 @@ for i, visitor in enumerate(visitors):
 | 3 | 切片端点搞混 | `nums[1:4]` 以为含编号 4 | 切片**左闭右开**，不含终点 | 想要到编号 4，写 `nums[1:5]` 或 `nums[1:]` |
 | 4 | `remove` 找不到值 | `names.remove("阿强")` 但不在 | 值不存在会 `ValueError` | 先用 `if "阿强" in names` 判断 |
 | 5 | 把"改"当"增" | 列表只有 3 个却写 `scores[9]=1` | 不能改不存在的格子 | 新增用 `append`，改只用已存在的编号 |
-| 6 | 切片会改原列表 | 以为 `nums[1:3]` 删了原数据 | 切片返回**新列表**，不动原的 | 要改原列表就重新赋值：`nums = nums[1:3]` |
+| 6 | 切片会改原列表 | 以为 `nums[1:3]` 删了原数据 | 切片返回**新列表**，不动原的 | 要修改原列表的内容可用 `nums[:] = nums[1:3]` |
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -395,7 +377,7 @@ for i, visitor in enumerate(visitors):
 | `len` / 遍历 | `len` 给长度；`for x in 列表` 挨个看 | 统计、求和、点名的基础 |
 | `in` | `值 in 列表` 判断在不在 | 查重、查勤、防重复入园 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 列表里能装不同类型吗？比如数字和文字混着？**
 > A: 语法上允许（`mixed = [1, "a", True]`），但**实际项目里建议一个列表只装同类型**，否则遍历时容易出错。成绩单就只装数字，名单就只装名字。
@@ -409,7 +391,7 @@ for i, visitor in enumerate(visitors):
 **Q4: 怎么清空一个列表？**
 > A: `visitors.clear()` 或重新赋值 `visitors = []`。`clear()` 会清空原筐里的内容。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第11章 元组与集合](tuples-sets.md)** 会讲"不能改的列表"（元组）和"自动去重的集合"，正好补上游客名单的"已玩项目去重"需求。
 - **[第12章 字典](dictionaries.md)** 让你从"按编号取"升级到"按名字直接查"，游乐场的排行榜就靠它。
@@ -419,9 +401,7 @@ for i, visitor in enumerate(visitors):
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 10.A · 待办清单 🟢
 
@@ -473,28 +453,28 @@ for i, visitor in enumerate(visitors):
 
 创建一个列表 `playlist`，放进 3 首你喜欢的歌名（字符串），然后打印出第 1 首和最后 1 首。
 
-**Sample Input:**
+**输入示例**
 ```python
 playlist = ["晴天", "稻香", "七里香"]
 ```
-**Sample Output:**
+**输出示例**
 ```
 第 1 首：晴天
 最后 1 首：七里香
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用 `playlist[0]` 取第一首，`playlist[-1]` 取最后。
+**思路** 用 `playlist[0]` 取第一首，`playlist[-1]` 取最后。
 
 ```python
 playlist = ["晴天", "稻香", "七里香"]
-print("第 1 首：", playlist[0])
-print("最后 1 首：", playlist[-1])
+print(f"第 1 首：{playlist[0]}")
+print(f"最后 1 首：{playlist[-1]}")
 ```
 
-**Key points:**
+**要点**
 - 索引从 0 开始，所以"第 1 首"是 `[0]`。
 - `-1` 永远指向最后一个，不依赖列表长度。
 
@@ -509,7 +489,7 @@ print("最后 1 首：", playlist[-1])
 2) 用 `for` 遍历打印"今天出勤：XXX"；
 3) 计算并打印出勤率（出勤人数 / 全班人数，用百分比，保留 1 位小数）。
 
-**Sample Output:**
+**输出示例**
 ```
 今天出勤：小明
 今天出勤：小红
@@ -519,15 +499,14 @@ print("最后 1 首：", playlist[-1])
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `len(attended)` 得人数，`for` 遍历打印，出勤率 = 人数/6*100。
+**思路** `len(attended)` 得人数，`for` 遍历打印，出勤率 = 人数/6*100。
 
 ```python
 attended = ["小明", "小红", "小刚", "小美"]
 total_class = 6
 
-print("实际出勤：", len(attended), "人")
 for name in attended:
     print("今天出勤：" + name)
 
@@ -535,7 +514,7 @@ rate = len(attended) / total_class * 100
 print(f"出勤 {len(attended)} 人，出勤率 {rate:.1f}%")
 ```
 
-**Key points:**
+**要点**
 - 遍历用 `for name in attended`，每个 `name` 依次取到元素。
 - `f"{rate:.1f}%"` 控制保留 1 位小数。
 
@@ -547,12 +526,12 @@ print(f"出勤 {len(attended)} 人，出勤率 {rate:.1f}%")
 
 列表 `scores = [80, 72, 95, 60]` 是四位同学的期中成绩。老师给每人加 5 分平时分（但封顶 100，不能超过）。请原地修改列表，并打印修改后结果。
 
-**Sample Output:** `[85, 77, 100, 65]`
+**输出示例** `[85, 77, 100, 65]`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用 `range(len(scores))` 拿到每个编号，原地加 5 后用 `min(..., 100)` 封顶。
+**思路** 用 `range(len(scores))` 拿到每个编号，原地加 5 后用 `min(..., 100)` 封顶。
 
 ```python
 scores = [80, 72, 95, 60]
@@ -561,7 +540,7 @@ for i in range(len(scores)):
 print(scores)
 ```
 
-**Key points:**
+**要点**
 - 要"改"列表里的元素，必须按编号 `scores[i] = ...` 赋值。
 - `min(x, 100)` 是"不超过 100"的简洁写法：两数取较小者。
 
@@ -573,12 +552,12 @@ print(scores)
 
 游乐场一天下来，闸机记录了游客刷脸的顺序 `raw = ["小明","小红","小明","小刚","小红","小美","小明"]`（同一人可能多次刷脸）。请**不借助第 11 章才学的集合**，仅用列表操作，输出"去重后、且保持首次出现顺序"的名单。提示：新建一个空列表 `result`，遍历 `raw`，只有当名字 `not in result` 时才 `append`。
 
-**Sample Output:** `['小明', '小红', '小刚', '小美']`
+**输出示例** `['小明', '小红', '小刚', '小美']`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 维护一个 `result` 列表，遍历原始记录，只把"还没出现过"的名字加进去，天然保序且去重。
+**思路** 维护一个 `result` 列表，遍历原始记录，只把"还没出现过"的名字加进去，天然保序且去重。
 
 ```python
 raw = ["小明", "小红", "小明", "小刚", "小红", "小美", "小明"]
@@ -589,7 +568,7 @@ for name in raw:
 print(result)
 ```
 
-**Key points:**
+**要点**
 - `name not in result` 是这题的核心判断，时间复杂度 O(n²)（每个名字都要扫一遍 result），后面学集合能把这步变快——这正引出了第 11 章。
 - 这种"边走边建新列表、遇重复跳过"的套路，是很多模拟题的标配。
 

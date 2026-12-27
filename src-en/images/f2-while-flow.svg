@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="378" viewBox="0 0 680 378" role="img" aria-labelledby="name description" lang="en">
+<title id="name">What happens after each reply?</title>
+<desc id="description">A blank reply skips the addition. The next reply, 7, brings the total to 11. The word done exits the loop.</desc>
+<defs><marker id="blue" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#2b51be"/></marker><marker id="sea" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#096e63"/></marker><marker id="gray" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#415e7a"/></marker><marker id="amber" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a44618"/></marker></defs>
+<g font-family="system-ui, Arial, sans-serif">
+<rect x="1" y="1" width="678" height="376" rx="20" fill="#f4f7fc" stroke="#c9d7e9" stroke-width="1.5"/>
+<rect x="20" y="20" width="68" height="32" rx="10" fill="#142f51" stroke="none" stroke-width="1.5"/>
+<text x="54.0" y="42.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="650">7</text>
+<text x="103" y="42.82" text-anchor="start" font-size="23" fill="#142f51" font-weight="700">What happens after each reply?</text>
+<text x="76" y="93.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">Reply</text>
+<text x="311" y="93.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">Inside the loop</text>
+<text x="588" y="93.46" text-anchor="middle" font-size="19" fill="#415e7a" font-weight="600">Points</text>
+<rect x="24" y="115" width="108" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="78.0" y="142.96" text-anchor="middle" font-size="19" fill="#142f51" font-weight="650" font-family="Menlo, Consolas, monospace">&quot;4&quot;</text>
+<path d="M140 136L170 136" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="177" y="115" width="285" height="43" rx="10" fill="#d9f4eb" stroke="none" stroke-width="1.5"/>
+<text x="319.5" y="142.62" text-anchor="middle" font-size="18" fill="#096e63" font-weight="650">Add 4</text>
+<path d="M470 136L505 136" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="514" y="115" width="138" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="583.0" y="143.30" text-anchor="middle" font-size="20" fill="#142f51" font-weight="650">4</text>
+<rect x="24" y="169" width="108" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="78.0" y="196.96" text-anchor="middle" font-size="19" fill="#142f51" font-weight="650" font-family="Menlo, Consolas, monospace">&quot;&quot;</text>
+<path d="M140 190L170 190" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="177" y="169" width="285" height="43" rx="10" fill="#e2eafb" stroke="none" stroke-width="1.5"/>
+<text x="319.5" y="196.62" text-anchor="middle" font-size="18" fill="#2b51be" font-weight="650">continue   ·   ask again</text>
+<path d="M470 190L505 190" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="514" y="169" width="138" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="583.0" y="197.30" text-anchor="middle" font-size="20" fill="#142f51" font-weight="650">4</text>
+<rect x="24" y="223" width="108" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="78.0" y="250.96" text-anchor="middle" font-size="19" fill="#142f51" font-weight="650" font-family="Menlo, Consolas, monospace">&quot;7&quot;</text>
+<path d="M140 244L170 244" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="177" y="223" width="285" height="43" rx="10" fill="#d9f4eb" stroke="none" stroke-width="1.5"/>
+<text x="319.5" y="250.62" text-anchor="middle" font-size="18" fill="#096e63" font-weight="650">Add 7</text>
+<path d="M470 244L505 244" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="514" y="223" width="138" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="583.0" y="251.30" text-anchor="middle" font-size="20" fill="#142f51" font-weight="650">11</text>
+<rect x="24" y="277" width="108" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="78.0" y="304.96" text-anchor="middle" font-size="19" fill="#142f51" font-weight="650" font-family="Menlo, Consolas, monospace">&quot;done&quot;</text>
+<path d="M140 298L170 298" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="177" y="277" width="285" height="43" rx="10" fill="#ffead7" stroke="none" stroke-width="1.5"/>
+<text x="319.5" y="304.62" text-anchor="middle" font-size="18" fill="#a44618" font-weight="650">break   ·   leave the loop</text>
+<path d="M470 298L505 298" stroke="#415e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#gray)"/>
+<rect x="514" y="277" width="138" height="43" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<text x="583.0" y="305.30" text-anchor="middle" font-size="20" fill="#142f51" font-weight="650">11</text>
+<text x="340" y="353.46" text-anchor="middle" font-size="19" fill="#142f51" font-weight="650">After the loop, the program prints Total 11.</text>
+</g></svg>

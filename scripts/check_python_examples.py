@@ -36,7 +36,7 @@ def unquote(line: str) -> str:
     return line
 HEADING_RE = re.compile(r"^(?P<level>#{1,6})\s+(?P<title>.+?)\s*$")
 ERROR_CONTEXT_RE = re.compile(
-    r"common mistakes?|common bug|错误示例|错误写法|错误代码|故意.*错|会报错|报错|syntaxerror|语法错|(?:找出|修复|被埋).{0,12}bug|bug.{0,12}(?:找出|修复)",
+    r"common mistakes?|common bug|常见错误与修正|错误示例|错误写法|错误代码|故意.*错|会报错|报错|syntaxerror|语法错|(?:找出|修复|被埋).{0,12}bug|bug.{0,12}(?:找出|修复)",
     re.IGNORECASE,
 )
 FRAGMENT_CONTEXT_RE = re.compile(

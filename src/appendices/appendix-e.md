@@ -1,6 +1,6 @@
 # 附录 E：习题参考答案与提示
 
-这份附录只帮你找到题目和答案，不替你做题。当前覆盖 **30 个章节分组、120 道习题**。每道题的完整参考答案都在原章 **Practice Problems** 区域、对应题目后面的 `<details>` 折叠框中。先自己动手，再按表中的链接回原章查看答案。
+中文版的 **30 个章节分组共收录 121 道章末习题**，不含随堂加练。按表中链接回到原章的 **Practice Problems**，在对应题目后展开参考答案。英文版另有一套练习，跨版本讨论时请写清题目和输入条件。例如爬楼梯题，要先核对每次可以跨几级。
 
 难度标记沿用原题：🟢 Easy、🟡 Medium、🔴 Hard、🏆 Challenge；原章未标注难度的题目记为“未标注”。
 
@@ -65,7 +65,7 @@
 | 题目 | 难度 | 你要练什么 | 答案位置 |
 |---|---|---|---|
 | `Problem 6.1`：判断奇偶数 | 🟢 Easy | 判断奇偶数 | [原章 Practice Problems 的 `<details>`](../control-flow/conditionals.md#practice-problems) |
-| `Problem 6.2`：阶梯电价 | 🟡 Medium | 阶梯电价 | [原章 Practice Problems 的 `<details>`](../control-flow/conditionals.md#practice-problems) |
+| `Problem 6.2`：根据年龄计算门票价格 | 🟡 Medium | 根据年龄计算门票价格 | [原章 Practice Problems 的 `<details>`](../control-flow/conditionals.md#practice-problems) |
 | `Problem 6.3`：闰年判断 | 🔴 Hard | 闰年判断 | [原章 Practice Problems 的 `<details>`](../control-flow/conditionals.md#practice-problems) |
 | `Problem 6.4`：⚔️ 挑战擂台：石头剪刀布（带比分） | 🏆 Challenge | 石头剪刀布（带比分） | [原章 Practice Problems 的 `<details>`](../control-flow/conditionals.md#practice-problems) |
 
@@ -129,7 +129,7 @@
 |---|---|---|---|
 | `Problem 13.1`：读取嵌套里的字段 | 🟢 Easy | 读取嵌套里的字段 | [原章 Practice Problems 的 `<details>`](../data-structures/nested-data.md#practice-problems) |
 | `Problem 13.2`：字典套列表：统计每组人数 | 🟡 Medium | 字典套列表：统计每组人数 | [原章 Practice Problems 的 `<details>`](../data-structures/nested-data.md#practice-problems) |
-| `Problem 13.3`：找出分数最高且玩项目最多的人 | 🟡 Medium | 找出分数最高且玩项目最多的人 | [原章 Practice Problems 的 `<details>`](../data-structures/nested-data.md#practice-problems) |
+| `Problem 13.3`：分别找出最高分游客和游玩项目最多的游客 | 🟡 Medium | 分别找出最高分游客和游玩项目最多的游客 | [原章 Practice Problems 的 `<details>`](../data-structures/nested-data.md#practice-problems) |
 | `Problem 13.4`：🏆 Challenge：把游乐场档案导出成 JSON | 🏆 Challenge | 把游乐场档案导出成 JSON | [原章 Practice Problems 的 `<details>`](../data-structures/nested-data.md#practice-problems) |
 
 ## 第14章：[函数入门](../functions/functions-intro.md)
@@ -211,14 +211,14 @@
 |---|---|---|---|
 | `Problem 19.1`：跑通三种排序 | 🟢 Easy | 跑通三种排序 | [原章 Practice Problems 的 `<details>`](../algorithms/sorting.md#practice-problems) |
 | `Problem 19.2`：给身高排序（游乐场实战） | 🟡 Medium | 给身高排序（游乐场实战） | [原章 Practice Problems 的 `<details>`](../algorithms/sorting.md#practice-problems) |
-| `Problem 19.3`：分析：哪种在你这的数据上最快？ | 🟡 Medium | 分析：哪种在你这的数据上最快？ | [原章 Practice Problems 的 `<details>`](../algorithms/sorting.md#practice-problems) |
+| `Problem 19.3`：哪种排序比较元素的次数最少？ | 🟡 Medium | 哪种排序比较元素的次数最少？ | [原章 Practice Problems 的 `<details>`](../algorithms/sorting.md#practice-problems) |
 | `Problem 19.4`：🏆 Challenge：给冒泡排序加"提前结束"优化 | 🔴 Hard | 给冒泡排序加"提前结束"优化 | [原章 Practice Problems 的 `<details>`](../algorithms/sorting.md#practice-problems) |
 
 ## 第20章：[递归与分治](../algorithms/recursion-divide.md)
 
 | 题目 | 难度 | 你要练什么 | 答案位置 |
 |---|---|---|---|
-| `Problem 20.1`：手写归并排序排序一个名字列表 | 🟢 Easy | 手写归并排序排序一个名字列表 | [原章 Practice Problems 的 `<details>`](../algorithms/recursion-divide.md#practice-problems) |
+| `Problem 20.1`：用归并排序排列成绩 | 🟢 Easy | 用归并排序排列成绩 | [原章 Practice Problems 的 `<details>`](../algorithms/recursion-divide.md#practice-problems) |
 | `Problem 20.2`：用记忆化算第 20 个斐波那契数 | 🟡 Medium | 用记忆化算第 20 个斐波那契数 | [原章 Practice Problems 的 `<details>`](../algorithms/recursion-divide.md#practice-problems) |
 | `Problem 20.3`：汉诺塔步数规律 | 🟡 Medium | 汉诺塔步数规律 | [原章 Practice Problems 的 `<details>`](../algorithms/recursion-divide.md#practice-problems) |
 | `Problem 20.4`：🏆 Challenge：递归实现快速幂（竞赛风格） | 🔴 Hard | 递归实现快速幂（竞赛风格） | [原章 Practice Problems 的 `<details>`](../algorithms/recursion-divide.md#practice-problems) |
@@ -229,8 +229,8 @@
 |---|---|---|---|
 | `Problem 21.1`：用栈判断括号是否配对 | 🟢 Easy | 用栈判断括号是否配对 | [原章 Practice Problems 的 `<details>`](../algorithms/basic-structures.md#practice-problems) |
 | `Problem 21.2`：用队列模拟食堂打饭 | 🟡 Medium | 用队列模拟食堂打饭 | [原章 Practice Problems 的 `<details>`](../algorithms/basic-structures.md#practice-problems) |
-| `Problem 21.3`：链表反转（手撸指针） | 🟡 Medium | 链表反转（手撸指针） | [原章 Practice Problems 的 `<details>`](../algorithms/basic-structures.md#practice-problems) |
-| `Problem 21.4`：🏆 Challenge：用栈实现队列（竞赛思维） | 🔴 Hard | 用栈实现队列（竞赛思维） | [原章 Practice Problems 的 `<details>`](../algorithms/basic-structures.md#practice-problems) |
+| `Problem 21.3`：进阶选读 / 阅读理解：链表反转（手撸指针） | 🟡 Medium | 链表反转（手撸指针） | [原章 Practice Problems 的 `<details>`](../algorithms/basic-structures.md#practice-problems) |
+| `Problem 21.4`：🏆 进阶选读 / 阅读理解 Challenge：用栈实现队列（竞赛思维） | 🔴 Hard | 用栈实现队列（竞赛思维） | [原章 Practice Problems 的 `<details>`](../algorithms/basic-structures.md#practice-problems) |
 
 ## 第22章：[贪心与模拟](../algorithms/greedy-simulation.md)
 

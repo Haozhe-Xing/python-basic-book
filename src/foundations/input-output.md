@@ -1,38 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第5章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">⏱️ ~30 min read</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">🎯 Beginner</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">约 30 分钟</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">入门</span>
 </div>
 
 # Chapter 5: 输入与输出
 
-> 📝 **Before You Continue:** 先读完 [Chapter 4: 运算符与表达式](operators.md)，知道怎么用比较/逻辑算出一个"对错"。本章让程序**听你说话**——把写死的数据变成你实时输入的，闭环成真正的"交互系统"。
+售票员敲下 2，再按回车。票价 30 元，程序却把 2 连着打印了 30 次。乘法哪里出了问题？
 
-前四章里，名字、年龄、分数都是我们**提前写死**在代码里的。可真实程序——点奶茶小程序、问答机器人——是**你输什么，它回什么**。这就需要 **输入（input）** 和 **输出（output）** 两头接通。
+在乘法前加一句 `print(type(count))`。如果得到的是 `str`，就知道要先做哪一步转换了。再试试让售票机同时接收姓名和购票数量。
 
-为什么这章是分水岭？因为从此程序从"自言自语"变成"能对话"。输入 → 处理 → 输出，这条流水线是所有软件的原型：计算器、聊天机器人、游戏，全跑不出这个圈。学完这章，你前面攒的变量、字符串、运算符，终于能"活"起来为人服务。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：售票问答机上线</strong>
-<p>游乐场售票口不能只自言自语：“欢迎光临”。它必须问游客叫什么、几岁、买几张票，再算出结果。小派第一次让程序等人输入，感觉电脑终于会听话了。</p>
-<p>售票问答机 input-output 说：“真正的软件都有三步：听你说什么，自己处理一下，再把结果回答给你。”从这一章开始，程序变成能交流的小助手。</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用 <code>input()</code> 读取用户输入。</li>
-<li>把输入的字符串转成整数或小数。</li>
-<li>用 f-string 输出自然的回答。</li>
-<li>用 <code>split()</code> 处理一行多个输入。</li>
-<li>做出一个完整的门票问答机。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：输入全是字符串怪</strong>
-<p>它会让你以为输入的 <code>14</code> 是数字，其实拿到的是字符串 <code>"14"</code>。打败它的武器是 <code>int(input())</code> 或 <code>float(input())</code>。</p>
-</div>
+[第 4 章 运算符与表达式](operators.md)
 
 ---
 
@@ -50,9 +28,9 @@ print("你好，" + name + "！")
 你好，小龙！
 ```
 
-> 💡 **Key Insight:** `input()` 永远返回**字符串**，哪怕你输的是数字。这点和第 2 章的类型息息相关——想当数字用，必须自己转。
+> 💡 **要点** `input()` 永远返回**字符串**，哪怕你输的是数字。这点和第 2 章的类型息息相关——想当数字用，必须自己转。
 
-> ⚠️ **Warning:** `input()` 里的文字只是"提示"，会显示给你看，但**不会**被当成数据。真正拿到的是你后面敲的内容。别把提示语误当成输入值。
+> ⚠️ **提醒** `input()` 里的文字只是"提示"，会显示给你看，但**不会**被当成数据。真正拿到的是你后面敲的内容。别把提示语误当成输入值。
 
 ---
 
@@ -76,7 +54,7 @@ height = float(input("身高(米)："))
 print("身高是", height, "米")
 ```
 
-> 🐛 **Common Bug:** 直接 `age = input("几岁？"); print(age + 1)` 会报错——`age` 是字符串 `"14"`，字符串加数字非法。务必 `int(input(...))` 或 `float(input(...))`。
+> 🐛 **常见错误** 直接 `age = input("几岁？"); print(age + 1)` 会报错——`age` 是字符串 `"14"`，字符串加数字非法。务必 `int(input(...))` 或 `float(input(...))`。
 
 > 🤔 **Why 要现场转？** 因为用户每次输的都不一样，程序没法提前写死类型。运行时把"文字输入"转成"数值"，是交互程序的标配动作。
 
@@ -91,7 +69,7 @@ age = int(input("年龄："))
 print(f"欢迎 {name}，{age} 岁的你正适合来算法游乐场！")
 ```
 
-> 💡 **Pro Tip:** 把 `input` 直接嵌进 f-string 也行：`print(f"欢迎 {input('名字：')}")`，但分开写更易读、易调试。初学推荐先存变量。
+> 💡 **小技巧** 把 `input` 直接嵌进 f-string 也行：`print(f"欢迎 {input('名字：')}")`，但分开写更易读、易调试。初学推荐先存变量。
 
 ---
 
@@ -111,9 +89,9 @@ print("和是", x + y)
 和是 8
 ```
 
-> 📝 **Note:** `split()` 默认按"空白（空格/制表符）"切，返回一串字符串组成的列表（"列表"第 10 章正式学）。这里先照用：`a, b = "3 5".split()` 会把 `"3"` 给 `a`、`"5"` 给 `b`。
+> 📝 **注意** `split()` 默认按"空白（空格/制表符）"切，返回一串字符串组成的列表（"列表"第 10 章正式学）。这里先照用：`a, b = "3 5".split()` 会把 `"3"` 给 `a`、`"5"` 给 `b`。
 
-> 💡 **Pro Tip:** 想要别的分隔符，比如逗号：`input().split(",")`。做"批量输入"题（算法竞赛常见）时极好用。
+> 💡 **小技巧** 想要别的分隔符，比如逗号：`input().split(",")`。做"批量输入"题（算法竞赛常见）时极好用。
 
 ---
 
@@ -158,7 +136,7 @@ print(f"{name}，你的 BMI 是 {bmi:.1f}")
 小龙，你的 BMI 是 22.2
 ```
 
-> 💡 **Key Insight:** 看！第 2 章的变量 + 第 4 章的运算 + 本章的 `input`，三章知识已经串成一条流水线：输入 → 计算 → 输出。这就是“交互系统”的真身。第 6 章学完 `if` 后，再给 BMI 加上不同区间的提示。
+> 💡 **要点** 看！第 2 章的变量 + 第 4 章的运算 + 本章的 `input`，三章知识已经串成一条流水线：输入 → 计算 → 输出。这就是“交互系统”的真身。第 6 章学完 `if` 后，再给 BMI 加上不同区间的提示。
 
 ---
 
@@ -172,9 +150,9 @@ print(f"{name}，你的 BMI 是 {bmi:.1f}")
 
 漫画式类比：你走进奶茶店（输入"要珍珠奶茶少糖"）→ 店员按配方做（处理）→ 递给你杯子（输出）。任何 App 都是这个循环放大版。学会画"输入→处理→输出"的流程图，你就能把模糊需求拆成可实现的三段。
 
-![交互系统三步走：input 进、process 算、output 出](../images/f1-io-flow.svg)
+![小龙买 2 张标准票，每张 30 元，程序算出共 60 元](../images/f1-io-flow.svg)
 
-上图把"互动问答机器人"画成流水线：键盘输入喂进处理器，处理器用前面学的知识算出结果，再从屏幕输出。每一步职责单一、清晰。
+小龙依次输入名字和张数。`input` 读到的是文字 `"2"`，`int` 把它变成整数 `2`，才能用单价乘张数得到 `60`。如果漏了转换，`30 * "2"` 会得到什么？
 
 ---
 
@@ -211,21 +189,7 @@ print("=" * 30)
 
 ---
 
-## 🏅 本章通关徽章：售票问答机工程师
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“售票问答机工程师”徽章：</strong>
-<ul>
-<li>能用 <code>input()</code> 接收用户输入。</li>
-<li>能把输入转换成需要的数字类型。</li>
-<li>能用 f-string 输出带变量的自然句子。</li>
-<li>能写出一个“输入 → 处理 → 输出”的完整小程序。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 5
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -238,9 +202,9 @@ print("=" * 30)
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -251,10 +215,10 @@ print("=" * 30)
 | 输入→处理→输出 | 交互系统三步走 | 所有软件的原型 |
 | 串联前章 | 变量+运算符+字符串活用 | 知识第一次"跑成流水线" |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: `input()` 一定要带提示语吗？**
-> A: 不必。`input()` 也能空着调用，只是没提示用户不知道该输什么。带提示更友好，建议养成习惯。
+> A: 可以直接写 `input()`。在交互程序中，提示语能告诉人该输入什么。在线评测也会收到提示语，若题目只要求输出一个数，就用 `input()` 读取，再用 `print` 只打印那个数。
 
 **Q2: 用户输错（比如该输数字却输字母）程序会怎样？**
 > A: `int("abc")` 会抛 `ValueError` 直接崩溃。严谨做法要用 [Chapter 16A：错误与异常处理](../functions/exceptions.md) 中的 `try / except`。初学先保证自己输入正确格式。
@@ -262,7 +226,7 @@ print("=" * 30)
 **Q3: `split()` 不写参数默认按什么切？**
 > A: 默认按任意空白（空格、Tab、换行）切。写 `split(",")` 就按逗号切。多个空格也会被当成"一个分隔"，很省心。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[Chapter 6: 条件判断 if](../control-flow/conditionals.md)** 正式讲 `if / elif / else`，把本章票价判断写得更完整、加老人/会员规则。
 - **[Chapter 7: 循环 while](../control-flow/while-loops.md)** 让问答机"反复问"而不退出，做持续对话。
@@ -272,9 +236,7 @@ print("=" * 30)
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 5.A · 欢迎语生成器 🟢
 
@@ -326,23 +288,23 @@ print("=" * 30)
 
 用 `input()` 读入一句话，再用 f-string 原样回显，前面加个"你说："。
 
-**Sample Input:**（运行后键盘输入）
+**输入示例**（运行后键盘输入）
 ```
 你好呀
 ```
-**Sample Output:** `你说：你好呀`
+**输出示例** `你说：你好呀`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `input()` 存变量，f-string 拼接前缀打印。
+**思路** `input()` 存变量，f-string 拼接前缀打印。
 
 ```python
 text = input()
 print(f"你说：{text}")
 ```
 
-**Key points:**
+**要点**
 - `input()` 不带提示也行，但这里为清晰可写 `input("说点什么：")`。
 - 回显就是"输入即输出"的最小交互。
 
@@ -354,16 +316,16 @@ print(f"你说：{text}")
 
 让用户输入出生年份（整数），打印"你今年 X 岁"（假设今年 2025）。
 
-**Sample Input:**（运行后输入）
+**输入示例**（运行后输入）
 ```
 2011
 ```
-**Sample Output:** `你今年 14 岁`
+**输出示例** `你今年 14 岁`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `int(input())` 转整数，用今年减去出生年。
+**思路** `int(input())` 转整数，用今年减去出生年。
 
 ```python
 birth = int(input("出生年份："))
@@ -371,7 +333,7 @@ age = 2025 - birth
 print(f"你今年 {age} 岁")
 ```
 
-**Key points:**
+**要点**
 - 必须 `int(...)` 转换，否则是字符串相减报错。
 - 年份差即年龄（忽略具体生日，简化版）。
 
@@ -383,16 +345,16 @@ print(f"你今年 {age} 岁")
 
 用户输入用空格隔开的两个整数，程序输出它们的和。用 `split()` 实现。
 
-**Sample Input:**（运行后输入）
+**输入示例**（运行后输入）
 ```
 12 30
 ```
-**Sample Output:** `和是 42`
+**输出示例** `和是 42`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** `split()` 切开成两个字符串，分别转 `int` 再相加。
+**思路** `split()` 切开成两个字符串，分别转 `int` 再相加。
 
 ```python
 a, b = input("输入两个整数（空格隔开）：").split()
@@ -401,7 +363,7 @@ b = int(b)
 print("和是", a + b)
 ```
 
-**Key points:**
+**要点**
 - `split()` 默认按空格切，返回两个字符串。
 - 解包 `a, b = ...` 要求正好两个值，输入个数要匹配。
 - 转 `int` 后才能做加法。
@@ -414,16 +376,16 @@ print("和是", a + b)
 
 把本章门票问答机扩展为“每张标准票 30 元”，让用户输入购买张数并输出总价。年龄分档票价要在第 6 章学完 `if / elif / else` 后再做。
 
-**Sample Input:**（运行后输入）
+**输入示例**（运行后输入）
 ```
 4
 ```
-**Sample Output:** `共 120 元`
+**输出示例** `共 120 元`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 输入张数后，用“每张价格 × 张数”计算总价。
+**思路** 输入张数后，用“每张价格 × 张数”计算总价。
 
 ```python
 count = int(input("要买几张标准票？ "))
@@ -432,7 +394,7 @@ total = price * count
 print(f"共 {total} 元")
 ```
 
-**Key points:**
+**要点**
 - `int(input(...))` 把输入的张数变成整数。
 - 这里所有人使用同一个固定价格，所以只需要乘法，不需要分支。
 - 第 6 章会用 `if / elif / else` 把年龄分档票价加回来。

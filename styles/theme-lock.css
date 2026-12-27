@@ -13,6 +13,7 @@ html, body, .page, #content, .content {
 }
 
 /* 移除不可用的主题切换入口；搜索、打印和目录按钮不受影响。 */
+#mdbook-theme-toggle,
 #theme-toggle,
 #theme-list,
 .theme-popup,

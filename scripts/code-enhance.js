@@ -1,5 +1,9 @@
 // code-enhance.js — 代码块视觉增强（语言标签、可访问复制按钮、引用块语义）
 (function () {
+  function labelFor(zh, en) {
+    return document.documentElement.lang === "en" ? en : zh;
+  }
+
   function getCodeText(pre, button, status) {
     var code = pre.querySelector("code");
     if (code) return code.textContent || code.innerText || "";
@@ -31,7 +35,7 @@
       textarea.setSelectionRange(0, textarea.value.length);
 
       try {
-        if (!document.execCommand("copy")) throw new Error("复制命令不可用");
+        if (!document.execCommand("copy")) throw new Error(labelFor("复制命令不可用", "Copy unavailable"));
         resolve();
       } catch (error) {
         reject(error);
@@ -49,9 +53,9 @@
     status.textContent = message;
 
     window.setTimeout(function () {
-      button.textContent = "复制";
-      button.title = "复制代码";
-      button.setAttribute("aria-label", "复制代码");
+      button.textContent = labelFor("复制", "Copy");
+      button.title = labelFor("复制代码", "Copy code");
+      button.setAttribute("aria-label", labelFor("复制代码", "Copy code"));
       button.classList.remove("copy-failed");
       status.textContent = "";
     }, isError ? 1800 : 2200);
@@ -64,9 +68,9 @@
     var status = document.createElement("span");
     button.type = "button";
     button.className = "code-copy-btn";
-    button.textContent = "复制";
-    button.title = "复制代码";
-    button.setAttribute("aria-label", "复制代码");
+    button.textContent = labelFor("复制", "Copy");
+    button.title = labelFor("复制代码", "Copy code");
+    button.setAttribute("aria-label", labelFor("复制代码", "Copy code"));
     status.className = "code-copy-status";
     status.setAttribute("aria-live", "polite");
     status.setAttribute("aria-atomic", "true");
@@ -76,9 +80,9 @@
 
     button.addEventListener("click", function () {
       copyWithFallback(getCodeText(pre, button, status)).then(function () {
-        setCopyStatus(button, status, "已复制", false);
+        setCopyStatus(button, status, labelFor("已复制", "Copied"), false);
       }).catch(function () {
-        setCopyStatus(button, status, "复制失败", true);
+        setCopyStatus(button, status, labelFor("复制失败", "Copy failed"), true);
       });
     });
   }
@@ -126,13 +130,13 @@
   });
 
   function addLongChapterNavigation() {
-    var main = document.querySelector("#content main");
+    var main = document.querySelector("#mdbook-content main, #content main");
     if (!main || main.querySelector(".chapter-reading-nav")) return;
 
     var title = main.querySelector(":scope > h1");
     var headings = Array.prototype.slice.call(main.querySelectorAll(":scope > h2"))
       .filter(function (heading) {
-        return /^\d+\.\d+/.test((heading.textContent || "").trim());
+        return /^\d+[A-C]?\.\d+/.test((heading.textContent || "").trim());
       });
 
     // 短章节不加导航；长项目页只列编号小节，避免把练习、总结也塞进目录。
@@ -142,8 +146,8 @@
     var label = document.createElement("strong");
     var list = document.createElement("ol");
     nav.className = "chapter-reading-nav";
-    nav.setAttribute("aria-label", "本章导航");
-    label.textContent = "本章导航";
+    nav.setAttribute("aria-label", labelFor("本章导航", "In this chapter"));
+    label.textContent = labelFor("本章导航", "In this chapter");
     nav.appendChild(label);
 
     headings.forEach(function (heading) {
@@ -165,9 +169,9 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "back-to-top";
-    button.textContent = "↑ 顶部";
-    button.title = "回到本章顶部";
-    button.setAttribute("aria-label", "回到本章顶部");
+    button.textContent = labelFor("↑ 顶部", "↑ Top");
+    button.title = labelFor("回到本章顶部", "Back to the top");
+    button.setAttribute("aria-label", labelFor("回到本章顶部", "Back to the top"));
     button.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

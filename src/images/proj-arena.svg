@@ -18,11 +18,15 @@
 
   <rect x="300" y="70" width="200" height="70" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
   <text x="400" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">P2 去重排序</text>
-  <text x="400" y="120" text-anchor="middle" font-size="12" fill="#64748b">set + sorted O(n log n)</text>
+  <text x="400" y="120" text-anchor="middle" font-size="12" fill="#64748b">预期 O(n + k log k)，k 为不同值数</text>
 
   <rect x="540" y="70" width="200" height="70" rx="8" fill="#fef9ec" stroke="#f59e0b" stroke-width="2"/>
-  <text x="640" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">P3 爬楼梯</text>
-  <text x="640" y="120" text-anchor="middle" font-size="12" fill="#64748b">递归/DP O(n)</text>
+  <text x="640" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">P3 爬楼梯</text>
+  <g font-size="12" text-anchor="middle" fill="#475569">
+    <text x="640" y="103">纯递归 · 调用次数指数增长</text>
+    <text x="640" y="118">记忆化 · O(n) 个状态</text>
+    <text x="640" y="133">滚动 DP · O(n) 次加法</text>
+  </g>
 
   <!-- 汇聚箭头：三题 → 流程起点 -->
   <line x1="160" y1="140" x2="118" y2="248" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)"/>
@@ -36,7 +40,7 @@
 
   <rect x="215" y="250" width="150" height="70" rx="8" fill="#4A6CF7"/>
   <text x="290" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">② 想思路</text>
-  <text x="290" y="298" text-anchor="middle" font-size="12" fill="#eaf0ff">套什么套路</text>
+  <text x="290" y="298" text-anchor="middle" font-size="12" fill="#eaf0ff">选合适的算法</text>
 
   <rect x="390" y="250" width="150" height="70" rx="8" fill="#4A6CF7"/>
   <text x="465" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">③ 写解</text>
@@ -53,5 +57,5 @@
 
   <!-- 底部说明 -->
   <text x="400" y="360" text-anchor="middle" font-size="13" fill="#64748b">三道题共用同一条流水线：读懂 → 选型 → 写对 → 优化复杂度</text>
-  <text x="400" y="384" text-anchor="middle" font-size="12" fill="#94a3b8">USACO Bronze 的评分 = 正确性 + 在时限内跑完（复杂度合格）</text>
+  <text x="400" y="384" text-anchor="middle" font-size="12" fill="#94a3b8">先用小样例核对答案，再按题目给出的最大规模估算工作量</text>
 </svg>

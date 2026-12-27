@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" role="img" aria-labelledby="name description" lang="en">
+<title id="name">Four sides, four left turns</title>
+<desc id="description">The pen moves right, up, left and down. After the fourth left turn it faces right at the starting point.</desc>
+<defs><marker id="blue" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#2b51be"/></marker><marker id="sea" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#096e63"/></marker><marker id="gray" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#415e7a"/></marker><marker id="amber" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a44618"/></marker></defs>
+<g font-family="system-ui, Arial, sans-serif">
+<rect x="1" y="1" width="678" height="398" rx="20" fill="#f4f7fc" stroke="#c9d7e9" stroke-width="1.5"/>
+<rect x="20" y="20" width="68" height="32" rx="10" fill="#142f51" stroke="none" stroke-width="1.5"/>
+<text x="54.0" y="42.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="650">1</text>
+<text x="103" y="42.82" text-anchor="start" font-size="23" fill="#142f51" font-weight="700">Four sides, four left turns</text>
+<rect x="25" y="74" width="630" height="302" rx="10" fill="#ffffff" stroke="#c9d7e9" stroke-width="1.5"/>
+<path d="M143 122v200" stroke="#c9d7e9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M93 172h200" stroke="#c9d7e9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M193 122v200" stroke="#c9d7e9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M93 222h200" stroke="#c9d7e9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M243 122v200" stroke="#c9d7e9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M93 272h200" stroke="#c9d7e9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M93 322L293 322" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<circle cx="193" cy="349" r="16" fill="#2b51be"/>
+<text x="193" y="355.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">1</text>
+<path d="M293 322L293 122" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<circle cx="322" cy="222" r="16" fill="#2b51be"/>
+<text x="322" y="228.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">2</text>
+<path d="M293 122L93 122" stroke="#2b51be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+<circle cx="193" cy="96" r="16" fill="#2b51be"/>
+<text x="193" y="102.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">3</text>
+<path d="M93 122L93 322" stroke="#096e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#sea)"/>
+<circle cx="63" cy="222" r="16" fill="#096e63"/>
+<text x="63" y="228.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">4</text>
+<circle cx="93" cy="322" r="6" fill="#a44618"/>
+<path d="M361 95 V354" stroke="#c9d7e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="508" y="117.80" text-anchor="middle" font-size="20" fill="#142f51" font-weight="700">After each turn</text>
+<text x="402" y="164.12" text-anchor="middle" font-size="18" fill="#2b51be" font-weight="600">1</text>
+<text x="490" y="164.12" text-anchor="middle" font-size="18" fill="#142f51" font-weight="550" font-family="Menlo, Consolas, monospace">(80, 0)</text>
+<text x="612" y="166.16" text-anchor="middle" font-size="24" fill="#096e63" font-weight="600">↑</text>
+<text x="402" y="208.12" text-anchor="middle" font-size="18" fill="#2b51be" font-weight="600">2</text>
+<text x="490" y="208.12" text-anchor="middle" font-size="18" fill="#142f51" font-weight="550" font-family="Menlo, Consolas, monospace">(80, 80)</text>
+<text x="612" y="210.16" text-anchor="middle" font-size="24" fill="#096e63" font-weight="600">←</text>
+<text x="402" y="252.12" text-anchor="middle" font-size="18" fill="#2b51be" font-weight="600">3</text>
+<text x="490" y="252.12" text-anchor="middle" font-size="18" fill="#142f51" font-weight="550" font-family="Menlo, Consolas, monospace">(0, 80)</text>
+<text x="612" y="254.16" text-anchor="middle" font-size="24" fill="#096e63" font-weight="600">↓</text>
+<text x="402" y="296.12" text-anchor="middle" font-size="18" fill="#096e63" font-weight="600">4</text>
+<text x="490" y="296.12" text-anchor="middle" font-size="18" fill="#142f51" font-weight="550" font-family="Menlo, Consolas, monospace">(0, 0)</text>
+<text x="612" y="298.16" text-anchor="middle" font-size="24" fill="#096e63" font-weight="600">→</text>
+<text x="509" y="347.12" text-anchor="middle" font-size="18" fill="#415e7a" font-weight="600">80 steps on each side</text>
+</g></svg>

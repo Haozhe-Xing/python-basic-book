@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 394" width="640" height="394" role="img" aria-labelledby="title desc">
+<title id="title">Six results, highest first</title>
+<desc id="desc">Four scores exceed the mean. The lowest is 64.</desc>
+<rect x="1" y="1" width="638" height="392" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<text x="28" y="42" text-anchor="start" font-weight="700" font-size="24" fill="#142945">Who scored above the mean?</text>
+<rect x="418" y="16" width="194" height="36" rx="12" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="515.0" y="41" text-anchor="middle" font-weight="650" font-size="18" fill="#2753c4">Mean   83.83</text>
+<text x="50" y="333.0" text-anchor="end" font-weight="500" font-size="16" fill="#546883">0</text>
+<path d="M64 327.0 H610" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="50" y="276.75" text-anchor="end" font-weight="500" font-size="16" fill="#546883">25</text>
+<path d="M64 270.75 H610" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="50" y="220.5" text-anchor="end" font-weight="500" font-size="16" fill="#546883">50</text>
+<path d="M64 214.5 H610" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="50" y="164.25" text-anchor="end" font-weight="500" font-size="16" fill="#546883">75</text>
+<path d="M64 158.25 H610" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="50" y="108.0" text-anchor="end" font-weight="500" font-size="16" fill="#546883">100</text>
+<path d="M64 102.0 H610" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<rect x="87" y="111.0" width="50" height="216.0" rx="4" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="112" y="99.0" text-anchor="middle" font-weight="680" font-size="19" fill="#057568">96</text>
+<text x="112" y="357" text-anchor="middle" font-weight="620" font-size="18" fill="#142945">Li</text>
+<rect x="177" y="120.0" width="50" height="207.0" rx="4" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="202" y="108.0" text-anchor="middle" font-weight="680" font-size="19" fill="#057568">92</text>
+<text x="202" y="357" text-anchor="middle" font-weight="620" font-size="18" fill="#142945">Ming</text>
+<rect x="267" y="129.0" width="50" height="198.0" rx="4" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="292" y="117.0" text-anchor="middle" font-weight="680" font-size="19" fill="#057568">88</text>
+<text x="292" y="357" text-anchor="middle" font-weight="620" font-size="18" fill="#142945">Fang</text>
+<rect x="357" y="135.75" width="50" height="191.25" rx="4" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="382" y="123.75" text-anchor="middle" font-weight="680" font-size="19" fill="#057568">85</text>
+<text x="382" y="357" text-anchor="middle" font-weight="620" font-size="18" fill="#142945">Gang</text>
+<rect x="447" y="151.5" width="50" height="175.5" rx="4" fill="#2753c4" stroke="none" stroke-width="1.5"/>
+<text x="472" y="176.5" text-anchor="middle" font-weight="680" font-size="19" fill="#fff">78</text>
+<text x="472" y="357" text-anchor="middle" font-weight="620" font-size="18" fill="#142945">Hong</text>
+<rect x="537" y="183.0" width="50" height="144.0" rx="4" fill="#2753c4" stroke="none" stroke-width="1.5"/>
+<text x="562" y="208.0" text-anchor="middle" font-weight="680" font-size="19" fill="#fff">64</text>
+<text x="562" y="357" text-anchor="middle" font-weight="620" font-size="18" fill="#142945">Qiang</text>
+<path d="M64 138.375H610" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M64 138.375H610" stroke="#142945" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+</g>
+</svg>

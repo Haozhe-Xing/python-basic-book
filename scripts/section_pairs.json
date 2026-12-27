@@ -1,0 +1,231 @@
+{
+  "index.html": [
+    ["写一条能反复用的规则", "try-to-break-the-rule"],
+    ["选一条适合你的路线", "a-route-through-the-park"],
+    ["读代码时给自己留一次预测的机会", "a-way-to-study-with-a-friend"]
+  ],
+  "getting-started/install.html": [
+    ["00-两条路怎么选", "01-meet-the-three-tools"],
+    ["02-windows-专享安装-python", "02-windows"],
+    ["03-macos-专享安装-python", "03-macos"],
+    ["04-验证安装是否成功两系统通用", "04-save-and-run-a-file"],
+    ["05-推荐用-uv-管理项目环境与第三方包", "05-optional-project-environment"],
+    ["随堂练习", "practice"]
+  ],
+  "getting-started/hello-python.html": [
+    ["11-你的第一行代码print", "11-from-code-to-output"],
+    ["12-海龟画图画出第一幅画", "12-draw-a-square"],
+    ["13-让画活起来再试几个图形", "13-design-a-new-sign"],
+    ["随堂练习", "practice"]
+  ],
+  "foundations/variables.html": [
+    ["21-赋值时先算右边", "21-follow-a-name-through-time"],
+    ["22-四种基础数据类型int--float--str--bool", "22-four-kinds-of-value"],
+    ["25-类型转换int--float--str", "23-convert-deliberately"],
+    ["随堂练习", "practice"]
+  ],
+  "foundations/strings.html": [
+    ["31-字符串是什么一串排好队的字符", "31-keep-the-original"],
+    ["33-索引s0-取出第几个字符", "32-count-from-zero"],
+    ["38-成员判断in", "33-recognize-a-pattern"],
+    ["311-案例先看懂密码规则长度--指定片段", "34-check-a-code-before-printing-it"],
+    ["随堂练习", "practice"]
+  ],
+  "foundations/operators.html": [
+    ["41-算术运算符-------", "41-division-answers-three-questions"],
+    ["43-逻辑运算符and--or--not", "42-combine-decisions"],
+    ["46-案例闰年判断", "43-a-calendar-for-the-ticket-desk"],
+    ["随堂练习", "practice"]
+  ],
+  "foundations/input-output.html": [
+    ["51-input让电脑听你说话", "51-ask-one-question"],
+    ["54-多值输入split", "52-read-two-values-on-one-line"],
+    ["53-f-string-输出", "53-match-a-judges-output"],
+    ["随堂练习", "practice"]
+  ],
+  "control-flow/conditionals.html": [
+    ["61-最简单的判断if-与-else", "61-one-decision-several-outcomes"],
+    ["62-多岔路口elif-链", "62-independent-checks-can-both-run"],
+    ["65-案例二石头剪刀布", "63-build-a-game-referee"],
+    ["随堂练习", "practice"]
+  ],
+  "control-flow/while-loops.html": [
+    ["71-while-的基本语法", "71-test-act-update"],
+    ["-算法小课堂前置彩蛋循环不变量loop-invariant", "72-describe-what-stays-true"],
+    ["75-计数与哨兵循环", "73-let-a-person-end-a-loop"],
+    ["随堂练习", "practice"]
+  ],
+  "control-flow/for-loops.html": [
+    ["81-for--in遍历一串东西", "81-let-a-sequence-set-the-pace"],
+    ["82-range造出一串数", "82-generate-just-the-positions-you-need"],
+    ["85-嵌套循环外层管行内层管列", "83-light-a-grid"],
+    ["86-案例二打印菱形综合", "84-grow-and-shrink-a-diamond"],
+    ["随堂练习", "practice"]
+  ],
+  "control-flow/debugging.html": [
+    ["91-读得懂报错就赢了一半", "91-name-the-symptom"],
+    ["92-print-调试最朴素也最管用", "92-reproduce-the-failure"],
+    ["93-断言-assert给程序装警报器", "93-repair-the-cause-and-guard-it"],
+    ["94-缩小范围二分定位法", "94-narrow-a-longer-search"],
+    ["随堂练习", "practice"]
+  ],
+  "data-structures/lists.html": [
+    ["103-索引用第几个精准取出从-0-开始", "101-read-one-position-or-a-section"],
+    ["105-增append-与-insert", "102-keep-a-log-of-edits"],
+    ["1010-综合案例成绩单管理--班级点名", "104-build-a-roll-call"],
+    ["随堂练习", "practice"]
+  ],
+  "data-structures/tuples-sets.html": [
+    ["111-元组-tuple圆括号里的定死数据", "111-fixed-positions-in-a-tuple"],
+    ["114-集合-set自动去重的神奇筐", "112-one-stamp-per-ride"],
+    ["115-集合的运算交-并-差--", "113-compare-two-collections"],
+    ["随堂练习", "practice"]
+  ],
+  "data-structures/dictionaries.html": [
+    ["122-查用-字典key-或-get", "121-look-up-a-known-or-missing-key"],
+    ["123-增--改赋值即写入", "122-update-a-leaderboard"],
+    ["124-删pop--del", "123-remove-a-record-deliberately"],
+    ["随堂练习", "practice"]
+  ],
+  "data-structures/nested-data.html": [
+    ["131-列表套字典一群有结构的对象", "131-follow-one-path"],
+    ["133-字典套列表按类别分组", "132-change-the-view"],
+    ["136-json-直觉嵌套数据的常见网络表示", "134-send-the-record-as-text"],
+    ["随堂练习", "practice"]
+  ],
+  "functions/functions-intro.html": [
+    ["141-你的第一个函数问候函数", "141-define-a-job"],
+    ["143-用-return-把计算结果交给调用者", "142-return-something-another-line-can-use"],
+    ["145-为什么封装避免重复易改", "143-separate-rules-from-conversation"],
+    ["随堂练习", "practice"]
+  ],
+  "functions/scope-recursion.html": [
+    ["151-局部变量函数房间里的私有物", "151-which-name-does-a-line-use"],
+    ["153-参数传递值传递还是引用传递浅提", "152-a-parameter-can-refer-to-a-shared-object"],
+    ["154-递归函数调用它自己", "153-let-a-call-solve-a-smaller-problem"],
+    ["155-递归三要素写递归的-checklist", "154-check-that-the-smaller-problem-really-is-smaller"],
+    ["随堂练习", "practice"]
+  ],
+  "functions/modules.html": [
+    ["161-三种导入方式", "161-choose-an-import-style"],
+    ["163-标准库之-random制造随机", "163-reproduce-a-prize-draw"],
+    ["164-标准库之-datetime-与-os时间与路径环境", "164-dates-and-folders"],
+    ["165-用-uv-安装第三方库", "165-optional-packages"],
+    ["随堂练习", "practice"]
+  ],
+  "functions/exceptions.html": [
+    ["16a2-用-try-和-except-接住具体异常", "16a1-find-the-risky-operation"],
+    ["16a5-用-raise-主动拒绝不合理数据", "16a2-turn-a-rule-into-a-check"],
+    ["16a7-完整可运行示例耐心的售票机", "16a3-walk-the-failure-paths"],
+    ["16a10-practice-problems", "practice"]
+  ],
+  "functions/files-data.html": [
+    ["16b1-path-是文件的地址卡", "16b1-locate-the-file-first"],
+    ["16b6-json保存列表和字典", "16b2-choose-a-format"],
+    ["16b8-完整可运行示例保存并读取排行榜", "16b3-save-and-reload-a-leaderboard"],
+    ["16b5-文件不存在时怎么办", "16b4-handle-a-first-run"],
+    ["16b11-practice-problems", "practice"]
+  ],
+  "functions/testing-types.html": [
+    ["16c1-类型提示是代码旁边的说明牌", "16c1-write-down-the-contract"],
+    ["16c4-测试不只试刚好能用的情况", "16c2-pick-cases-on-both-sides-of-each-boundary"],
+    ["16c5-用测试函数和-assert-自动检查", "16c3-run-the-checks-together"],
+    ["16c12-practice-problems", "practice"]
+  ],
+  "algorithms/big-o.html": [
+    ["172-时间复杂度数操作次数", "171-count-a-useful-operation"],
+    ["173-四种最常见的复杂度--生活比喻", "172-describe-growth"],
+    ["随堂练习", "practice"]
+  ],
+  "algorithms/searching.html": [
+    ["181-线性查找linear-search最朴素的挨个问", "181-scan-any-list"],
+    ["182-二分查找binary-search每次砍半的聪明猜", "182-discard-a-region-only-with-evidence"],
+    ["183-代码实现while-版二分查找", "183-keep-both-endpoints"],
+    ["185-线性-vs-二分什么时候用哪个", "184-account-for-the-preparation"],
+    ["随堂练习", "practice"]
+  ],
+  "algorithms/sorting.html": [
+    ["192-冒泡排序bubble相邻比大小大的往后冒", "191-bubble-the-largest-to-the-end"],
+    ["193-选择排序selection每轮挑最小的放最前", "192-select-the-smallest-remaining-card"],
+    ["194-插入排序insertion像理扑克牌一样一张张插", "193-insert-into-a-sorted-prefix"],
+    ["195-三种排序对比--该怎么选", "194-when-ties-matter"],
+    ["随堂练习", "practice"]
+  ],
+  "algorithms/recursion-divide.html": [
+    ["203-归并排序on-log-n-的排序王牌", "201-merge-two-sorted-lists"],
+    ["204-汉诺塔递归的招牌魔术", "203-a-different-split-in-the-tower-of-hanoi"],
+    ["205-记忆化别让电脑做重复功", "204-save-answers-to-repeated-questions"],
+    ["随堂练习", "practice"]
+  ],
+  "algorithms/basic-structures.html": [
+    ["211-栈stack后进先出-lifo", "211-undo-with-a-stack"],
+    ["212-队列queue先进先出-fifo", "212-serve-visitors-in-order"],
+    ["213-链表linked-list一节一节串起来", "213-follow-links-by-hand"],
+    ["随堂练习", "practice"]
+  ],
+  "algorithms/greedy-simulation.html": [
+    ["222-何时贪心是对的呢活动选择例", "221-make-room-for-the-next-show"],
+    ["221-贪心直觉每次选一个什么时候能放心", "223-look-for-a-counterexample"],
+    ["223-模拟题套路状态--循环", "224-simulate-a-keyboard"],
+    ["随堂练习", "practice"]
+  ],
+  "projects/text-adventure.html": [
+    ["231-先把古堡想清楚数据长什么样", "231-plan-a-route-before-building-the-rooms"],
+    ["233-用函数驱动冒险", "232-decide-what-a-command-may-change"],
+    ["235-完整参考答案尝试后再看", "233-complete-program"],
+    ["随堂练习", "practice"]
+  ],
+  "projects/data-analysis.html": [
+    ["241-数据从哪来先有一份成绩单", "241-sketch-the-result"],
+    ["242-用列表和循环做统计", "242-break-the-problem-into-functions"],
+    ["245-完整参考实现验收后再看", "243-complete-terminal-program"],
+    ["244-画一张柱状图", "245-optional-graphics-window"],
+    ["246-一次测验能说明什么", "246-what-can-the-data-tell-us"],
+    ["随堂练习", "practice"]
+  ],
+  "projects/algorithm-arena.html": [
+    ["252-problem-1--有序数组里找目标二分查找", "251-locate-a-ticket"],
+    ["253-problem-2--乱序去重后排序", "252-clean-a-list-of-ids"],
+    ["254-problem-3--爬楼梯方法数递归--优化", "253-count-paths-up-the-stairs"],
+    ["随堂练习", "practice"]
+  ],
+  "projects/next-steps.html": [
+    ["266--git-入门给你的代码装时光机", "263-keep-a-history-with-git"],
+    ["随堂练习", "practice"]
+  ],
+  "appendices/appendix-c.html": [
+    ["十九条逐条解读", "nineteen-questions-to-ask-during-a-review"]
+  ],
+  "appendices/appendix-e.html": [
+    ["第0章安装开发环境python--vs-codewindows--mac-分讲", "chapter-0"],
+    ["第1章你好python", "chapter-1"],
+    ["第2章变量与数据类型", "chapter-2"],
+    ["第3章字符串与文本处理", "chapter-3"],
+    ["第4章运算符与表达式", "chapter-4"],
+    ["第5章输入与输出", "chapter-5"],
+    ["第6章条件判断-if", "chapter-6"],
+    ["第7章循环-while", "chapter-7"],
+    ["第8章循环-for-与-range", "chapter-8"],
+    ["第9章调试与调试思维", "chapter-9"],
+    ["第10章列表-list", "chapter-10"],
+    ["第11章元组与集合", "chapter-11"],
+    ["第12章字典-dict", "chapter-12"],
+    ["第13章嵌套与结构化数据", "chapter-13"],
+    ["第14章函数入门", "chapter-14"],
+    ["第15章作用域与递归初步", "chapter-15"],
+    ["第16章模块与标准库", "chapter-16"],
+    ["chapter-16a错误与异常处理", "chapter-16a"],
+    ["chapter-16b文件路径与结构化数据", "chapter-16b"],
+    ["chapter-16c类型提示与自动化测试", "chapter-16c"],
+    ["第17章算法与效率入门big-o-直觉", "chapter-17"],
+    ["第18章搜索算法线性--二分", "chapter-18"],
+    ["第19章排序算法冒泡--选择--插入", "chapter-19"],
+    ["第20章递归与分治", "chapter-20"],
+    ["第21章基础数据结构栈--队列--链表", "chapter-21"],
+    ["第22章贪心与模拟", "chapter-22"],
+    ["第23章项目一互动文字冒险", "chapter-23"],
+    ["第24章项目二数据小分析", "chapter-24"],
+    ["第25章项目三算法挑战擂台", "chapter-25"],
+    ["第26章下一步去哪", "chapter-26"]
+  ]
+}

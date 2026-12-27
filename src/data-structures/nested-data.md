@@ -1,38 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第13章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">⏱️ ~35 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(217,119,6,0.2);">🎯 Intermediate</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">约 35 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(217,119,6,0.2);">进阶</span>
 </div>
 
 # Chapter 13: 嵌套与结构化数据 —— 把混乱的现实，装进"容器里的容器"
 
-> 📝 **Before You Continue:** 这一章是 [列表](lists.md)、[元组与集合](tuples-sets.md)、[字典](dictionaries.md) 三章的"合体"。请先确认你认识 `[ ]` 列表、`{ }` 字典、`( )` 元组，以及它们的增删查改。本章把它们**层层套起来**，建模真实世界。
+要找第一位游客玩过的第二个项目，先挑游客，还是先挑项目？
 
-前几章的容器都很"单纯"：列表装一堆分数，字典存名字→分数。但真实世界哪有这么简单？一个游客，既有名字、又有积分、还玩过一串项目；一个班级，既有花名册、每人的成绩又是一串数。
+把 `visitors[0]["played"][1]` 拆成三次查找。每一步打印一下拿到的东西。先是一位游客的记录，接着是一张项目清单，最后才是项目名称。
 
-如果只用一个扁平列表，你会被混乱淹没。**嵌套数据（nested data）** 就是解法：让"容器里再装容器"——列表套字典、字典套列表、字典套字典……像俄罗斯套娃，一层层把现实世界规整地装进去。这一章，我们练就"结构化建模"的眼光。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：数据城堡开工</strong>
-<p>游乐场终于有了游客名单、积分表、项目记录。小派把所有东西都塞进一个大列表里，结果想查“小明玩过什么”时，像在杂物间翻钥匙。</p>
-<p>数据建筑师 nested data 摊开蓝图：“现实世界不是一排数字，而是一座城堡。外层是游客列表，里面是档案卡，档案卡里还能放项目列表。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用列表套字典表示一群对象。</li>
-<li>用字典套列表完成分组。</li>
-<li>用字典套字典做多级查表。</li>
-<li>遍历嵌套结构并取出目标信息。</li>
-<li>把现实问题设计成清晰的数据结构。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：钥匙路径迷路怪</strong>
-<p>它会让你把 <code>visitors[0]["played"][1]</code> 写成乱七八糟的路径。打败它的方法是：每取一层先问自己，当前拿到的是列表还是字典？</p>
-</div>
+[列表](lists.md) · [元组与集合](tuples-sets.md) · [字典](dictionaries.md)
 
 ---
 
@@ -82,7 +60,7 @@ for v in visitors:
 小刚：60 分，玩过 3 个项目
 ```
 
-> 💡 **Pro Tip:** 访问嵌套值可以连写 `v["played"][0]` —— 先取字典的 `played`（是个列表），再取列表第 0 个。要"小刚玩的第一个项目"就写 `visitors[2]["played"][0]`，结果是 `"过山车"`。
+> 💡 **小技巧** 访问嵌套值可以连写 `v["played"][0]` —— 先取字典的 `played`（是个列表），再取列表第 0 个。要"小刚玩的第一个项目"就写 `visitors[2]["played"][0]`，结果是 `"过山车"`。
 
 ---
 
@@ -108,7 +86,7 @@ for group, members in roster.items():
         print("  -", m)
 ```
 
-> 📝 **Note:** 这种"字典套列表"适合**按某个 key 归类**的场景，比如"按城市分组用户""按科目分组成绩"。分类汇总、分组统计都靠它。
+> 📝 **注意** 这种"字典套列表"适合**按某个 key 归类**的场景，比如"按城市分组用户""按科目分组成绩"。分类汇总、分组统计都靠它。
 
 ---
 
@@ -142,7 +120,7 @@ visitors[1]["played"].append("摩天轮")
 print(visitors[1]["played"])    # ['碰碰车', '摩天轮']
 ```
 
-> ⚠️ **Warning:** 嵌套越深，越容易"定位错层"。写 `visitors[0]["played"][0] = "新项目"` 之前，先确认 `played` 确实是个列表、且至少有 1 个元素，否则会 `IndexError` 或 `KeyError`。改之前用 `print` 看一眼结构，能省很多调试时间。
+> ⚠️ **提醒** 嵌套越深，越容易"定位错层"。写 `visitors[0]["played"][0] = "新项目"` 之前，先确认 `played` 确实是个列表、且至少有 1 个元素，否则会 `IndexError` 或 `KeyError`。改之前用 `print` 看一眼结构，能省很多调试时间。
 
 ---
 
@@ -168,9 +146,9 @@ back = json.loads(text)        # 从 JSON 文本读回 Python 对象
 print(back["visitors"][0]["name"])     # 小明
 ```
 
-> 💡 **Key Insight:** 为什么这很重要？因为网络服务**经常用 JSON 表示和传输这类嵌套结构**，例如许多前端 ↔ 后端接口和 AI 模型的返回结果；网页本身也可能是 HTML，网络上还有其他数据格式。你今天写的 `dict` 套 `list`，和工程师经常处理的 JSON 数据结构非常接近。`json.dumps` / `json.loads` 就是 Python 和 JSON 互转的桥。
+> 💡 **要点** 为什么这很重要？因为网络服务**经常用 JSON 表示和传输这类嵌套结构**，例如许多前端 ↔ 后端接口和 AI 模型的返回结果；网页本身也可能是 HTML，网络上还有其他数据格式。你今天写的 `dict` 套 `list`，和工程师经常处理的 JSON 数据结构非常接近。`json.dumps` / `json.loads` 就是 Python 和 JSON 互转的桥。
 
-> 📝 **Note:** `ensure_ascii=False` 让中文正常显示（不然中文会变成 `\u...`）；`indent=2` 只是让打印更好看，不影响数据本身。初学先照抄这两参数即可。
+> `json.dumps("小雨")` 默认生成的文本中有 `\u5c0f\u96e8`，这是合法的 Unicode 转义。加上 `ensure_ascii=False` 就能直接读到汉字。两种文本用 `json.loads` 读回都是“小雨”。`indent=2` 控制缩进。写文件时还要另外指定 `encoding="utf-8"`。
 
 ---
 
@@ -206,7 +184,7 @@ out_of_stock = [p["name"] for p in products if p["stock"] == 0]
 print("缺货商品：", out_of_stock)     # ['薯片']
 ```
 
-> 💡 **Pro Tip:** 最后那行 `[p["name"] for p in products if p["stock"] == 0]` 是**列表推导式**——一行生成新列表。它等价于"遍历 products，挑出 stock==0 的，收集它们的 name"。这是 Python 很常用的简洁写法，初见可能晕，多看几遍就顺。
+> 💡 **小技巧** 最后那行 `[p["name"] for p in products if p["stock"] == 0]` 是**列表推导式**——一行生成新列表。它等价于"遍历 products，挑出 stock==0 的，收集它们的 name"。这是 Python 很常用的简洁写法，初见可能晕，多看几遍就顺。
 
 ### 🔍 计算思维聚焦：结构化建模（把混乱现实拆成"容器里的容器"）
 
@@ -338,36 +316,22 @@ champion()
 
 ---
 
-## 🏅 本章通关徽章：数据建筑师
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“数据建筑师”徽章：</strong>
-<ul>
-<li>能用列表套字典表示多个对象。</li>
-<li>能用字典套列表做分类分组。</li>
-<li>能写出多层访问路径并说清每一层是什么。</li>
-<li>能把现实里的游客/成绩/项目设计成结构化数据。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 13
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
 | 1 | 套错层就取值 | `visitors["name"]` | visitors 是列表，要先取元素 | 写 `visitors[0]["name"]` |
 | 2 | 忘了内层是可变对象 | `v["played"].append(x)` 报 AttributeError | 可能 `played` 没初始化成列表 | 建档案时 `played: []` 先备好 |
 | 3 | 嵌套里直接改报错 | `visitors[0]["played"][5] = x` | 列表没那么长 | 先确认长度，或改用 `append` |
-| 4 | JSON 中文变乱码 | `json.dumps(data)` 出 `\u...` | 默认 `ensure_ascii=True` | 加 `ensure_ascii=False` |
+| 4 | 把 JSON 转义当成乱码 | `\u5c0f` | 它表示“小”，数据仍在 | 用 `json.loads` 读回。想直接看到汉字就用 `ensure_ascii=False` |
 | 5 | 两层循环变量名混 | 内外都用 `i` | 覆盖、逻辑错 | 内层换名，如 `for p in v["played"]` |
 | 6 | 误以为嵌套自动去重 | 列表里出现重复项 | 列表不自动去重 | 去重用第11章集合或 `not in` 判断 |
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 结构 | 写法 | 适用 |
 |------|------|------|
@@ -380,7 +344,7 @@ champion()
 | 列表推导 | `[x for ... if ...]` | 一行生成/筛选列表 |
 | 结构化建模 | 对象→属性→归类 | 把现实装进容器 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 嵌套最多能套几层？**
 > A: 语法上几乎不限，但**层数越深越难读难维护**。实际项目里 2~3 层最常见，超过就考虑拆成更小结构或建类（class）。本书后面函数/项目篇会讲如何整理得清爽。
@@ -394,7 +358,7 @@ champion()
 **Q4: 列表推导式看不懂怎么办？**
 > A: 完全正常！把它当成"压缩版的 for 循环"：先写普通 `for` 循环生成列表，熟练后再用推导式简写。两者结果一样，推导式只是更 Pythonic。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[函数篇：函数入门](../functions/functions-intro.md)** 和 **[作用域与递归](../functions/scope-recursion.md)** 会把本章"游乐场操作"重构成参数化函数，并用递归遍历不定层嵌套。
 - **[算法篇：递归与分治](../algorithms/recursion-divide.md)** 正式讲"层层进入"的递归，正好处理深度不定的嵌套。
@@ -403,9 +367,7 @@ champion()
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 13.A · 游客档案 🟢
 
@@ -457,24 +419,24 @@ champion()
 
 给定 `students = [{"name":"小明","score":80}, {"name":"小红","score":95}]`。请打印第 2 个学生的名字，以及第 1 个学生的分数。
 
-**Sample Output:**
+**输出示例**
 ```
 第二个学生：小红
 小明的分数：80
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 先按列表索引取字典，再按 key 取字段。注意索引从 0 起。
+**思路** 先按列表索引取字典，再按 key 取字段。注意索引从 0 起。
 
 ```python
 students = [{"name": "小明", "score": 80}, {"name": "小红", "score": 95}]
-print("第二个学生：", students[1]["name"])
-print("小明的分数：", students[0]["score"])
+print(f"第二个学生：{students[1]['name']}")
+print(f"小明的分数：{students[0]['score']}")
 ```
 
-**Key points:**
+**要点**
 - 列表 `[1]` 取第 2 个学生（索引从 0）；字典 `["name"]` 取名字。
 - 连写 `students[1]["name"]` 就是"先定位人、再翻档案"。
 
@@ -486,7 +448,7 @@ print("小明的分数：", students[0]["score"])
 
 `roster = {"一组":["小明","小红"], "二组":["小刚","小美","阿强"], "三组":["小兰"]}`。请遍历打印每组人数，并算出全班总人数。
 
-**Sample Output:**
+**输出示例**
 ```
 一组：2 人
 二组：3 人
@@ -495,9 +457,9 @@ print("小明的分数：", students[0]["score"])
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 外层 `items()` 拿组名和成员列表，内层 `len` 得人数，累加得总数。
+**思路** 外层 `items()` 拿组名和成员列表，内层 `len` 得人数，累加得总数。
 
 ```python
 roster = {"一组": ["小明", "小红"], "二组": ["小刚", "小美", "阿强"], "三组": ["小兰"]}
@@ -508,7 +470,7 @@ for group, members in roster.items():
 print("全班共", total, "人")
 ```
 
-**Key points:**
+**要点**
 - `roster.items()` 同时拿到 key（组名）和 value（列表）。
 - 人数 = 列表长度 `len(members)`。
 
@@ -516,20 +478,20 @@ print("全班共", total, "人")
 
 ---
 
-**Problem 13.3 — 找出分数最高且玩项目最多的人** 🟡 Medium
+**Problem 13.3 — 分别找出最高分游客和游玩项目最多的游客** 🟡 Medium
 
-`visitors` 如 13.1：`[{"name":"小明","score":80,"played":["过山车","摩天轮"]}, {"name":"小红","score":95,"played":["碰碰车"]}, {"name":"小刚","score":60,"played":["过山车","碰碰车","摩天轮"]}]`。请分别找出"分数最高"和"玩项目最多"的游客名字。
+沿用第 13.1 节开头的 `visitors`：`[{"name":"小明","score":80,"played":["过山车","摩天轮"]}, {"name":"小红","score":95,"played":["碰碰车"]}, {"name":"小刚","score":60,"played":["过山车","碰碰车","摩天轮"]}]`。请分别找出"分数最高"和"玩项目最多"的游客名字。
 
-**Sample Output:**
+**输出示例**
 ```
 分数最高：小红
 玩得最多：小刚
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 两次"边走边记最优"遍历，分别比较 `score` 和 `len(played)`。
+**思路**　遍历一次。每看一个人，都分别更新最高分和最多项目数。两个 `if` 独立判断，同一个人也可能同时领先。
 
 ```python
 visitors = [
@@ -547,11 +509,11 @@ for v in visitors:
     if n > best_n:
         best_n, best_play = n, v["name"]
 
-print("分数最高：", best_score)
-print("玩得最多：", best_play)
+print(f"分数最高：{best_score}")
+print(f"玩得最多：{best_play}")
 ```
 
-**Key points:**
+**要点**
 - 同一遍遍历可以同时统计多个指标，效率更高（这里为清晰分开写也行）。
 - `len(v["played"])` 拿到"玩了几个项目"，正是嵌套访问的典型用法。
 
@@ -578,9 +540,9 @@ print("玩得最多：", best_play)
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 把数据装进一个顶层字典，用 `json.dumps(..., ensure_ascii=False, indent=2)` 转文本；`json.loads` 读回后按嵌套路径取值。
+**思路** 把数据装进一个顶层字典，用 `json.dumps(..., ensure_ascii=False, indent=2)` 转文本；`json.loads` 读回后按嵌套路径取值。
 
 ```python
 import json
@@ -598,7 +560,7 @@ back = json.loads(text)
 print("读回验证：", back["visitors"][0]["name"], "=", back["visitors"][0]["score"], "分")
 ```
 
-**Key points:**
+**要点**
 - `ensure_ascii=False` 让中文正常显示；`indent=2` 让结构可读。
 - `json.loads` 后得到的 `back` 就是普通的 Python 嵌套字典/列表，访问方式完全一样——这条"桥"就是真实前后端数据交换的缩影。
 

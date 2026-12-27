@@ -309,7 +309,7 @@ def main():
     save_csv(csv_path, players)
 
     loaded = load_json(json_path)
-    champion = max(loaded, key=lambda player: player["score"])
+    champion = max(loaded, key=lambda p: p["score"])
     print(f"冠军：{champion['name']}，{champion['score']} 分")
     print("数据目录：", data_dir.resolve())
 
@@ -318,9 +318,9 @@ if __name__ == "__main__":
     main()
 ```
 
-![scores 列表经 Path 和 UTF-8 写入 JSON、CSV，再读回并找出冠军的数据流](../images/f4-file-data-roundtrip.svg)
+![players 列表经 Path 和 UTF-8 写入 JSON、CSV，再读回并找出冠军的数据流](../images/f4-file-data-roundtrip.svg)
 
-*同一份 `scores` 列表被保存为两种格式，程序从 `scores.json` 读回原结构后比较分数，得到冠军小雨。*
+*程序把 `players` 写入两种文件，再用 `loaded = load_json(json_path)` 读回 JSON 数据。比较每条记录的 `score`，最高的是小雨的 95 分。*
 
 运行后会出现两个文件。关键步骤是：
 1. `mkdir(exist_ok=True)` 准备数据目录；

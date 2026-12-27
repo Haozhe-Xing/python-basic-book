@@ -1,42 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第14章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">⏱️ ~35 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">🎯 Intermediate</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(22,163,74,0.2);">约 35 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; border:1px solid rgba(100,100,100,0.15);">进阶</span>
 </div>
 
 # Chapter 14: 函数入门 —— 把重复代码打包成"按钮"
 
-> 📝 **Before You Continue:** 这一章建立在你已经会写"直来直去"的代码之上：变量与字符串（[第2章 变量](../foundations/variables.md)、[第3章 字符串](../foundations/strings.md)）、`if` 判断（[第6章](../control-flow/conditionals.md)）、循环（[第7-8章](../control-flow/while-loops.md)）、以及用列表/字典管数据（[第10-13章](../data-structures/lists.md)）。特别是[第7章的积分系统](../control-flow/while-loops.md)和[第5章的门票问答机](../foundations/input-output.md)，本章会拿它们"开刀"重构成函数。
+窗口报出 135 元，网站却要收 150 元。买的都是五张 30 元的票，为什么差了 15 元？原来刚推出了“五张起每张减 3 元”的优惠，只有窗口更新了价格。
 
-> 🔎 **先安心：你已经"用过"函数了。** 第11–13章的项目工坊里已经出现过 `def`（已玩项目清单、积分排行榜、游客档案），当时只让你照抄运行。本章会把那些代码**逐行讲透**——为什么需要它、参数怎么喂进去、`return` 怎么把结果交出来。
+把票价规则写进一个函数，两边都调用它。接下来还要分清两个动作。顾客需要在屏幕上看见金额，日终对账程序则需要拿到这个数，继续做加法。
 
-你有没有过这种经历：每天早上都要重复"磨豆 → 烧水 → 冲泡 → 洗杯子"这一串动作？如果厨房墙上有一个**一键咖啡按钮**，按一下就自动跑完所有步骤，生活会变得多轻松。
-
-写代码也一样。前面十几章你写了不少**重复**的东西：第 7 章积分系统里，每次给游客加分都重写一遍"算分 + 打印"；第 5 章门票问答机里，每问一个问题都复制粘贴同样的提示语。**重复的代码就像没装按钮的咖啡机——每次都得手动把流程走一遍，又累又容易出错。**
-
-这一章，你就来给代码装上"按钮"——也就是**函数（function）**。装好之后，一串复杂操作，以后只要喊一声名字就搞定。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：自动售货机厂长登场</strong>
-<p>游乐场里的饮料摊每天都重复同一套动作：收钱、找零、吐饮料、打印小票。小派一开始每卖一瓶都手写一遍流程，写到第三瓶就眼花了。</p>
-<p>自动售货机厂长 function 说：“把流程装进机器里吧。以后只要按 <code>make_drink("橙汁")</code>，机器自己跑完整套步骤。”函数，就是给代码装按钮。</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用 <code>def</code> 定义自己的按钮。</li>
-<li>用参数给按钮喂不同材料。</li>
-<li>用 <code>return</code> 把结果吐出来。</li>
-<li>写文档字符串，让未来的自己看懂。</li>
-<li>把前面章节的重复代码重构成函数。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：print 冒牌 return 怪</strong>
-<p>它最会骗初学者：屏幕上明明显示了结果，你却没法把结果继续拿来计算。记住：<code>print</code> 是“给人看”，<code>return</code> 是“交给程序继续用”。</p>
-</div>
+[第2章 变量](../foundations/variables.md) · [第3章 字符串](../foundations/strings.md) · [第6章](../control-flow/conditionals.md) · [第7-8章](../control-flow/while-loops.md) · [第10-13章](../data-structures/lists.md) · [第5章的门票问答机](../foundations/input-output.md)
 
 ---
 
@@ -64,7 +38,7 @@ print(greet("小红"))          # 输出：你好, 小红
 | 缩进的函数体 | 真正要执行的一串操作 | 按钮按下后跑的流程 |
 | `return` | 把计算结果交还给调用者 | 按钮"吐"出的产出 |
 
-> 💡 **Key Insight:** 函数 = 一个"有名字的一串操作"。定义一次，之后可以**无限次、用不同参数**调用它——这就是"封装"的雏形。
+> 💡 **要点** 函数 = 一个"有名字的一串操作"。定义一次，之后可以**无限次、用不同参数**调用它——这就是"封装"的雏形。
 
 ---
 
@@ -93,12 +67,12 @@ print(power(5))             # 没给 exp → 用默认 2 → 25
 print(power(5, 3))          # 给了 → 5 ** 3 = 125
 ```
 
-> 📝 **Note:** 带默认值的参数必须写在**不带默认值**的参数后面，否则 Python 会报错："non-default argument follows default argument"。记住顺序：**先必填，后选填**。
+> 📝 **注意** 这里按位置传参时，带默认值的参数必须写在**不带默认值**的参数后面，否则 Python 会报错："non-default argument follows default argument"。记住顺序：**先必填，后选填**。
 
 ---
 
-## 14.3 return：让函数"吐"出结果（不是只打印）
-很多初学者分不清 `print` 和 `return`，这俩**完全不是一回事**：
+## 14.3 用 return 把计算结果交给调用者
+下面两个函数都算出了 8。运行以后，哪一个结果还能拿来加 1？
 
 ```python
 def bad_double(x):
@@ -120,9 +94,13 @@ print(y + 1)                # 输出 9
 
 *图：实参进入函数后绑定到参数，函数体算出 `30 × 2`，再由 `return` 把 60 交给调用处的 `total`。*
 
-> 🐛 **Common Bug:** 想接着用结果却只写了 `print`。比如写 `return print(x*2)`，其实 `print()` 返回的是 `None`，等于 `return None`——白白把结果弄丢了。要"算完还能用"，用 `return`；要"只是给人看"，用 `print`。两者也可以都要。
+> 🐛 **常见错误** 想接着用结果却只写了 `print`。比如写 `return print(x*2)`，其实 `print()` 返回的是 `None`，等于 `return None`——白白把结果弄丢了。要"算完还能用"，用 `return`；要"只是给人看"，用 `print`。两者也可以都要。
 
-函数里一旦执行到 `return`，**立刻结束**并返回：
+![函数只执行 print(8) 后结束，会显示 8 并返回 None。执行 return 8 则把 8 交给 y。](../images/print-v-return.svg)
+
+把每行左边的语句分别放进空函数 `f`。运行 `y = f()` 后，哪一种写法还能接着算 `y + 1`？
+
+在下面的函数里，执行到 `return` 就会把结果交回调用处，后面的普通语句会被跳过。第 16A 章还会看到一个特殊情况，离开 `try` 前要先运行 `finally`。
 
 ```python
 def absolute(x):
@@ -156,7 +134,7 @@ print(celsius_to_fahrenheit(0))  # 32.0
 print(celsius_to_fahrenheit(100))# 212.0
 ```
 
-> ⚡ **Pro Tip:** 好的 docstring 不是"写了就行"，而是写清**这个函数干嘛、要什么参数、返回什么**。现在很多编辑器（VS Code）会在你调用函数时自动弹出这段说明——等于白送一个"迷你使用手册"。这是专业程序员的基本功，现在养成习惯最划算。
+> ⚡ **小技巧** 好的 docstring 不是"写了就行"，而是写清**这个函数干嘛、要什么参数、返回什么**。现在很多编辑器（VS Code）会在你调用函数时自动弹出这段说明——等于白送一个"迷你使用手册"。这是专业程序员的基本功，现在养成习惯最划算。
 
 ---
 
@@ -257,7 +235,7 @@ score = reward_points(score, 5)    # 当前 65
 print("最终总分：", score)          # 最终总分： 65
 ```
 
-> 💡 **Key Insight:** 注意 `score = reward_points(score, 10)` 这种写法——因为函数用 `return` 把新分数交回来，我们再赋给 `score`，就完成了"读取旧值 → 计算 → 写回新值"的闭环。这就是函数与外界"交换数据"的标准姿势。
+> 💡 **要点** 注意 `score = reward_points(score, 10)` 这种写法——因为函数用 `return` 把新分数交回来，我们再赋给 `score`，就完成了"读取旧值 → 计算 → 写回新值"的闭环。这就是函数与外界"交换数据"的标准姿势。
 
 重构后，无论加 10 分还是 1000 分，都只是换个数字调用，逻辑零重复。
 
@@ -297,7 +275,7 @@ for guest in guests:
 
 运行后你会看到三位游客各拿到一张整齐的门票和一句问候。**现在游乐场多了两个"按钮"：`print_ticket(name)` 负责出票、`greet_visitor(name)` 负责问候——原本散落的打印逻辑被收进了函数，主流程只剩一个干净的循环。**
 
-> ⚡ **Pro Tip:** 项目越做越大，"函数化"就越值钱。等你写到第 14 章之后、准备做排行榜时，你会发现：几乎所有功能都能是"一个函数"。这一章就是让你养成"先想函数，再写逻辑"的肌肉记忆。
+> ⚡ **小技巧** 项目越做越大，"函数化"就越值钱。等你写到第 14 章之后、准备做排行榜时，你会发现：几乎所有功能都能是"一个函数"。这一章就是让你养成"先想函数，再写逻辑"的肌肉记忆。
 
 ---
 
@@ -311,21 +289,7 @@ for guest in guests:
 
 ---
 
-## 🏅 本章通关徽章：按钮工程师
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“按钮工程师”徽章：</strong>
-<ul>
-<li>能用 <code>def</code> 定义一个函数。</li>
-<li>能用参数让同一个函数处理不同输入。</li>
-<li>能分清 <code>print</code> 和 <code>return</code>。</li>
-<li>能把重复代码重构成一个可复用函数。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 14
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -333,14 +297,14 @@ for guest in guests:
 | 2 | 函数体没缩进 | `def f():\nprint("hi")` | 函数体必须缩进，否则不属于函数 | 函数体统一缩进 4 个空格 |
 | 3 | 该用 `return` 却用 `print` | `return print(x*2)` | `print` 返回 `None`，结果被丢掉 | 要"接住结果"就用 `return x*2` |
 | 4 | 默认值参数写前面 | `def f(exp=2, base)` | 必填参数不能在选填参数后 | 顺序改成 `def f(base, exp=2)` |
-| 5 | 以为 `return` 后代码还会跑 | `return x\nprint("done")` | `return` 立刻结束函数 | 把还要执行的代码放 `return` 之前 |
+| 5 | 以为 `return` 后代码还会跑 | `return x\nprint("done")` | 返回后不会继续执行下一条普通语句 | 把还要执行的代码放 `return` 之前 |
 | 6 | 把位置参数和关键字参数混淆 | `add(3, 5)` 与 `add(b=3, a=5)` 当成一样 | 位置参数顺序重要；关键字参数按名字匹配，顺序不重要 | 位置传参按顺序写；`add(b=3, a=5)` 合法 |
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -351,7 +315,7 @@ for guest in guests:
 | docstring | 三引号写在函数首行 | 自动生成说明，专业基本功 |
 | 封装 / 抽象 | 隐藏细节，只暴露接口 | 计算思维基石，避免重复、易改 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 函数和变量一样，要先定义才能用吗？**
 > A: 对。`def` 那一段只是"造按钮"，必须写在调用之前（或同一文件里先执行到）。如果调用时 Python 还没见过这个函数，会报 `NameError`。写脚本时养成"先定义、后调用"的顺序就好。
@@ -362,7 +326,7 @@ for guest in guests:
 **Q3: 什么时候该把代码写成函数？**
 > A: 三个信号：① 同一段逻辑出现了两次以上；② 某段代码有了"独立意义"（如"算出票""发奖励"）；③ 你想单独测试它。满足任一，就封装。初学不必过度拆分，但"重复"是最该封装的信号。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[Chapter 15: 作用域与递归](../functions/scope-recursion.md)** 会讲函数内部的变量"活在哪"、以及函数如何**自己调用自己**（递归）。
 - **[Chapter 16: 模块与标准库](../functions/modules.md)** 讲怎么把函数组织进"模块"，并直接复用别人写好的函数（标准库）。
@@ -371,9 +335,7 @@ for guest in guests:
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 14.A · 门票函数 🟢
 
@@ -425,13 +387,13 @@ for guest in guests:
 
 写一个函数 `square(n)`，返回 `n` 的平方。然后调用它算出 `square(7)` 并打印。
 
-**Sample Input:** （调用 `square(7)`）
-**Sample Output:** `49`
+**输入示例** （调用 `square(7)`）
+**输出示例** `49`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 函数接收一个数，用 `**` 运算符求平方，再用 `return` 交回结果。
+**思路** 函数接收一个数，用 `**` 运算符求平方，再用 `return` 交回结果。
 
 ```python
 def square(n):
@@ -440,7 +402,7 @@ def square(n):
 print(square(7))     # 49
 ```
 
-**Key points:**
+**要点**
 - `return n ** 2` 直接把结果交出去，调用处 `print(square(7))` 接住再打印。
 - 如果写成 `print(n ** 2)` 而不 `return`，`square(7)` 会返回 `None`，后面想接着运算就接不到。
 
@@ -452,16 +414,16 @@ print(square(7))     # 49
 
 写一个函数 `welcome(name, vip=False)`：普通游客打印 `"欢迎，{name}！"`，VIP 打印 `"🌟 贵宾欢迎，{name}！"`。分别用 `welcome("小明")` 和 `welcome("王总", vip=True)` 调用。
 
-**Sample Output:**
+**输出示例**
 ```
 欢迎，小明！
 🌟 贵宾欢迎，王总！
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用 `if` 判断 `vip` 这个布尔参数，决定打印哪句话。默认值 `vip=False` 让普通调用可省略。
+**思路** 用 `if` 判断 `vip` 这个布尔参数，决定打印哪句话。默认值 `vip=False` 让普通调用可省略。
 
 ```python
 def welcome(name, vip=False):
@@ -474,7 +436,7 @@ welcome("小明")
 welcome("王总", vip=True)
 ```
 
-**Key points:**
+**要点**
 - `vip=False` 是默认值参数，必须放在 `name` 之后。
 - 想触发 VIP 分支，调用时显式写 `vip=True`（关键字传参，顺序随意也安全）。
 
@@ -492,7 +454,7 @@ print("科目 语文 得分 92")
 print("科目 英语 得分 76")
 ```
 
-**Sample Output:**
+**输出示例**
 ```
 科目 数学 得分 88
 科目 语文 得分 92
@@ -500,9 +462,9 @@ print("科目 英语 得分 76")
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 把"科目 X 得分 Y"这一定型文字封装成函数，两个变化的部分变成参数 `subject` 和 `score`。
+**思路** 把"科目 X 得分 Y"这一定型文字封装成函数，两个变化的部分变成参数 `subject` 和 `score`。
 
 ```python
 def report(subject, score):
@@ -513,7 +475,7 @@ report("语文", 92)
 report("英语", 76)
 ```
 
-**Key points:**
+**要点**
 - `score` 是整数，拼接字符串前要 `str(score)` 转成文字。
 - 重构后想改格式（比如加 emoji）只改函数一处，三处调用全自动更新——这就是封装的价值。
 
@@ -525,16 +487,16 @@ report("英语", 76)
 
 写一个函数 `calculator(a, b, op)`，根据 `op` 的值（`"+"`、`"-"`、`"*"`、`"/"`）返回 `a` 和 `b` 的对应运算结果。处理除零：当 `op` 是 `"/"` 且 `b == 0` 时，返回字符串 `"除数不能为0"`。用 `calculator(10, 5, "+")`、`calculator(10, 0, "/")` 测试。
 
-**Sample Output:**
+**输出示例**
 ```
 15
 除数不能为0
 ```
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用 `if / elif / else` 分支匹配不同的 `op`；除法先特判 `b == 0`。
+**思路** 用 `if / elif / else` 分支匹配不同的 `op`；除法先特判 `b == 0`。
 
 ```python
 def calculator(a, b, op):
@@ -556,7 +518,7 @@ print(calculator(10, 5, "+"))   # 15
 print(calculator(10, 0, "/"))   # 除数不能为0
 ```
 
-**Key points:**
+**要点**
 - `return` 写在每个分支里，匹配到就立刻返回，互不干扰。
 - 除零用 `if b == 0` 提前拦下，避免运行时抛 `ZeroDivisionError`。
 - `else` 兜底"不支持的运算"，让函数更健壮。

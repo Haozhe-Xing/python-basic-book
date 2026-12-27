@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-labelledby="title desc">
+<title id="title">屏幕上的数，下一行能用吗？</title>
+<desc id="desc">把 8 显示出来和把 8 返回给调用者是两件事。</desc>
+<rect x="1" y="1" width="638" height="258" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<text x="28" y="40" text-anchor="start" font-weight="700" font-size="23" fill="#142945">调用结束，y 得到了什么？</text>
+<rect x="26" y="101" width="155" height="36" rx="12" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<text x="103.5" y="126" text-anchor="middle" font-weight="650" font-size="22" fill="#a74619">print(8)</text>
+<path d="M192 120 H240 m-7 -6 l7 6 -7 6" stroke="#c9d6e7" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<rect x="261" y="93" width="123" height="50" rx="6" fill="#fff" stroke="#a74619" stroke-width="2"/>
+<path d="M322 143 v8 m-20 0 h40" stroke="#a74619" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="322" y="127" text-anchor="middle" font-weight="650" font-size="24" fill="#a74619">8</text>
+<rect x="425" y="101" width="190" height="36" rx="12" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<text x="520.0" y="126" text-anchor="middle" font-weight="650" font-size="21" fill="#a74619">y = None</text>
+<rect x="26" y="179" width="155" height="36" rx="12" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="103.5" y="204" text-anchor="middle" font-weight="650" font-size="22" fill="#057568">return 8</text>
+<path d="M192 198 H240 m-7 -6 l7 6 -7 6" stroke="#c9d6e7" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<rect x="261" y="171" width="123" height="50" rx="6" fill="#fff" stroke="#057568" stroke-width="2"/>
+<path d="M322 221 v8 m-20 0 h40" stroke="#057568" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="322" y="205" text-anchor="middle" font-weight="650" font-size="24" fill="#057568">—</text>
+<rect x="425" y="179" width="190" height="36" rx="12" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="520.0" y="204" text-anchor="middle" font-weight="650" font-size="21" fill="#057568">y = 8</text>
+<text x="103" y="76" text-anchor="middle" font-weight="600" font-size="17" fill="#546883">函数 f 的最后一行</text>
+<text x="322" y="76" text-anchor="middle" font-weight="600" font-size="17" fill="#546883">屏幕显示</text>
+<text x="520" y="76" text-anchor="middle" font-weight="600" font-size="17" fill="#546883">y = f()</text>
+</g>
+</svg>

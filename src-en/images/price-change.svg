@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" width="640" height="296" role="img" aria-labelledby="title desc">
+<title id="title">Which name changed?</title>
+<desc id="desc">Only price moves from 30 to 35.</desc>
+<rect x="1" y="1" width="638" height="294" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20" y="18" width="284" height="260" rx="14" fill="#fff" stroke="#c9d6e7" stroke-width="1.5"/>
+<text x="162" y="53" text-anchor="middle" font-weight="700" font-size="22" fill="#142945">Two tickets sold</text>
+<path d="M36 70 h252" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<rect x="35" y="91" width="122" height="36" rx="12" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="96.0" y="116" text-anchor="middle" font-weight="650" font-size="20" fill="#2753c4">price</text>
+<path d="M165 109 H211 m-7 -6 l7 6 -7 6" stroke="#2753c4" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="251" cy="109" r="25" fill="#e6edff" stroke="#2753c4" stroke-width="1.7"/>
+<text x="251" y="116" text-anchor="middle" font-weight="730" font-size="22" fill="#2753c4">30</text>
+<rect x="35" y="152" width="122" height="36" rx="12" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="96.0" y="177" text-anchor="middle" font-weight="650" font-size="20" fill="#2753c4">old_price</text>
+<path d="M165 170 H211 m-7 -6 l7 6 -7 6" stroke="#2753c4" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="251" cy="170" r="25" fill="#e6edff" stroke="#2753c4" stroke-width="1.7"/>
+<text x="251" y="177" text-anchor="middle" font-weight="730" font-size="22" fill="#2753c4">30</text>
+<rect x="35" y="213" width="122" height="36" rx="12" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="96.0" y="238" text-anchor="middle" font-weight="650" font-size="20" fill="#057568">receipt</text>
+<path d="M165 231 H211 m-7 -6 l7 6 -7 6" stroke="#057568" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="251" cy="231" r="25" fill="#d7f5eb" stroke="#057568" stroke-width="1.7"/>
+<text x="251" y="238" text-anchor="middle" font-weight="730" font-size="22" fill="#057568">60</text>
+<rect x="336" y="18" width="284" height="260" rx="14" fill="#fff" stroke="#c9d6e7" stroke-width="1.5"/>
+<text x="478" y="53" text-anchor="middle" font-weight="700" font-size="22" fill="#142945">After the change</text>
+<path d="M352 70 h252" stroke="#c9d6e7" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<rect x="351" y="91" width="122" height="36" rx="12" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<text x="412.0" y="116" text-anchor="middle" font-weight="650" font-size="20" fill="#a74619">price</text>
+<path d="M481 109 H527 m-7 -6 l7 6 -7 6" stroke="#a74619" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="567" cy="109" r="25" fill="#ffebd8" stroke="#a74619" stroke-width="1.7"/>
+<text x="567" y="116" text-anchor="middle" font-weight="730" font-size="22" fill="#a74619">35</text>
+<rect x="351" y="152" width="122" height="36" rx="12" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="412.0" y="177" text-anchor="middle" font-weight="650" font-size="20" fill="#2753c4">old_price</text>
+<path d="M481 170 H527 m-7 -6 l7 6 -7 6" stroke="#2753c4" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="567" cy="170" r="25" fill="#e6edff" stroke="#2753c4" stroke-width="1.7"/>
+<text x="567" y="177" text-anchor="middle" font-weight="730" font-size="22" fill="#2753c4">30</text>
+<rect x="351" y="213" width="122" height="36" rx="12" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="412.0" y="238" text-anchor="middle" font-weight="650" font-size="20" fill="#057568">receipt</text>
+<path d="M481 231 H527 m-7 -6 l7 6 -7 6" stroke="#057568" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="567" cy="231" r="25" fill="#d7f5eb" stroke="#057568" stroke-width="1.7"/>
+<text x="567" y="238" text-anchor="middle" font-weight="730" font-size="22" fill="#057568">60</text>
+</g>
+</svg>

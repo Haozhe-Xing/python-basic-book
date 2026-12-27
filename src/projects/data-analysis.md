@@ -1,43 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第24章</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">⏱️ ~45 min read</span>
-  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">🎯 Intermediate</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">约 45 分钟</span>
+  <span style="background:#fef9ec; color:#d97706; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(245,158,11,0.2);">进阶</span>
 </div>
 
 # Chapter 24: 项目二 · 数据小分析《班级成绩体检》
 
-> **支持等级：骨架 + 验收（中支持）** 本章先给接口、数据和验收标准，不再逐行带写；请先独立组合出可运行程序，再展开参考实现核对。
+同学交来一张成绩单。你只把分数从高到低排好，第一名的名字就变了。哪里出了错？
 
-> 📝 **Before You Continue:** 本章把"数据"当作主角。请确认你已见过：
-> - [第10章 列表 list](../data-structures/lists.md) —— 装一串数字（每个人的分数）
-> - [第12章 字典 dict](../data-structures/dictionaries.md) —— 把"名字 → 分数"配对存放
-> - [第19章 排序算法](../algorithms/sorting.md) —— 本章用排序给成绩"排队"
+把姓名和分数放在同一条记录里，再给记录排序。用给出的函数接口先算一份手写的小表，核对最高分、最低分和平均分，再换成 CSV 文件，最后画出柱状图。
 
-你月考后，老师发下一张成绩表。一堆数字看着头晕：谁最高？谁最低？全班平均多少？谁需要加油？人脑看 40 个数字会眼花，电脑却最擅长这种"批量算账"。本章先用一份写在代码里的小成绩单理解处理逻辑，再把数据来源升级为 **CSV 文件**：算最高/最低/平均、排个名次、再画一张**柱状图**——让数据自己"说话"。
-
-做完你会发现：**数据分析 = 把原始数字，变成能做决定的信息**。这正是 AI、科研、商业都离不开的能力。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：数据观察员翻开成绩单</strong>
-<p>班主任把一张成绩单交给小派：“谁进步最大？平均分是多少？哪些同学需要帮助？”小派看着一串数字发呆，眼睛都快变成蚊香圈。</p>
-<p>数据观察员 analysis 推来一块白板：“数字本身不会说话。我们要帮它算平均、找最高、排顺序、画图。把数字变成结论，这就是数据分析。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用字典保存名字和成绩。</li>
-<li>计算最高分、最低分和平均分。</li>
-<li>按成绩排序生成排行榜。</li>
-<li>用简单柱状图让数据可视化。</li>
-<li>把原始数字变成可解释的结论。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：名单分数错位怪</strong>
-<p>它最喜欢让名字列表和分数列表对不上号。打败它的武器是字典：让“名字 → 分数”绑在一起，不给错位机会。</p>
-</div>
+[第10章 列表 list](../data-structures/lists.md) · [第12章 字典 dict](../data-structures/dictionaries.md) · [第19章 排序算法](../algorithms/sorting.md)
 
 ---
 
@@ -67,13 +40,13 @@ def rank_scores(data):
 
 
 def render_text_chart(ranked):
-    """按排名打印文本柱状图，每 2 分对应一个方块。"""
+    """按排名打印文本柱状图，每 2 分画一个方块，余下 1 分画半个。"""
     pass
 ```
 
 ### 真实数据升级：从 `scores.csv` 读取
 
-你已经在 [Chapter 16B](../functions/files-data.md) 学过 CSV。先把下面内容保存为与 `analyze.py` 同目录的 `scores.csv`：
+第一遍用内置的六人成绩，先完成统计、排序和画图。第二遍再用 [第 16B 章](../functions/files-data.md) 的方法，把下面的内容保存为 UTF-8 文件 `scores.csv`，与 `analyze.py` 放在一起。
 
 ```csv
 name,score
@@ -85,7 +58,7 @@ name,score
 小芳,88
 ```
 
-再用下面的函数替换前面的硬编码 `scores`。后续统计、排序和画图代码完全不用改：
+第二遍把 24.5 完整程序里从 `scores = {` 到配对的 `}` 整段换成下面的代码。保留从 `def summarize(data):` 开始的全部内容。
 
 ```python
 import csv
@@ -96,31 +69,46 @@ def load_scores(path):
     """从 UTF-8 CSV 读取“名字 → 分数”字典。
 
     输入契约（不满足就直接报错）：
-    1. 文件里至少有一条记录（不能只有表头）；
+    1. 表头是 name,score，至少一条记录，每行两列。
     2. 姓名去掉首尾空白后不为空，且不能重复；
     3. 分数是 0~100 的整数。
     """
     scores = {}
-    with Path(path).open("r", encoding="utf-8", newline="") as file:
-        for row in csv.DictReader(file):
-            name = row["name"].strip()
-            if not name:
-                raise ValueError("CSV 里有空白姓名，请补上名字")
-            if name in scores:
-                raise ValueError(f"姓名重复：{name}——同名记录会互相覆盖，请改用学号做主键")
-            score = int(row["score"])
+    with open(path, encoding="utf-8-sig", newline="") as stream:
+        rows = csv.DictReader(stream)
+        if rows.fieldnames != ["name", "score"]:
+            raise ValueError("表头应为 name,score")
+        for row in rows:
+            key = (row["name"] or "").strip()
+            if None in row or not key or key in scores:
+                raise ValueError(f"第 {rows.line_num} 行列数不对、姓名为空或重复")
+            try:
+                score = int(row["score"] or "")
+            except ValueError as err:
+                raise ValueError(f"第 {rows.line_num} 行缺少整数分数") from err
             if not 0 <= score <= 100:
-                raise ValueError(f"{name} 的分数超出 0~100：{score}")
-            scores[name] = score
+                raise ValueError(f"第 {rows.line_num} 行分数超出 0 到 100")
+            scores[key] = score
     if not scores:
-        raise ValueError("CSV 里没有任何成绩记录（是不是只有表头？）")
+        raise ValueError("至少需要一条成绩")
     return scores
 
 
-scores = load_scores("scores.csv")
+scores = load_scores(Path(__file__).with_name("scores.csv"))
 ```
 
-第一次学习时可以先用硬编码数据完成项目；第二遍必须切换到 CSV，体会“数据来源变化，处理函数保持不变”。如果文件不存在或分数不是整数，请回到 [Chapter 16A](../functions/exceptions.md) 为调用处补上对应异常提示。
+这里的 `__file__` 是运行中的脚本路径。`with_name` 把文件名换成 `scores.csv`，所以即使从上级目录运行脚本，也能找到它旁边的文件。请先保存脚本再运行，交互解释器里一般没有 `__file__`。
+
+用原始 CSV 跑一次，结果应与第一遍相同。然后每次只改一处，运行后恢复原文件再试下一项。
+
+| 改动 | 预期结果 |
+|---|---|
+| 把小红改为小明 | 第 3 行姓名重复，抛出 `ValueError` |
+| 把小明改为几个空格 | 第 2 行姓名为空，抛出 `ValueError` |
+| 只留表头 | 提示至少需要一条成绩 |
+| 把 92 改为 101 | 提示第 2 行分数超出 0 到 100 |
+
+想继续练习异常处理，可以在调用处分别捕获找不到文件时的 `FileNotFoundError` 和数据不合要求时的 `ValueError`。
 
 > ⚠️ **为什么要主动拒绝这几种数据，而不是"能跑就行"？**
 > 假如 CSV 里出现两条 `小明`：`小明,60` 和 `小明,100`，字典会把前一条**直接覆盖**掉。程序照常输出"小明 100 分"，平均分也照常算——**看起来一切正常，其实数据已经错了**。这种 bug 最难查，因为没有任何报错提示你。
@@ -145,19 +133,19 @@ scores = load_scores("scores.csv")
 
 - [ ] `summarize(scores)` 返回 `96`、`64` 和约 `83.83`，而不是只打印结果。
 - [ ] `rank_scores(scores)` 不修改原字典，并把小丽排第一、小强排最后。
-- [ ] `render_text_chart(...)` 按排行榜顺序输出 6 行，每 2 分对应一个 `█`。
+- [ ] `render_text_chart(...)` 按排行榜顺序输出 6 行，每 2 分画一个 `█`，余下 1 分画一个 `▌`。
 - [ ] 主程序依次调用三个函数；更换 `scores` 后不需要修改函数内部代码。
-- [ ] `load_scores` 遇到**空白姓名、重复姓名、只有表头、分数超出 0~100**这四种情况会明确报错，而不是给出错误答案。
+- [ ] 第二遍换成 CSV 后，`load_scores` 能拒绝空白姓名、重复姓名、只有表头和越界成绩。
 - [ ] 先用终端文本版完成验收；海龟图是可选升级，不阻塞通关。
 
 先尝试把 24.2～24.4 的材料组合进这三个函数。若连续两次仍卡住，再到 24.5 展开完整参考实现。
 
-> 💡 **Key Insight:** 为什么用字典而不是两个列表 `names` 和 `points`？因为字典保证"名字和分数永远绑在一起"。用两个列表时，万一插错一个位置，就变成"小明的分数算到小红头上"——这种 bug 极难发现。数据要"成组"，就用能成组的结构。
+> 💡 **要点** 为什么用字典而不是两个列表 `names` 和 `points`？因为字典保证"名字和分数永远绑在一起"。用两个列表时，万一插错一个位置，就变成"小明的分数算到小红头上"——这种 bug 极难发现。数据要"成组"，就用能成组的结构。
 
 ---
 
 ## 24.2 用列表和循环做统计
-最高分、最低分、平均分，Python 自带好用的工具。但我们先**手动用循环写一遍**，理解它到底在干什么——竞赛里经常不允许用现成函数，得会自己写。
+先用内置函数得到最高分、最低分、平均分，再用循环自己算一次。每读入一条成绩，想想哪些变量需要更新。参赛时按当场规则选用工具。
 
 ### 24.2.1 直接用内置函数（日常最快）
 
@@ -190,7 +178,7 @@ print("平均分:", total / count)
 print("最高分:", highest_loop)
 ```
 
-> 🤔 **Why 两种写法都要学？** 内置函数是"别人写好的轮子"，平时直接用最省事；但循环版让你看清洗脑式的逻辑：**累加器**（`total`）、**计数器**（`count`）、**擂台法求最大**（`highest_loop` 像擂台，谁大谁上台）。这三板斧在算法题里无处不在。
+先在纸上记三个数。读到一个新分数，人数加一、总分加上它，再和当前最高分比一比。循环版把这三步展开了。用 `sum` 和 `max` 重算一次，就能检查自己的记录。
 
 ---
 
@@ -211,19 +199,19 @@ print(ranked)
 
 > 🧠 **Mental Model: 排序就像排队量身高**。`key` 就是"比什么"——这里我们比的是分数而不是名字。`sorted` 背后用的正是 [第19章 排序算法](../algorithms/sorting.md) 里讲的思路（Python 内部用 Timsort，平均 O(n log n)）。
 
-> ⚡ **Pro Tip:** 想看"进步空间"，把 `reverse=True` 去掉就是"从低到高"，垫底的同学立刻排第一——一眼看出谁最需要帮助。
+> ⚡ **小技巧** 想看"进步空间"，把 `reverse=True` 去掉就是"从低到高"，垫底的同学立刻排第一——一眼看出谁最需要帮助。
 
 ---
 
 ## 24.4 画一张柱状图
-数字会骗眼睛，图不会。我们画柱状图：每根柱子高度 = 分数。先做**纯文本版**（任何环境都能跑），再做**海龟版**（更漂亮，需要本地环境看窗口）。
+先在终端画横条，再用海龟画竖条。两张图都从零开始，按分数从高到低排列。先看第一条和最后一条是否分别对应 96 分和 64 分。
 
-### 24.4.1 文本柱状图（永远能跑）
+### 24.4.1 文本柱状图
 
 ```python
-print("成绩柱状图（每 2 分一个 █）:")
+print("成绩柱状图（█ 代表 2 分，▌ 代表 1 分）:")
 for name, score in ranked:            # ranked 已是排好序的列表
-    bar = "█" * (score // 2)          # 分数整除 2，控制柱子长度
+    bar = "█" * (score // 2) + "▌" * (score % 2)
     print(f"{name} | {bar} {score}")
 ```
 
@@ -235,7 +223,7 @@ for name, score in ranked:            # ranked 已是排好序的列表
 小强 | ████████████████████████████████ 64
 ```
 
-> `score // 2` 是**整除**（向下取整），把 0–100 的分数压缩到 0–50 个字符宽，终端里不会撑爆。`█` 是方块字符，视觉上像实心柱子。
+小刚得了 85 分。`85 // 2` 得到 42，`85 % 2` 还剩 1，所以画 42 个整块和半块。只画整块的话，84 分与 85 分的柱子看起来就一样长了。
 
 ### 24.4.2 海龟柱状图（升级版，需本地环境）
 
@@ -271,7 +259,7 @@ def turtle_bar_chart(data):
     t.speed(0)
     t.hideturtle()
     x = 20
-    for name, score in data.items():
+    for name, score in sorted(data.items(), key=lambda item: item[1], reverse=True):
         draw_bar(t, x, 0, 30, score * 2, "#4A6CF7", name)  # 高度放大 2 倍更明显
         x += 55                                          # 每根柱子向右挪
     turtle.done()
@@ -279,9 +267,11 @@ def turtle_bar_chart(data):
 turtle_bar_chart(scores)
 ```
 
-> 📝 **Note:** `setworldcoordinates` 把画布左下角设成 `(-50,-50)`、右上设成 `(420,250)`，于是"柱子高度 = `score*2`（最大 192）"正好落进画面。海龟版需要**本地环境**才能看到弹窗；在线环境跑不出图形时，用 24.4.1 的文本版一样能"看见"数据。
+> 📝 **注意** `setworldcoordinates` 把画布左下角设成 `(-50,-50)`、右上设成 `(420,250)`，于是"柱子高度 = `score*2`（本例最高 192，满分对应 200）"正好落进画面。海龟版需要**本地环境**才能看到弹窗；在线环境跑不出图形时，用 24.4.1 的文本版一样能"看见"数据。
 
-![成绩柱状图：每根柱子高度代表一个分数](../images/proj-bar-chart.svg)
+![六位同学按分数降序排列，四人的柱子超过 83.83 分的虚线](../images/proj-bar-chart.svg)
+
+图中多加了一条平均分虚线，方便读数。试着只看这条线的位置，数出高于平均分的四个人。
 
 上图就是文本柱状图的"视觉版"——柱子越长分越高，谁强谁弱一眼看清。
 
@@ -289,17 +279,16 @@ turtle_bar_chart(scores)
 
 ## 24.5 完整参考实现（验收后再看）
 
-先逐项完成 24.1 的验收清单。你的函数化版本不必和参考代码长得一样，只要输入、输出和顺序一致，就算通过。
+第一遍只检查内置数据的计算和显示，第二遍再检查 24.1 的文件读取和错误提示。
 
-把展开后的参考实现保存为 `analyze.py`，终端运行：
+把下面的程序保存为 `analyze.py`。在 VS Code 打开它所在的文件夹，新建终端。Windows 用 `dir`，macOS 用 `ls`，确认能看到脚本。用第 0 章已验证的命令运行，例如在 Windows 上用 `py -3 analyze.py`，在 macOS 上用下面的命令。
 
 ```bash
-python analyze.py        # Windows
-python3 analyze.py       # macOS
+python3 analyze.py
 ```
 
 <details>
-<summary>📦 点击展开：analyze.py 完整代码</summary>
+<summary>📦 第一遍 · 使用内置数据的 analyze.py 完整代码</summary>
 
 ```python
 """
@@ -318,6 +307,11 @@ scores = {
 
 def summarize(data):
     """返回最高分、最低分和平均分。"""
+    if not data:
+        raise ValueError("至少需要一条成绩")
+    for name, score in data.items():
+        if type(score) is not int or not 0 <= score <= 100:
+            raise ValueError(f"{name} 的分数应为 0 到 100 的整数")
     values = data.values()
     return max(values), min(values), sum(values) / len(data)
 
@@ -329,17 +323,15 @@ def rank_scores(data):
 
 def render_text_chart(data):
     """按排行榜顺序打印文本柱状图。"""
-    print("\n成绩柱状图（每 2 分一个 █）:")
+    print("\n成绩柱状图（█ 代表 2 分，▌ 代表 1 分）:")
     for name, score in data:
-        bar = "█" * (score // 2)
+        bar = "█" * (score // 2) + "▌" * (score % 2)
         print(f"{name} | {bar} {score}")
 
 
 # ---- 统计与排序 ----
 highest, lowest, average = summarize(scores)
 ranked = rank_scores(scores)
-# 等价核心表达式（保留为语义回归定位 marker）：
-# ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
 
 print("==== 班级成绩体检 ====")
 print("最高分:", highest)
@@ -375,7 +367,7 @@ def turtle_bar_chart(data):
     t.speed(0)
     t.hideturtle()
     x = 20
-    for name, score in data.items():
+    for name, score in sorted(data.items(), key=lambda item: item[1], reverse=True):
         draw_bar(t, x, 0, 30, score * 2, "#4A6CF7", name)
         x += 55
     turtle.done()
@@ -393,54 +385,30 @@ def turtle_bar_chart(data):
 ### 从零运行清单
 
 1. 在 VS Code 新建 `analyze.py`，复制 24.5 的**完整代码**并保存。
-2. 选择 **终端 → 新建终端**，在 `analyze.py` 所在文件夹运行：
-
-   ```bash
-   python analyze.py     # Windows
-   python3 analyze.py    # macOS
-   ```
+2. 新建终端并核对当前目录。Windows 运行 `py -3 analyze.py` 或 `python analyze.py`，macOS 运行 `python3 analyze.py`。选用第 0 章确认过版本的命令。
 
 3. 终端应先显示 `==== 班级成绩体检 ====`, 最高分 `96`、最低分 `64`、平均分 `83.83`，接着显示按分数排好的名次和六行文本柱状图。默认版本只在终端打印结果，**不会生成文件**。
-4. 想看海龟图时，删除 `# turtle_bar_chart(scores)` 行首的 `#` 并再次保存、运行；本地会弹出柱状图窗口。看完关闭窗口，程序才会结束。
+4. 第二遍按 24.1 替换内置字典，再运行同一个脚本。先核对六人成绩没有变化，再试表里的四种错误。
+5. 想看海龟图时，删除 `# turtle_bar_chart(scores)` 行首的 `#` 并再次保存、运行。看完关闭窗口，程序才会结束。
 
-| 常见失败 | 怎么修复 |
+| 遇到的问题 | 怎么检查 |
 |---|---|
-| 提示找不到 `analyze.py` | 先保存文件；确认 VS Code 终端位于这个文件所在文件夹后再运行。 |
-| `ModuleNotFoundError: No module named '_tkinter'` | 系统缺少图形库（精简版 Python 或在线环境里常见），与你的代码无关 | **文本版不受影响**：只要不取消最后一行注释，程序能正常跑完。想画海龟图，请在本机安装带 tkinter 的完整版 Python。 |
-| 其他 `ModuleNotFoundError` | 主流程不需要任何第三方库 | 检查是不是自己多写了 import；正文代码只用标准库。 |
-| 海龟窗口没有出现 | 先确认文本柱状图已经输出；再确认已去掉最后一行调用代码前的 `#`，并在本地 VS Code 中运行。 |
+| 找不到 `analyze.py` | 确认终端所在的目录里有保存好的文件。 |
+| 缺少 `_tkinter` | 先注释掉海龟图调用，终端仍能显示成绩。图形窗口需要支持 Tk 的本地 Python。 |
+| 找不到其他模块 | 核对拼写，查看是否多写了 import。核心程序仅使用标准库。 |
+| 没有海龟窗口 | 先检查终端输出，再确认去掉了最后一行函数调用前面的 `#`。 |
 
 ---
 
-## 24.6 🔍 计算思维聚焦：从"数"到"洞察"
+## 24.6 一次测验能说明什么？
 
-整个流程其实是一个**流水线（pipeline）**：
+六人成绩的总和为 503，平均分约为 83.83，四人的成绩高于平均分。如果把 64 分误录成 4 分，平均分会降低 10 分。把成绩从低到高排列，中间两个数仍是 85 和 88，所以中位数仍是 86.5。
 
-```
-原始数据（字典或 CSV）→ 校验与转换 → 统计 → 排序 → 可视化 → 决策
-```
-
-每一步都把数据"提纯"一点：原始数字是原料，统计和排序是加工，图表是呈现，最后的"谁要加油 / 题太难了吗"才是**洞察**。计算思维在这里体现为**抽象**（用 dict 表示成绩）和**自动化**（让循环替你算 40 个人的账）。以后你学 `pandas`、做 AI，骨架和这完全一样，只是数据更大、工具更猛。
-
-> 💡 **Key Insight:** 数据分析不是"算几个数"，而是"用计算替你看见人眼看不出的规律"。你今天给 6 个人体检，明天就能给 6 万人。
+仅凭这张图，能断定哪一道题比较难吗？要回答这个问题，还得拿到每道题的得分。要看谁进步了，还得有上一次测验的结果。
 
 ---
 
-## 🏅 本章通关徽章：数据观察员
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“数据观察员”徽章：</strong>
-<ul>
-<li>能用字典保存一份小型成绩单。</li>
-<li>能算出最高、最低、平均等统计指标。</li>
-<li>能按分数排序并解释排行榜。</li>
-<li>能用图表把数字变成更直观的信息。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 24
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -452,9 +420,9 @@ def turtle_bar_chart(data):
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -464,7 +432,7 @@ def turtle_bar_chart(data):
 | 文本柱状图 | `"█" * (score//2)` | 零依赖，任何环境可见 |
 | 海龟可视化 | 画实心矩形，高度=分数×2 | 直观好看，需本地环境 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: 数据能从文件读吗？比如 Excel / CSV？**
 > A: 可以。本章 24.1 已给出标准库 `csv` 的读取版本；先用小字典理解处理逻辑，再切换到 `scores.csv` 验证“数据来源变化，统计函数不变”。Excel 文件属于下一阶段，可先另存为 CSV 再处理。
@@ -475,7 +443,7 @@ def turtle_bar_chart(data):
 **Q3: 海龟图在线环境画不出来怎么办？**
 > A: 没关系。文本柱状图（24.4.1）在任何环境都能跑，已经完成了"可视化"的目的。海龟版只是锦上添花，本地环境装好后随时补。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[第25章 算法挑战擂台](algorithm-arena.md)** 会正式考"排序/去重/查找"——本章的 `sorted` 和"擂台法求最大"正是热身。
 - **[第17章 大 O 与复杂度](../algorithms/big-o.md)** 解释为什么 `max` 是 O(n)、`sorted` 是 O(n log n)，帮你估代码的快慢。
@@ -484,9 +452,7 @@ def turtle_bar_chart(data):
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 24.A · 平均分 🟢
 
@@ -541,9 +507,9 @@ def turtle_bar_chart(data):
 在统计之后，打印出所有分数**低于平均分**的同学名字。提示：遍历 `scores.items()`，用 `if score < average` 判断。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 先有平均分，再过滤。
+**思路** 先有平均分，再过滤。
 
 ```python
 print("低于平均分的同学：")
@@ -552,7 +518,7 @@ for name, score in scores.items():
         print(f"  {name}（{score} 分）")
 ```
 
-**Key points:**
+**要点**
 - `average` 用前面算好的浮点数比较。
 - 遍历 `items()` 同时拿到名字和分数。
 
@@ -565,16 +531,16 @@ for name, score in scores.items():
 把 `ranked` 改成"按名字从小到大"排（英文就是字母顺序；**中文是按字符编码排的，不一定等于拼音顺序**，做完记得留意这一点）。只改 `sorted` 的参数，其余不动。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 排序键换成名字（每对第 0 个），并去掉 `reverse`。
+**思路** 排序键换成名字（每对第 0 个），并去掉 `reverse`。
 
 ```python
 by_name = sorted(scores.items(), key=lambda x: x[0])   # 按名字，默认升序
 print(by_name)
 ```
 
-**Key points:**
+**要点**
 - `x[0]` 是名字，`x[1]` 是分数——换键就换排序依据。
 - 默认 `reverse=False`（升序），不用写。
 - ⚠️ **中文不是拼音排序：** Python 比的是字符的 Unicode 编码。`sorted(['张三', '李四'])` 得到 `['张三', '李四']`，而按拼音应该是"李四、张三"在前——两者不一样。英文名字则是正常的字母顺序（`['apple', 'pear']`）。真要按拼音排中文名，得另外给每个名字配一个拼音字符串当排序键。
@@ -588,9 +554,9 @@ print(by_name)
 设定 60 分及格。计算并输出：及格人数、不及格人数、及格率（百分比，保留 1 位小数）。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用计数器统计及格人数，再算比例。
+**思路** 用计数器统计及格人数，再算比例。
 
 ```python
 passed = 0
@@ -602,7 +568,7 @@ rate = passed / total * 100
 print(f"及格 {passed} 人，不及格 {total - passed} 人，及格率 {rate:.1f}%")
 ```
 
-**Key points:**
+**要点**
 - `{rate:.1f}` 是格式化输出，保留 1 位小数。
 - 及格率 = 及格人数 / 总人数 × 100。
 
@@ -615,9 +581,9 @@ print(f"及格 {passed} 人，不及格 {total - passed} 人，及格率 {rate:.
 把分数分成三档：优秀(≥90)、良好(70–89)、待加油(<70)。输出每档有哪些人。提示：用字典 `buckets = {"优秀":[], "良好":[], "待加油":[]}` 收集。
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 遍历时按区间 append 到对应列表。
+**思路** 遍历时按区间 append 到对应列表。
 
 ```python
 buckets = {"优秀": [], "良好": [], "待加油": []}
@@ -632,7 +598,7 @@ for grade, names in buckets.items():
     print(f"{grade}: {names}")
 ```
 
-**Key points:**
+**要点**
 - 用列表 `append` 把人归到对应档。
 - `elif` 保证每个分数只进一个桶（区间不重叠）。
 
@@ -645,9 +611,9 @@ for grade, names in buckets.items():
 把 `scores` 改成一组"本周每日跑步里程"（比如 `{"周一":3.2, "周二":5.1, ...}`），复用本章的统计+排序+柱状图代码，算出总里程、单日最长/最短、并画里程柱状图。（提示：柱状图宽度可用 `int(mile * 10)` 控制。）
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 数据换成浮点里程，统计函数几乎不变；柱状图把 `score//2` 换成 `int(mile*10)`。
+**思路** 数据换成浮点里程，统计函数几乎不变；柱状图把 `score//2` 换成 `int(mile*10)`。
 
 ```python
 runs = {"周一": 3.2, "周二": 5.1, "周三": 2.0, "周四": 4.4, "周五": 6.0}
@@ -659,7 +625,7 @@ for day, km in ranked:
     print(f"{day} | {'█' * int(km * 10)} {km}")
 ```
 
-**Key points:**
+**要点**
 - 同一套逻辑适配不同数据 = 抽象的价值。
 - 浮点用 `int(km*10)` 转成整数个字符，避免 `█" * 3.2` 报错。
 

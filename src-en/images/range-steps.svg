@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 322" width="640" height="322" role="img" aria-labelledby="title desc">
+<title id="title">Where does range stop?</title>
+<desc id="desc">The next step may reach the stop or cross it.</desc>
+<rect x="1" y="1" width="638" height="320" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<text x="30" y="47" text-anchor="start" font-weight="700" font-size="23" fill="#142945">range(1, 8, 3)</text>
+<text x="609" y="47" text-anchor="end" font-weight="650" font-size="20" fill="#a74619">stop = 8</text>
+<rect x="455" y="67" width="146" height="82" rx="10" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<path d="M463 64 v86" stroke="#a74619" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<path d="M78 107 H573" stroke="#c9d6e7" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="78" cy="107" r="20" fill="#2753c4" stroke="#2753c4" stroke-width="2"/>
+<text x="78" y="114" text-anchor="middle" font-weight="660" font-size="19" fill="#fff">1</text>
+<circle cx="133" cy="107" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="133" y="136" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">2</text>
+<circle cx="188" cy="107" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="188" y="136" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">3</text>
+<circle cx="243" cy="107" r="20" fill="#2753c4" stroke="#2753c4" stroke-width="2"/>
+<text x="243" y="114" text-anchor="middle" font-weight="660" font-size="19" fill="#fff">4</text>
+<circle cx="298" cy="107" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="298" y="136" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">5</text>
+<circle cx="353" cy="107" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="353" y="136" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">6</text>
+<circle cx="408" cy="107" r="20" fill="#2753c4" stroke="#2753c4" stroke-width="2"/>
+<text x="408" y="114" text-anchor="middle" font-weight="660" font-size="19" fill="#fff">7</text>
+<circle cx="463" cy="107" r="3" fill="#a74619" stroke="none" stroke-width="2"/>
+<text x="463" y="136" text-anchor="middle" font-weight="660" font-size="19" fill="#a74619">8</text>
+<circle cx="518" cy="107" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="518" y="136" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">9</text>
+<circle cx="573" cy="107" r="20" fill="#fff" stroke="#a74619" stroke-width="2"/>
+<text x="573" y="114" text-anchor="middle" font-weight="660" font-size="19" fill="#a74619">10</text>
+<path d="M103 107 H218 l-6 -5 m6 5 l-6 5" stroke="#2753c4" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M268 107 H383 l-6 -5 m6 5 l-6 5" stroke="#2753c4" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M433 107 H548 l-6 -5 m6 5 l-6 5" stroke="#a74619" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="30" y="195" text-anchor="start" font-weight="700" font-size="23" fill="#142945">range(5, 0, -2)</text>
+<text x="609" y="195" text-anchor="end" font-weight="650" font-size="20" fill="#a74619">stop = 0</text>
+<rect x="13" y="215" width="99" height="82" rx="10" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<path d="M88 212 v86" stroke="#a74619" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<path d="M37 255 H343" stroke="#c9d6e7" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="37" cy="255" r="20" fill="#fff" stroke="#a74619" stroke-width="2"/>
+<text x="37" y="262" text-anchor="middle" font-weight="660" font-size="19" fill="#a74619">-1</text>
+<circle cx="88" cy="255" r="3" fill="#a74619" stroke="none" stroke-width="2"/>
+<text x="88" y="284" text-anchor="middle" font-weight="660" font-size="19" fill="#a74619">0</text>
+<circle cx="139" cy="255" r="20" fill="#057568" stroke="#057568" stroke-width="2"/>
+<text x="139" y="262" text-anchor="middle" font-weight="660" font-size="19" fill="#fff">1</text>
+<circle cx="190" cy="255" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="190" y="284" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">2</text>
+<circle cx="241" cy="255" r="20" fill="#057568" stroke="#057568" stroke-width="2"/>
+<text x="241" y="262" text-anchor="middle" font-weight="660" font-size="19" fill="#fff">3</text>
+<circle cx="292" cy="255" r="3" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="292" y="284" text-anchor="middle" font-weight="660" font-size="19" fill="#546883">4</text>
+<circle cx="343" cy="255" r="20" fill="#057568" stroke="#057568" stroke-width="2"/>
+<text x="343" y="262" text-anchor="middle" font-weight="660" font-size="19" fill="#fff">5</text>
+<path d="M318 255 H266 l6 -5 m-6 5 l6 5" stroke="#057568" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M216 255 H164 l6 -5 m-6 5 l6 5" stroke="#057568" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M114 255 H62 l6 -5 m-6 5 l6 5" stroke="#a74619" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="584" y="246" text-anchor="end" font-weight="680" font-size="24" fill="#057568">5, 3, 1</text>
+<text x="584" y="277" text-anchor="end" font-weight="630" font-size="19" fill="#a74619">−1 &lt; 0</text>
+</g>
+</svg>

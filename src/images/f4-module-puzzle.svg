@@ -36,7 +36,7 @@
   <!-- 右下：os 文件 -->
   <rect x="540" y="280" width="220" height="76" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
   <text x="560" y="310" font-size="15" font-weight="bold" fill="#ef4444">📁 os</text>
-  <text x="560" y="336" font-size="13" fill="#1e293b">读写文件 / 排行榜存档</text>
+  <text x="560" y="336" font-size="13" fill="#1e293b">查看工作目录和目录内容</text>
 
   <!-- 连线：四块积木 → 主程序 -->
   <line x1="260" y1="128" x2="308" y2="210" stroke="#1e293b" stroke-width="2" marker-end="url(#f4pin)"/>
@@ -47,5 +47,5 @@
   <!-- 底部说明 -->
   <rect x="0" y="410" width="800" height="50" fill="#1e293b"/>
   <text x="400" y="436" text-anchor="middle" font-size="14" fill="#e2e8f0" font-family="Courier New, monospace">import random / math / datetime / os  →  不重复造轮子，直接复用</text>
-  <text x="400" y="456" text-anchor="middle" font-size="12" fill="#94a3b8">需要更专业的库？用 pip install 装上更多"积木"</text>
+  <text x="400" y="456" text-anchor="middle" font-size="12" fill="#94a3b8">文件读写用 Path.open() 或 open()。项目添加第三方库用 uv add 包名。</text>
 </svg>

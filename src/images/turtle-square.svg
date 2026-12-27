@@ -8,30 +8,20 @@
   <!-- 画布区 -->
   <rect x="40" y="60" width="380" height="320" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
 
-  <!-- 正方形四边 -->
-  <!-- A(140,320) B(340,320) C(340,140) D(140,140) -->
-  <line x1="140" y1="320" x2="340" y2="320" stroke="#4A6CF7" stroke-width="4"/>
-  <line x1="340" y1="320" x2="340" y2="140" stroke="#4A6CF7" stroke-width="4"/>
-  <line x1="340" y1="140" x2="140" y2="140" stroke="#4A6CF7" stroke-width="4"/>
-  <line x1="140" y1="140" x2="140" y2="320" stroke="#4A6CF7" stroke-width="4"/>
-
-  <!-- 起点海龟 -->
-  <circle cx="140" cy="320" r="16" fill="#10b981" stroke="#fff" stroke-width="2"/>
-  <circle cx="134" cy="316" r="3" fill="#fff"/>
-  <circle cx="146" cy="316" r="3" fill="#fff"/>
-  <text x="140" y="360" text-anchor="middle" font-size="12" fill="#64748b">起点 A</text>
-
-  <!-- 转角标记 -->
-  <text x="352" y="332" font-size="18" fill="#f59e0b">⟳</text>
-  <text x="352" y="132" font-size="18" fill="#f59e0b">⟳</text>
-  <text x="128" y="132" font-size="18" fill="#f59e0b">⟳</text>
-  <text x="128" y="332" font-size="18" fill="#f59e0b">⟳</text>
-
-  <!-- 边标签 -->
-  <text x="240" y="312" text-anchor="middle" font-size="14" fill="#1e293b">① 前100</text>
-  <text x="352" y="235" text-anchor="middle" font-size="14" fill="#1e293b">② 前100</text>
-  <text x="240" y="132" text-anchor="middle" font-size="14" fill="#1e293b">③ 前100</text>
-  <text x="128" y="235" text-anchor="middle" font-size="14" fill="#1e293b">④ 前100</text>
+  <path d="M140 120H340V320H140Z" fill="none" stroke="#4A6CF7" stroke-width="4"/>
+  <path d="M230 110l20 10-20 10Z M330 210l10 20 10-20Z M250 310l-20 10 20 10Z M130 230l10-20 10 20Z" fill="#2446bb"/>
+  <circle cx="140" cy="120" r="13" fill="#09856c" stroke="white" stroke-width="2"/>
+  <path d="M135 114l12 6-12 6Z" fill="white"/>
+  <g fill="#1e293b" font-size="16" text-anchor="middle">
+    <text x="135" y="96">起点</text>
+    <text x="240" y="96">① 向右</text>
+    <text x="378" y="225">② 向下</text>
+    <text x="240" y="352">③ 向左</text>
+    <text x="90" y="225">④ 向上</text>
+    <text x="240" y="208">每条边 100 步</text>
+    <text x="240" y="237">最后再右转 90°</text>
+    <text x="240" y="262" fill="#09715d">恢复初始朝向</text>
+  </g>
 
   <!-- 代码区 -->
   <rect x="450" y="60" width="310" height="320" rx="10" fill="#0f172a"/>
@@ -44,7 +34,8 @@
   <text x="470" y="262" font-size="14" fill="#7dd3fc" font-family="Courier New, monospace">t.forward(100)  # ③</text>
   <text x="470" y="290" font-size="14" fill="#fcd34d" font-family="Courier New, monospace">t.right(90)</text>
   <text x="470" y="318" font-size="14" fill="#7dd3fc" font-family="Courier New, monospace">t.forward(100)  # ④</text>
-  <text x="470" y="356" font-size="13" fill="#94a3b8" font-family="Courier New, monospace">turtle.done()  # 保持窗口</text>
+  <text x="470" y="342" font-size="14" fill="#fcd34d" font-family="Courier New, monospace">t.right(90)</text>
+  <text x="470" y="366" font-size="13" fill="#94a3b8" font-family="Courier New, monospace">turtle.done()  # 保持窗口</text>
 
   <!-- 底部说明 -->
   <rect x="0" y="400" width="800" height="20" fill="#1e293b"/>

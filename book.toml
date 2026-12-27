@@ -12,7 +12,7 @@ no-section-label = true
 default-theme = "light"
 preferred-dark-theme = "navy"
 additional-css = ["styles/website.css", "styles/theme-lock.css"]
-additional-js = ["scripts/theme-lock.js", "scripts/viz-expand.js", "scripts/code-enhance.js"]
+additional-js = ["scripts/reader.js", "scripts/theme-lock.js", "scripts/viz-expand.js", "scripts/code-enhance.js"]
 
 [output.html.search]
 enable = true

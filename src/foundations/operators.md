@@ -1,38 +1,16 @@
 <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;">
   <span style="background:#f0f4ff; color:#4A6CF7; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(74,108,247,0.2);">📖 第4章</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">⏱️ ~30 min read</span>
-  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">🎯 Beginner</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">约 30 分钟</span>
+  <span style="background:#f0fdf4; color:#16a34a; padding:4px 12px; border-radius:20px; font-size:0.85em; font-weight:600; border:1px solid rgba(22,163,74,0.2);">入门</span>
 </div>
 
 # Chapter 4: 运算符与表达式
 
-> 📝 **Before You Continue:** 先读完 [Chapter 3: 字符串与文本处理](strings.md)，知道怎么用 `in` 判断"是否包含"。本章讲**运算符**——让 Python 做算术、做比较、做逻辑判断的工具，是"让程序会思考"的关键一步。
+17 个人坐摩天轮，每个座舱坐 4 人。工作人员想知道能坐满几个舱，还有几个人在等。
 
-点奶茶时你会算"大杯加珍珠贵多少"（算术）、看"满 30 减 5 是不是划算"（比较）、想"要热的**而且**不加糖"（逻辑）。程序也一样：它靠**运算符**把数据变成"结果"或"对错"。
+试试 `17 / 4`、`17 // 4` 和 `17 % 4`。前两个结果只差 0.25，却在回答不同的问题。把人数改成 20，再看最后一个结果为什么是零。
 
-为什么这章重要？因为**所有"智能判断"都建立在表达式上**。闰年怎么算、成绩过没过线、游客是不是儿童——本质都是一行带运算符的表达式。学会它，你才真正让电脑"动脑子"，而不只是"存东西、打印东西"。
-
-<div class="story-scene">
-<strong>🎬 开场小剧场：积分计算器开机</strong>
-<p>游乐场积分兑换处挤满游客。有人要算总价，有人问积分够不够，有人说“我要热饮而且不加糖”。小派发现，光有变量还不够，必须会计算、比较和组合条件。</p>
-<p>积分计算器 operator 亮起屏幕：“加减乘除交给我，够不够交给比较，多个条件交给逻辑运算。表达式，就是程序思考时打的算盘。”</p>
-</div>
-
-<div class="quest-card">
-<strong>🎯 本章任务卡</strong>
-<ul>
-<li>用算术运算符完成加减乘除、整除、取余和次方。</li>
-<li>用比较运算符得到 <code>True</code> 或 <code>False</code>。</li>
-<li>用 <code>and</code>、<code>or</code>、<code>not</code> 组合条件。</li>
-<li>理解运算符优先级，必要时加括号。</li>
-<li>把生活规则写成 Python 表达式。</li>
-</ul>
-</div>
-
-<div class="boss-bug">
-<strong>👾 本章 Boss Bug：除法双胞胎怪</strong>
-<p>它会让你混淆 <code>/</code> 和 <code>//</code>：一个得到小数，一个只留整数商。打败它的口诀是：要精确除法用 <code>/</code>，要整除商用 <code>//</code>。</p>
-</div>
+[第 3 章 字符串与文本处理](strings.md)
 
 ---
 
@@ -67,9 +45,9 @@ print(2 ** 3)    # 8    2 的 3 次方
 >
 > 所以"砍小数"只在正数范围成立。`//` 的准确含义是**往数轴左边取最近的整数**（floor，地板除）。平时算人数、页数用不到负数，但算法题里会碰到。
 
-> 💡 **Key Insight:** `%`（取余）超级有用——判断奇偶（`x % 2 == 0` 是偶数）、判断整除、做循环里的"每隔几个"。后面算法篇的很多技巧都靠它。
+> 💡 **要点** `%`（取余）超级有用——判断奇偶（`x % 2 == 0` 是偶数）、判断整除、做循环里的"每隔几个"。后面算法篇的很多技巧都靠它。
 
-> 🐛 **Common Bug:** 把 `/` 和 `//` 混了。`10 / 4` 得 `2.5`（float），`10 // 4` 得 `2`（int）。要"除完取整"才用 `//`，否则用 `/`。
+> 🐛 **常见错误** 把 `/` 和 `//` 混了。`10 / 4` 得 `2.5`（float），`10 // 4` 得 `2`（int）。要"除完取整"才用 `//`，否则用 `/`。
 
 ---
 
@@ -91,7 +69,7 @@ print(3 != 4)    # True
 print(10 >= 60)  # False
 ```
 
-> ⚠️ **Warning:** `=` 是“赋值”，`==` 才是“等于比较”。`x = 5` 是把 5 存进 `x`；想问“x 是否等于 5”，要写 `x == 5`。比较用双等 `==`。
+> ⚠️ **提醒** `=` 是“赋值”，`==` 才是“等于比较”。`x = 5` 是把 5 存进 `x`；想问“x 是否等于 5”，要写 `x == 5`。比较用双等 `==`。
 
 ---
 
@@ -139,7 +117,7 @@ print((2 + 3) * 4)      # 20（括号先算）
 print(10 % 3 == 1)      # True（先 % 得 1，再比较）
 ```
 
-> 💡 **Pro Tip:** 宁可多写括号，也不要赌自己记得住优先级。 `(age >= 6 and age <= 12)` 比 `age >= 6 and age <= 12` 更不容易读错——虽然这里 and 本来就后算，但括号帮人脑不帮电脑。
+> 💡 **小技巧** 宁可多写括号，也不要赌自己记得住优先级。 `(age >= 6 and age <= 12)` 比 `age >= 6 and age <= 12` 更不容易读错——虽然这里 and 本来就后算，但括号帮人脑不帮电脑。
 
 ---
 
@@ -198,15 +176,15 @@ print(score >= 60 and score < 90)  # True（良好/及格区间）
 print(score < 60)               # False
 ```
 
-> 📝 **Note:** 真正的"分段输出"要用 `if`（第 6 章）。这里先用表达式得到 True/False，体会"门槛"是怎么用比较+逻辑搭出来的。
+> 📝 **注意** 真正的"分段输出"要用 `if`（第 6 章）。这里先用表达式得到 True/False，体会"门槛"是怎么用比较+逻辑搭出来的。
 
 ---
 
 ## 🧮 算法小课堂（前置彩蛋）
 
-> 💡 **Key Insight:** 这一章的真值表，是**布尔代数（Boolean algebra）** 的基石——计算机底层所有的"是/否""开/关""1/0"判断，都建立在这套逻辑上。记住：在谈"算法快不快"（第 17 章的 Big-O）**之前**，你得先有"对/错"的思维。很多算法题的第一步，就是把条件用 `and`/`or`/`not` 写对——逻辑错了，跑得再快也白搭。
+> 💡 **要点** 这一章的真值表，是**布尔代数（Boolean algebra）** 的基石——计算机底层所有的"是/否""开/关""1/0"判断，都建立在这套逻辑上。记住：在谈"算法快不快"（第 17 章的 Big-O）**之前**，你得先有"对/错"的思维。很多算法题的第一步，就是把条件用 `and`/`or`/`not` 写对——逻辑错了，跑得再快也白搭。
 
-（这个重复结构 / 逻辑判断的"代价"概念，第 17 章会告诉你它叫 **O(n)**——那时你会回看本章：原来"判断一个条件"就是一次最小的计算单元。）
+对一份 0 到 100 分的成绩做一次 `score >= 60` 判断，工作量固定，记作 O(1)。若有 n 份成绩，每份都判断一次，就要判断 n 次，记作 O(n)。第 17 章会教你怎样选定要数的动作。
 
 ---
 
@@ -236,21 +214,7 @@ print(f"优秀吗？{is_excellent}")
 
 ---
 
-## 🏅 本章通关徽章：积分计算师
-
-<div class="badge-card">
-<strong>如果你能做到下面 4 件事，就获得“积分计算师”徽章：</strong>
-<ul>
-<li>能正确使用 <code>+</code>、<code>-</code>、<code>*</code>、<code>/</code>、<code>//</code>、<code>%</code>、<code>**</code>。</li>
-<li>能写出返回 <code>True</code> 或 <code>False</code> 的比较表达式。</li>
-<li>能用 <code>and</code>、<code>or</code>、<code>not</code> 组合条件。</li>
-<li>能用括号让复杂表达式更清楚。</li>
-</ul>
-</div>
-
----
-
-## ⚠️ Common Mistakes in Chapter 4
+## 常见错误与修正
 
 | # | 误区 | 示例 | 为什么错 | 修正 |
 |---|------|------|---------|------|
@@ -263,9 +227,9 @@ print(f"优秀吗？{is_excellent}")
 
 ---
 
-## Chapter Summary
+## 本章回顾
 
-### 📌 Key Takeaways
+### 要点速查
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
@@ -276,7 +240,7 @@ print(f"优秀吗？{is_excellent}")
 | 真值表 | and/or/not 全组合结果 | 逻辑思维的乘法口诀 |
 | 布尔值 | 表达式的"对错"结论 | 程序"会思考"的最小单元 |
 
-### ❓ FAQ
+### 常见问题
 
 **Q1: `==` 和 `is` 一样吗？**
 > A: 初学阶段先只用 `==`（判断"值相等"）。`is` 判断"是不是同一个对象"，语义不同，容易踩坑。本书前段统一用 `==`。
@@ -287,19 +251,17 @@ print(f"优秀吗？{is_excellent}")
 **Q3: 优先级记不住怎么办？**
 > A: 一律加括号。代码是写给人看的，括号让意图一目了然，电脑也绝不会算错顺序。
 
-### 🔗 Connections to Later Chapters
+### 延伸阅读
 
 - **[Chapter 5: 输入与输出](input-output.md)** 让 `score = int(input(...))` 变成游客实时输入，智能判断题变交互式。
 - **[Chapter 6: 条件判断 if](../control-flow/conditionals.md)** 正式讲 `if / elif / else`，把本章的布尔结果变成"选不同分支执行"。
-- **[Chapter 17: 算法与效率入门 Big-O](../algorithms/big-o.md)** 回看本章彩蛋：每个条件判断是一次最小计算，效率从这数起。
+- **[第17章 算法与效率入门](../algorithms/big-o.md)** 比较检查一个分数和遍历整张成绩表的工作量。
 - **[Chapter 18: 搜索算法](../algorithms/searching.md)** 大量用到比较运算（`==`、`<`）做查找与边界判断。
 
 ---
 
 
-## 🎮 加练任务包
-
-> 下面这些题目不一定比章末题更难，但更适合“多刷几遍、把手感练出来”。建议先独立做，再展开提示。
+## 随堂练习
 
 ### 加练 4.A · 奇偶检票 🟢
 
@@ -351,23 +313,23 @@ print(f"优秀吗？{is_excellent}")
 
 用 `%` 写一个表达式，判断变量 `n` 是偶数还是奇数，打印 `True`（偶）或 `False`（奇）。测试 `n = 7`。
 
-**Sample Input:**
+**输入示例**
 ```python
 n = 7
 ```
-**Sample Output:** `False`（7 是奇数）
+**输出示例** `False`（7 是奇数）
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 偶数能被 2 整除，即余数为 0；所以 `n % 2 == 0` 为真表示偶数。
+**思路** 偶数能被 2 整除，即余数为 0；所以 `n % 2 == 0` 为真表示偶数。
 
 ```python
 n = 7
 print(n % 2 == 0)    # 7 % 2 = 1 ≠ 0 → False（奇数）
 ```
 
-**Key points:**
+**要点**
 - `%` 取余是奇偶判断的万能钥匙。
 - 比较运算直接返回布尔值，可打印。
 
@@ -379,23 +341,23 @@ print(n % 2 == 0)    # 7 % 2 = 1 ≠ 0 → False（奇数）
 
 变量 `score = 78`，用比较运算打印：是否"及格"（≥60）且"未达优秀"（<90）。
 
-**Sample Input:**
+**输入示例**
 ```python
 score = 78
 ```
-**Sample Output:** `True`（既不不及格，也还没到优秀）
+**输出示例** `True`（既不不及格，也还没到优秀）
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 用 `and` 把两个比较连起来：及格 且 未达优秀。
+**思路** 用 `and` 把两个比较连起来：及格 且 未达优秀。
 
 ```python
 score = 78
 print(score >= 60 and score < 90)   # True and True → True
 ```
 
-**Key points:**
+**要点**
 - 区间判断常用 `下界 <= x < 上界` 形式。
 - `and` 两边都为 True 才整体 True。
 
@@ -407,16 +369,16 @@ print(score >= 60 and score < 90)   # True and True → True
 
 写一个表达式判断 `year` 是否为闰年（用本章完整公式）。测试 `year = 1900`（应为 False）和 `year = 2000`（应为 True）。
 
-**Sample Input:**
+**输入示例**
 ```python
 year = 1900
 ```
-**Sample Output:** `False`
+**输出示例** `False`
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 套用 `(能被4整除且不能被100整除) 或 能被400整除`。
+**思路** 套用 `(能被4整除且不能被100整除) 或 能被400整除`。
 
 ```python
 year = 1900
@@ -428,7 +390,7 @@ is_leap = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
 print(is_leap)    # 2000%400 == 0 → True
 ```
 
-**Key points:**
+**要点**
 - 世纪年（整百）必须能被 400 整除才是闰年，1900 不是、2000 是。
 - 括号把"普通闰年"和"世纪闰年"两组清晰分开。
 
@@ -440,18 +402,18 @@ print(is_leap)    # 2000%400 == 0 → True
 
 游乐场门禁规则：游客须满足 **（年龄 ≥ 12 且 已购票）** 或 **（是工作人员）** 才能进。设 `age=15`、`has_ticket=True`、`is_staff=False`，用 `and`/`or`/`not` 写出表达式并打印能否进入。再思考：若某人 `age=10, has_ticket=True, is_staff=False`，结果应是什么？为什么？
 
-**Sample Input:**
+**输入示例**
 ```python
 age = 15
 has_ticket = True
 is_staff = False
 ```
-**Sample Output:** `True`（年龄够且购票 → 可进）
+**输出示例** `True`（年龄够且购票 → 可进）
 
 <details>
-<summary>💡 Solution (click to reveal)</summary>
+<summary>💡 展开参考解答</summary>
 
-**Approach:** 把规则逐字翻译：`(年龄≥12 且 已购票) 或 是工作人员`。
+**思路** 把规则逐字翻译：`(年龄≥12 且 已购票) 或 是工作人员`。
 
 ```python
 age = 15
@@ -466,7 +428,7 @@ can_enter = (age >= 12 and has_ticket) or is_staff
 print(can_enter)    # (False and True) or False → False（儿童且无员工身份 → 不能进）
 ```
 
-**Key points:**
+**要点**
 - `and` 把"年龄+购票"绑成一组条件；`or` 让"工作人员"成为另一条放行通道。
 - `age=10` 时 `age >= 12` 为 False，整组 `(False and ...)` 为 False，又不是 staff，所以进不去——逻辑完全符合规则。
 - 这类"多条件组合"正是第 6 章 `if` 分支和第 17 章"条件代价"的高频场景。

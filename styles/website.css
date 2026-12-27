@@ -130,8 +130,8 @@ pre::before {
   position: absolute;
   top: 6px;
   left: 12px;
-  font-size: 0.65em;
-  color: #768390;
+  font-size: 0.75em;
+  color: #b4c4d5;
   text-transform: uppercase;
   letter-spacing: .08em;
   font-weight: 600;
@@ -159,8 +159,7 @@ pre::before {
 .content pre code .hljs-number,
 .content pre code .hljs-literal { color: var(--code-number) !important; }
 
-.content pre code .hljs-title.function_,
-.content pre code .hljs-title.class_,
+.content pre code .hljs-title,
 .content pre code .hljs-section { color: var(--code-function) !important; }
 
 .content pre code .hljs-variable,
@@ -464,7 +463,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
   border-radius: 6px;
   padding: 2px 10px;
   font: inherit;
-  font-size: 0.65em;
+  font-size: 0.75em;
   font-weight: 500;
   line-height: 1.5;
   cursor: pointer;
@@ -638,3 +637,93 @@ hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
 .badge-card > strong { color: #15803d; }
 
 /* 深色主题入口已移除；本书固定使用浅色教材主题。 */
+
+/* A static link is added to the toolbar only by the bilingual build. */
+.menu-bar .right-buttons { display: flex; align-items: center; }
+.menu-bar .right-buttons .language-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 3px 12px;
+  margin: 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1945a0;
+  background: #eef4ff;
+  border: 1px solid #c8d9f6;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.menu-bar .language-switch:focus-visible { outline: 3px solid #184baf; }
+@media print { .language-switch { display: none !important; } }
+@media screen and (max-width: 700px) {
+  html:lang(en) .table-wrapper::after { content: "↔ Swipe to see the entire table"; }
+}
+main p:has(> .checkbox-label > img[src$=".svg"]) {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-color: #9ab0ce transparent;
+}
+main p > .checkbox-label > img[src$=".svg"] { display: block; margin-inline: auto; }
+@media screen and (max-width: 600px) {
+  main p > .checkbox-label > img[src$=".svg"] { min-width: 515px; }
+  main p:has(> .checkbox-label > img[src$=".svg"])::after {
+    display: block;
+    content: "↔ 左右滑动查看图示";
+    color: #425b75;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  html:lang(en) main p:has(> .checkbox-label > img[src$=".svg"])::after {
+    content: "↔ Swipe to see the full diagram";
+  }
+}
+
+/* Keep diagrams legible without enlarging the rest of the page. */
+html:has(dialog.diagram-reader[open]) { overflow: hidden; }
+dialog.diagram-reader {
+  box-sizing: border-box;
+  width: min(96vw, 1200px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+.diagram-reader::backdrop { background: rgba(12, 28, 48, .68); }
+.diagram-controls {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #dae2ee;
+}
+.diagram-controls button {
+  border: 0;
+  border-radius: 7px;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 6px 12px;
+  color: #184788;
+  background: #eaf2fe;
+  font: 600 15px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.diagram-controls button:disabled { opacity: .45; cursor: default; }
+.diagram-controls button:last-child { margin-inline-start: auto; }
+.diagram-scroll {
+  max-height: calc(96dvh - 60px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+.diagram-scroll img {
+  display: block;
+  margin: 0;
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
+}

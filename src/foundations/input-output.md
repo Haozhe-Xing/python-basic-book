@@ -15,15 +15,17 @@
 ---
 
 ## 5.1 input()：让电脑听你说话
-`input(提示语)` 会**暂停程序**，等你从键盘打字、按回车，然后把你说的内容作为**字符串**返回。
+
+`input(提示语)` 读取一行文字，返回一个**字符串**。在书页的**程序输入**里填上 `小龙`，再点**运行**。每次调用 `input()` 都会读一行。如果用本地终端，等提示出现后再输入，按回车确认。
 
 ```python
 name = input("你叫什么名字？ ")
 print("你好，" + name + "！")
 ```
 
-运行后：
-```
+在终端里，这段对话会显示为
+
+```text
 你叫什么名字？ 小龙
 你好，小龙！
 ```
@@ -235,56 +237,39 @@ print("=" * 30)
 
 ---
 
-
 ## 随堂练习
 
-### 加练 5.A · 欢迎语生成器 🟢
+1. **面积与精度**　从一行读取长和宽，可以有小数。输出面积，保留两位小数。输入 `2.5 3` 时只输出 `7.50`，不要加提示语。
+2. **满一小时**　分别读取姓名和游玩分钟数，按小时和分钟输出游玩时长。用 59 分钟和 60 分钟检查结果。书页中的输入框里每次 `input()` 占一行。
 
-用 `input()` 询问名字，然后输出 `欢迎你，名字！`。
+[核对两道题的解法](../appendices/appendix-e.md#第5章输入与输出)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-5a--欢迎语生成器-">输入名字时多按了空格，例如 <code>"  Lin  "</code>。怎样让问候语恰好显示 <code>欢迎你，Lin！</code>？</summary>
 
-`name = input("名字：")`，再 `print(f"欢迎你，{name}！")`。
+用 `name = input().strip()` 去掉首尾空白，再用 `print(f"欢迎你，{name}！")`。
 
 </details>
 
----
-
-### 加练 5.B · 两数相加 🟢
-
-用户一行输入 `3 5`，请用 `split()` 读出两个数并输出和。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-5b--两数相加-">两个数之间有三个空格。<code>"3   5".split(" ")</code> 和 <code>"3   5".split()</code> 哪个能直接拆成两项？</summary>
 
-`a, b = input().split()`，再 `a = int(a); b = int(b); print(a + b)`。输入默认是字符串，必须转整数。
+不传参数的 `split()` 将连续空白视为一个分隔处。传入 `" "` 会得到四项，其中两项是空字符串。
 
 </details>
 
----
-
-### 加练 5.C · 门票计算器 🟡
-
-输入票价和人数，输出总价。例如输入 `30 4`，输出 `总价：120`。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-5c--门票计算器-">输入 <code>2.50 4</code> 表示票价和人数。让总价显示为 <code>10.00</code>，怎样保留末尾的两个零？</summary>
 
-拆成两个数：`price, count = input().split()`，都转 `int`，总价是 `price * count`。
+用 `price, count = input().split()` 读入，再写 `print(f"{float(price) * int(count):.2f}")`。格式说明控制显示的小数位数。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 5.1 — 回声机器人** 🟢 Easy
+### 选做 5.1 · 回声机器人 {#problem-5-1}
 
 用 `input()` 读入一句话，再用 f-string 原样回显，前面加个"你说："。
 
@@ -295,7 +280,7 @@ print("=" * 30)
 **输出示例** `你说：你好呀`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `input()` 存变量，f-string 拼接前缀打印。
 
@@ -310,9 +295,7 @@ print(f"你说：{text}")
 
 </details>
 
----
-
-**Problem 5.2 — 年龄计算器** 🟢 Easy
+### 选做 5.2 · 年龄计算器 {#problem-5-2}
 
 让用户输入出生年份（整数），打印"你今年 X 岁"（假设今年 2025）。
 
@@ -323,7 +306,7 @@ print(f"你说：{text}")
 **输出示例** `你今年 14 岁`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `int(input())` 转整数，用今年减去出生年。
 
@@ -339,9 +322,7 @@ print(f"你今年 {age} 岁")
 
 </details>
 
----
-
-**Problem 5.3 — 两数求和器** 🟡 Medium
+### 选做 5.3 · 两数求和器 {#problem-5-3}
 
 用户输入用空格隔开的两个整数，程序输出它们的和。用 `split()` 实现。
 
@@ -352,7 +333,7 @@ print(f"你今年 {age} 岁")
 **输出示例** `和是 42`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `split()` 切开成两个字符串，分别转 `int` 再相加。
 
@@ -370,9 +351,7 @@ print("和是", a + b)
 
 </details>
 
----
-
-**Problem 5.4 — 多张标准票合计（挑战）** 🏆 Challenge
+### 选做 5.4 · 多张标准票合计 {#problem-5-4}
 
 把本章门票问答机扩展为“每张标准票 30 元”，让用户输入购买张数并输出总价。年龄分档票价要在第 6 章学完 `if / elif / else` 后再做。
 
@@ -383,7 +362,7 @@ print("和是", a + b)
 **输出示例** `共 120 元`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 输入张数后，用“每张价格 × 张数”计算总价。
 

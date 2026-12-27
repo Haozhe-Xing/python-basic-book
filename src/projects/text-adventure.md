@@ -401,63 +401,46 @@ if __name__ == "__main__":
 
 ---
 
-
 ## 随堂练习
 
-### 加练 23.A · 新增房间 🟢
+1. **加一座塔**　在古堡的图书馆上方加一座塔，要求能原路返回。需要改哪两处？检查每个出口的目的地都存在，并实际走一趟。
+2. **两种结局**　让带着护身符的玩家通关时看到不同的文字。没有护身符也能获胜。分别写出能触发这两个结局的指令序列。
 
-给古堡新增一个 `tower` 场景，至少需要哪些字段？
+[核对两道题的解法](../appendices/appendix-e.md#第23章项目一互动文字冒险)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-23a--新增房间-">只加入 <code>library → tower</code> 的出口，却忘了添加 <code>tower</code> 这个场景，怎样在游戏开始前查出来？</summary>
 
-至少需要描述 `desc`、可走方向 `choices`，可选字段如 `item`。还要把别的场景连接到 tower。
+逐个检查 `scene["choices"].values()` 中的目的地是否都在 `scenes` 里。这样玩家第一次走到塔前就不必碰到 `KeyError`。
 
 </details>
 
----
-
-### 加练 23.B · 背包检查 🟢
-
-玩家是否有钥匙，应该查哪个数据？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-23b--背包检查-">玩家是否有钥匙，应该查哪个数据？</summary>
 
 查背包列表/集合，比如 `"key" in inventory`。不要只看当前场景。
 
 </details>
 
----
-
-### 加练 23.C · 命令解析 🟡
-
-玩家输入 `take key`，你会怎样拆出动作和物品？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-23c--命令解析-">玩家输入 <code>take key</code>，你会怎样拆出动作和物品？</summary>
 
 用 `parts = command.split()`，动作是 `parts[0]`，物品可能是 `parts[1]`。还要处理输入不完整的情况。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
+先保存一个能通关的版本。每改一次地图或道具规则，就从入口重走一遍，确认原来的路仍然走得通。
 
----
-
-## Practice Problems
-
-🛠️ **项目工坊（扩展挑战）：** 本章的"练习"就是**把游戏改成你自己的**。下面每题都是一道"扩展挑战"，做完你就有专属版本。
-
----
-
-**Problem 23.1 — 加一个"暗道"场景** 🟢 Easy
+### 选做 23.1 · 加一个"暗道"场景 {#problem-23-1}
 
 在 `scenes` 里新增一个场景 `secret`（比如"墙上的暗格，里面藏着一张藏宝图"），并让 `library` 可以通过 `north` 走到它。要求：不改 `go` / `show_scene` 任何一行。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 在完整程序的 `scenes` 字典定义之后、调用 `play()` 之前加入下面两条赋值。
 
@@ -479,14 +462,12 @@ scenes["library"]["choices"]["north"] = "secret"
 
 </details>
 
----
-
-**Problem 23.2 — 给游戏加"血量"** 🟡 Medium
+### 选做 23.2 · 给游戏加"血量" {#problem-23-2}
 
 给玩家加一个 `hp = 3`。设定：在 `garden`（花园）里若不先 `take` 护身符 `amulet` 就向 `west` 离开，会被乌鸦啄一下，`hp` 减 1；`hp` 到 0 就游戏结束。提示：在 `go` 里对 `garden` 的离开做特殊判断。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 把完整程序中从 `def go(direction):` 到 `play` 函数末尾的部分换成下面这段。保留文件最后启动游戏的两行。先处理拾取和开门，再判断普通移动会不会扣血。
 
@@ -550,14 +531,12 @@ def play():
 
 </details>
 
----
-
-**Problem 23.3 — 让胜利条件更讲究** 🔴 Hard
+### 选做 23.3 · 让胜利条件更讲究 {#problem-23-3}
 
 沿用 23.1 的暗道和藏宝图。玩家必须同时拥有 `key` 和 `map` 才能通关。若只拿钥匙进藏宝室，提示“还差藏宝图”，并把玩家送回 `cellar`。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 替换 `play` 函数。藏宝室的描述已经说出了结局，所以先检查背包，再决定显示哪个房间。如果还做了 23.2，保留 `while True:` 下第一项 `if hp <= 0: break` 检查。
 
@@ -586,14 +565,12 @@ def play():
 
 </details>
 
----
-
-**Problem 23.4 — 把古堡画成"可玩地图文件"** 🏆 Challenge
+### 选做 23.4 · 把古堡画成"可玩地图文件" {#problem-23-4}
 
 把 `scenes` 字典单独存成 `castle.json`（用 `json` 模块），让 `adventure.py` 启动时 `open` 读进来。这样"改地图"连代码文件都不用碰。写出读写两处关键代码。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 字典和 JSON 天然对应，`json.dump` / `json.load` 互转。
 

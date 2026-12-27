@@ -1,6 +1,8 @@
 # 0. Set up Python and VS Code
 
-Use **Python 3.10 or later** for the examples, including the type hints in Chapter 16C. You can try the next chapter in a browser with a Python runner. A local setup becomes useful when you want to keep several files together or open a drawing window. Our test for a working setup is simple. Save a file, run it twice and see your change on the second run.
+To change the ticket count, go straight to [Chapter 1](hello-python.md). Use **Edit** and **Run** beside the example. If you opened an offline copy directly from your files, switch to the web edition or save the code and run it locally.
+
+Use **Python 3.10 or later** for the examples, including the type hints in Chapter 16C. A local setup becomes useful when you want to keep several files together or open a drawing window. Our test for a working setup is simple. Save a file, run it twice and see your change on the second run.
 
 ## 0.1 Meet the three tools
 
@@ -60,7 +62,7 @@ You can also create one with `python -m venv .venv` and select its interpreter i
 
 ## Practice
 
-1. Create `sign.py` to print `Open` on one line and `9` on the next. Make a change that proves you ran the saved file.
-2. Your editor shows `Gate B`, but the terminal still prints `Gate A`. Give two checks that distinguish a stale file from the wrong folder.
+1. **Check a change.** Create `sign.py` to print `Open` on one line and `9` on the next. Make a change that proves you ran the saved file.
+2. **Find the right file.** Your editor shows `Gate B`, but the terminal still prints `Gate A`. Give two checks that distinguish a stale file from the wrong folder.
 
 [Check your setup](../appendices/appendix-e.md#chapter-0)

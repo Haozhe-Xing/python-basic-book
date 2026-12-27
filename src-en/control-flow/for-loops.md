@@ -74,7 +74,7 @@ A **list comprehension** collects the result of a repeated calculation. `[x * x 
 
 ## Practice
 
-1. Print a right triangle of height 4 with rows of 1, 2, 3 and 4 stars. Avoid a separate print call for each row.
-2. For a 4 by 6 grid, print `#` on the border and dots inside. How many times does the inner loop run? How many dots are there?
+1. **A triangle of stars.** Print a right triangle of height 4 with rows of 1, 2, 3 and 4 stars. Avoid a separate print call for each row.
+2. **Dots inside a frame.** For a 4 by 6 grid, print `#` on the border and dots inside. How many times does the inner loop run? How many dots are there?
 
 [Compare the two patterns](../appendices/appendix-e.md#chapter-8)

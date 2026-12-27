@@ -341,56 +341,39 @@ print(even_sq)    # [4, 16, 36, 64, 100]
 
 ---
 
-
 ## 随堂练习
 
-### 加练 8.A · 平方清单 🟢
+1. **星号三角形**　打印一个高为 4 行的直角三角形，从上到下每行分别有 1、2、3、4 个星号。只写一次 `print`。
+2. **方框里的点**　画出 4 行 6 列的方框，边缘用 `#`，内部用点号 `.`。内层循环一共执行多少次？图中有几个点？
 
-用 `for` 打印 1 到 5 的平方。
+[核对两道题的解法](../appendices/appendix-e.md#第8章循环-for-与-range)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-8a--平方清单-">要输出 <code>1, 4, 9, 16, 25</code>，为什么 <code>range(5)</code> 会多算一个 0 又少算一个 25？</summary>
 
-`for i in range(1, 6): print(i * i)`。终点要写 6 才包含 5。
+`range(5)` 给出 0 到 4。换成 `range(1, 6)`，再计算每个数的平方。
 
 </details>
 
----
-
-### 加练 8.B · 元音计数 🟢
-
-统计字符串 `algorithm` 中有几个元音字母。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-8b--元音计数-">统计 <code>"Algorithm"</code> 中有几个元音字母，忽略大小写。</summary>
 
-遍历每个字符，若 `ch in "aeiou"` 就计数加 1。结果是 3。
+用 `for ch in "Algorithm".lower():` 逐个检查 `ch in "aeiou"`。A、o、i 共 3 个。
 
 </details>
 
----
-
-### 加练 8.C · 乘法矩形 🟡
-
-用嵌套 `for` 打印 4 行 6 列的 `*` 矩形。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-8c--乘法矩形-">如果方框只剩一行六列，里面还有几个点？边框条件要不要改？</summary>
 
-外层控制 4 行，内层控制 6 列。内层打印 `*` 且 `end=""`，每行结束后单独 `print()` 换行。
+所有格子都在第一行，输出 `######`。用 `row in (0, height - 1)` 判断上下边框时，第一行和最后一行可以重合。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 8.1 — 打印 1 到 10 的平方** 🟢 Easy
+### 选做 8.1 · 打印 1 到 10 的平方 {#problem-8-1}
 
 用 `for` + `range` 打印 1 到 10 每个数的**平方**（即 1, 4, 9, …, 100）。
 
@@ -405,7 +388,7 @@ print(even_sq)    # [4, 16, 36, 64, 100]
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `range(1, 11)` 给出 1–10，循环里打印 `i * i`。
 
@@ -420,9 +403,7 @@ for i in range(1, 11):
 
 </details>
 
----
-
-**Problem 8.2 — 倒三角形** 🟡 Medium
+### 选做 8.2 · 倒三角形 {#problem-8-2}
 
 用嵌套 `for` 打印一个"倒右三角形"（第一行 5 颗星，每往下一行少一颗）：
 
@@ -436,7 +417,7 @@ for i in range(1, 11):
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 外层控制行数，每行打印的星数 = `6 - i`（i 从 1 到 5）。
 
@@ -451,9 +432,7 @@ for i in range(1, 6):
 
 </details>
 
----
-
-**Problem 8.3 — 打印 1 到 100 里所有 3 的倍数** 🔴 Hard
+### 选做 8.3 · 打印 1 到 100 里所有 3 的倍数 {#problem-8-3}
 
 用 `for` 遍历 1 到 100，只打印那些"能被 3 整除"的数（每行一个）。
 
@@ -467,7 +446,7 @@ for i in range(1, 6):
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 遍历 `range(1, 101)`，用 `if i % 3 == 0` 过滤（配合第 6 章的 `if`）。
 
@@ -483,16 +462,14 @@ for i in range(1, 101):
 
 </details>
 
----
-
-**Problem 8.4 — ⚔️ 挑战擂台：乘法表对角线之和** 🏆 Challenge
+### 选做 8.4 · 乘法表对角线之和 {#problem-8-4}
 
 九九乘法表里，有一条"对角线"是 `1×1, 2×2, …, 9×9`。写一个程序，用嵌套 `for`（或单层 `for`）算出这条对角线上所有乘积的**总和**。
 
 **输出示例** `总和 = 285` （因为 1+4+9+…+81 = 285）
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 对角线满足"行号 = 列号"。用嵌套循环遍历整个表，只在 `i == j` 时累加；或更直接地单层遍历 `i` 累加 `i*i`。
 

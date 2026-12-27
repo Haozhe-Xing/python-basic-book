@@ -400,56 +400,39 @@ for i, visitor in enumerate(visitors):
 
 ---
 
-
 ## 随堂练习
 
-### 加练 10.A · 待办清单 🟢
+1. **追踪列表**　从列表 `[12, 7, 12, 5]` 中删掉第一个 12，再取出并删除最后一项，保存到 `last`，最后在下标 1 处插入 9。写下每次操作后的列表。
+2. **保留原始成绩**　保留所有不低于 60 分的成绩，放到一个新列表中，原列表不能变。试试开头连续两项不及格的情况，再试空列表。
 
-创建列表 `todos=["写作业","练琴"]`，末尾添加 `"阅读"`，再删除最后一项。
+[核对两道题的解法](../appendices/appendix-e.md#第10章列表-list)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-10a--待办清单-">待办清单末尾是 <code>"阅读"</code>。用 <code>pop()</code> 撤销它之后，还能把它放回去吗？</summary>
 
-添加用 `append("阅读")`；删除最后一项用 `pop()`。列表适合管理会变化的队伍。
+先用 `task = todos.pop()` 记住被移除的项目，需要恢复时再调用 `todos.append(task)`。
 
 </details>
 
----
-
-### 加练 10.B · 最高分 🟢
-
-给定 `scores=[88,95,72,100]`，不用 `max()`，用循环找最高分。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-10b--最高分-">给定 <code>scores=[88,95,72,100]</code>，不用 <code>max()</code>，用循环找最高分。</summary>
 
 先令 `best = scores[0]`，遍历每个分数，如果 `s > best` 就更新 best。最后 best 是 100。
 
 </details>
 
----
-
-### 加练 10.C · 分队切片 🟡
-
-列表有 10 名游客，怎样取前 3 名、后 3 名？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-10c--分队切片-">列表有 10 名游客，怎样取前 3 名、后 3 名？</summary>
 
 前 3 名用 `visitors[:3]`，后 3 名用 `visitors[-3:]`。切片不改原列表。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 10.1 — 创建并访问你的歌单** 🟢 Easy
+### 选做 10.1 · 创建并访问你的歌单 {#problem-10-1}
 
 创建一个列表 `playlist`，放进 3 首你喜欢的歌名（字符串），然后打印出第 1 首和最后 1 首。
 
@@ -464,7 +447,7 @@ playlist = ["晴天", "稻香", "七里香"]
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用 `playlist[0]` 取第一首，`playlist[-1]` 取最后。
 
@@ -480,9 +463,7 @@ print(f"最后 1 首：{playlist[-1]}")
 
 </details>
 
----
-
-**Problem 10.2 — 记录打卡，算出勤率** 🟡 Medium
+### 选做 10.2 · 记录打卡，算出勤率 {#problem-10-2}
 
 有一个出勤列表 `attended = ["小明", "小红", "小刚", "小美"]`，全班共 6 人。请：
 1) 用 `len` 算实际出勤人数；
@@ -499,7 +480,7 @@ print(f"最后 1 首：{playlist[-1]}")
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `len(attended)` 得人数，`for` 遍历打印，出勤率 = 人数/6*100。
 
@@ -520,16 +501,14 @@ print(f"出勤 {len(attended)} 人，出勤率 {rate:.1f}%")
 
 </details>
 
----
-
-**Problem 10.3 — 给成绩"加平时分"** 🟡 Medium
+### 选做 10.3 · 给成绩"加平时分" {#problem-10-3}
 
 列表 `scores = [80, 72, 95, 60]` 是四位同学的期中成绩。老师给每人加 5 分平时分（但封顶 100，不能超过）。请原地修改列表，并打印修改后结果。
 
 **输出示例** `[85, 77, 100, 65]`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用 `range(len(scores))` 拿到每个编号，原地加 5 后用 `min(..., 100)` 封顶。
 
@@ -546,16 +525,14 @@ print(scores)
 
 </details>
 
----
-
-**Problem 10.4 — 🏆 Challenge：去重后的真实打卡名单** 🏆 Challenge
+### 选做 10.4 · 去重后的真实打卡名单 {#problem-10-4}
 
 游乐场一天下来，闸机记录了游客刷脸的顺序 `raw = ["小明","小红","小明","小刚","小红","小美","小明"]`（同一人可能多次刷脸）。请**不借助第 11 章才学的集合**，仅用列表操作，输出"去重后、且保持首次出现顺序"的名单。提示：新建一个空列表 `result`，遍历 `raw`，只有当名字 `not in result` 时才 `append`。
 
 **输出示例** `['小明', '小红', '小刚', '小美']`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 维护一个 `result` 列表，遍历原始记录，只把"还没出现过"的名字加进去，天然保序且去重。
 

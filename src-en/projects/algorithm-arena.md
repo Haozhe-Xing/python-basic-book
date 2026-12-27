@@ -155,7 +155,7 @@ The membership check in the judge takes linear time. That's fine for small test 
 
 ## Practice
 
-1. Require the **first** matching position in task one. Explain why an immediate return on equality can be wrong. Try `[2, 2, 2, 7]`.
-2. Allow jumps of 1 or 3 stairs. Work out the counts for zero through five by hand, then adapt the loop and test it.
+1. **The first match.** Require the **first** matching position in task one. Explain why an immediate return on equality can be wrong. Try `[2, 2, 2, 7]`.
+2. **Change the jumps.** Allow jumps of 1 or 3 stairs. Work out the counts for zero through five by hand, then adapt the loop and test it.
 
 [See the two variations](../appendices/appendix-e.md#chapter-25)

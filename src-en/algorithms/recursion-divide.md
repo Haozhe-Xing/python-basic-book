@@ -79,7 +79,7 @@ For nonnegative n, only n + 1 distinct arguments are possible. The result for 10
 
 ## Practice
 
-1. Merge `[1, 4, 4]` and `[2, 4]` on paper, labeling each 4 by its origin. Which one comes last?
-2. Derive the number of moves for four Hanoi disks from the value for three. Why is the growth different from merge sort?
+1. **A tie during merging.** Merge `[1, 4, 4]` and `[2, 4]` on paper, labeling each 4 by its origin. Take from the left on a tie. Which 4 comes last?
+2. **Tower of Hanoi.** Derive the number of moves for four Hanoi disks from the value for three. Why is the growth different from merge sort?
 
 [See the merge and disk traces](../appendices/appendix-e.md#chapter-20)

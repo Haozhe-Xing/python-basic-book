@@ -61,7 +61,7 @@ Try `int(3.9)` and `int(-3.9)`. Both drop the fractional part toward zero. `int(
 
 ## Practice
 
-1. A ride lasts 3 minutes. Save its duration in seconds, then change the minutes to 4. Show the old and new number of seconds.
-2. An order contains `"12"` adult and `3` child tickets. Print `15 tickets` without changing the original values. Explain what would happen if you converted the 3 to text instead.
+1. **A saved value.** A ride lasts 3 minutes. Save its duration in seconds, then change the minutes to 4. Show the old and new number of seconds.
+2. **Ticket totals.** An order contains `"12"` adult and `3` child tickets. Print `15 tickets` without changing the original values. Explain what would happen if you converted the 3 to text instead.
 
 [Compare your calculations](../appendices/appendix-e.md#chapter-2)

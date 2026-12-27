@@ -201,7 +201,7 @@
 | 捕获异常后什么也不做 | `pass` 会让问题悄悄消失，后续还可能因变量未赋值再次失败 | 至少给出提示、返回明确结果，或让用户重试 |
 | 用 `assert` 检查外部输入 | 优化模式可能跳过断言，且错误提示不适合用户 | 外部数据用 `if` 校验，失败时提示或 `raise` |
 
-[回到原章 `16A.8 Common Mistakes`](../functions/exceptions.md#16a8-common-mistakes)
+[查看 16A.8 常见错误与修正](../functions/exceptions.md#16a8-common-mistakes)
 
 ## Chapter 16B：[文件、路径与结构化数据](../functions/files-data.md)
 
@@ -214,7 +214,7 @@
 | 自己用逗号拼 CSV | 内容含逗号或引号时格式损坏 | 使用标准库 `csv` |
 | 认为 CSV 数字自动是 `int` | 计算时出现类型问题 | 读出后显式转换并校验 |
 
-[回到原章 `16B.9 Common Mistakes`](../functions/files-data.md#16b9-common-mistakes)
+[查看 16B.9 常见错误与修正](../functions/files-data.md#16b9-common-mistakes)
 
 ## Chapter 16C：[类型提示与自动化测试](../functions/testing-types.md)
 
@@ -227,7 +227,7 @@
 | 一个测试依赖另一个测试先运行 | 单独运行时可能失败 | 每个测试自己准备数据 |
 | 为了测试改坏正式函数 | 测试与实现互相污染 | 测试调用公开行为，不篡改规则 |
 
-[回到原章 `16C.10 Common Mistakes`](../functions/testing-types.md#16c10-common-mistakes)
+[查看 16C.10 常见错误与修正](../functions/testing-types.md#16c10-common-mistakes)
 
 ## [第 17 章：算法与效率入门 —— Big-O 直觉](../algorithms/big-o.md)
 

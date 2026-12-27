@@ -56,7 +56,7 @@ print(old, contacts)
 
 ## Practice
 
-1. Count each letter in `"banana"`. Print each letter and its count in alphabetical order.
-2. A help desk stores `{"A": 0, "B": 4}`. Print `unregistered` for an unknown ID and the actual count for a known one. Why would `if records.get(key)` misclassify A?
+1. **Count letters.** Count each letter in `"banana"`. Print each letter and its count in alphabetical order.
+2. **Zero or missing.** A help desk stores `{"A": 0, "B": 4}`. Print `unregistered` for an unknown ID and the actual count for a known one. Why would `if records.get(key)` misclassify A?
 
 [See the lookup and counting solutions](../appendices/appendix-e.md#chapter-12)

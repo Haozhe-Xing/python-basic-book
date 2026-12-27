@@ -1,6 +1,6 @@
 # Summary
 
-[What can you build with Python?](README.md)
+[What can Python do?](README.md)
 
 ---
 

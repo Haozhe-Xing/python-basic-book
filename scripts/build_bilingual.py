@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build both independent mdBooks. Keep the existing Chinese build untouched."""
 
+import argparse
 import os
 from pathlib import Path
 import re
@@ -9,6 +10,7 @@ import subprocess
 import tempfile
 
 from section_links import pair_sections
+from python_runtime import prepare_runtime, install_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "book-bilingual"
@@ -59,6 +61,9 @@ def switch_link(page, lang):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pages", action="store_true", help="Also enhance the existing book/ Chinese site")
+    args = parser.parse_args()
     pages = chapters(SOURCES["zh"])
     if pages != chapters(SOURCES["en"]):
         raise ValueError("The English and Chinese chapter paths or order differ.")
@@ -76,6 +81,12 @@ def main():
                 text = text.replace(marker, marker + switch_link(path, lang))
                 page.write_text(text, encoding="utf-8")
         pair_sections(books["zh"], books["en"])
+        runtime = stage / "runtime"
+        if prepare_runtime(runtime):
+            for book in books.values():
+                install_runtime(runtime, book, pages)
+            if args.pages:
+                install_runtime(runtime, ROOT / "book", pages)
         for lang, book in books.items():
             target = OUT / lang
             if target.exists():

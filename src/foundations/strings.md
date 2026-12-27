@@ -354,56 +354,39 @@ print("密文：", secret)       # DEF
 
 ---
 
-
 ## 随堂练习
 
-### 加练 3.A · 用户名清洗 🟢
+1. **截取编号**　设 `code = "AB-042"`。分别用正下标和负下标切出 `"42"`。为什么只写 `code[-2]` 不够？
+2. **整理空白**　把 `"  blue  sky  "` 整理成 `"BLUE-SKY"`。即使两个词之间混有多个空格，结果也要一致。试试不传参数的 `split()`。
 
-给定 `name = "  XiaoMing  "`，得到小写且无两端空格的 `xiaoming`。
+[核对两道题的解法](../appendices/appendix-e.md#第3章字符串与文本处理)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-3a--用户名清洗-">给定 <code>name = "  XiaoMing  "</code>，得到小写且无两端空格的 <code>xiaoming</code>。</summary>
 
 先 `strip()` 去两端空格，再 `lower()` 转小写：`name.strip().lower()`。
 
 </details>
 
----
-
-### 加练 3.B · 标签拼接 🟢
-
-把字符串 `"Python,AI,Game"` 拆开，再用 ` / ` 拼成 `Python / AI / Game`。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-3b--标签拼接-"><code>"Python,,Game".split(",")</code> 会产生几个元素？怎样保留中间的空栏？</summary>
 
-`parts = text.split(",")`，再 `" / ".join(parts)`。`split` 拆，`join` 拼。
+结果是 `["Python", "", "Game"]`。指定逗号后，相邻两个分隔符之间的空字符串也会保留。
 
 </details>
 
----
-
-### 加练 3.C · 排行榜格式 🟡
-
-用 f-string 把 `name="小明"`、`score=95.678` 输出成 `小明：95.7分`。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-3c--排行榜格式-">用 f-string 把 <code>name="小明"</code>、<code>score=95.678</code> 输出成 <code>小明：95.7分</code>。</summary>
 
 用一位小数格式符：`f"{name}：{score:.1f}分"`。`.1f` 表示保留 1 位小数。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 3.1 — 取首尾字符** 🟢 Easy
+### 选做 3.1 · 取首尾字符 {#problem-3-1}
 
 给定 `word = "Algorithm"`，用索引打印它的第一个字符和最后一个字符（用负数索引取最后一个）。
 
@@ -418,7 +401,7 @@ word = "Algorithm"
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 第一个字符是 `word[0]`，最后一个用 `word[-1]`（负数从右数）。
 
@@ -434,9 +417,7 @@ print("尾：" + word[-1])
 
 </details>
 
----
-
-**Problem 3.2 — 截出用户名** 🟢 Easy
+### 选做 3.2 · 截出用户名 {#problem-3-2}
 
 邮箱 `email = "xiaolong@example.com"`，请用切片取出 `@` 之前的部分（提示：`email[:位置]`）。
 
@@ -447,7 +428,7 @@ email = "xiaolong@example.com"
 **输出示例** `xiaolong`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 找 `@` 的位置用 `email.index("@")`，再从开头切到那个位置之前。
 
@@ -463,9 +444,7 @@ print(email[:at])              # 取到索引 8 之前 → xiaolong
 
 </details>
 
----
-
-**Problem 3.3 — 两个关键词各自出现了吗？** 🟡 Medium
+### 选做 3.3 · 两个关键词各自出现了吗？ {#problem-3-3}
 
 给定一句话 `text`，分别打印它是否包含 `"作业"`、是否包含 `"抄"`（都用 `in`）。把“两个结果都为 True 时该怎样处理”留到第 4、6 章。
 
@@ -480,7 +459,7 @@ True
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 每个 `in` 都是一个独立的“是否包含”问题，直接打印它的布尔结果。
 
@@ -496,9 +475,7 @@ print("抄" in text)
 
 </details>
 
----
-
-**Problem 3.4 — 反转暗号（挑战）** 🏆 Challenge
+### 选做 3.4 · 反转暗号（挑战） {#problem-3-4}
 
 把变量 `text` 的内容反转后打印（用切片一步完成）。测试 `text = "游乐场"` 应输出 `"场乐游"`。再想一想：如果输入是 `"上海自来水来自海上"`，反序后和它自己一样吗？这种字符串叫什么？（提示：回文）
 
@@ -509,7 +486,7 @@ text = "游乐场"
 **输出示例** `场乐游`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路**　`[::-1]` 从最后一个字符开始，每次向左走一格，一直取到第一个字符。
 

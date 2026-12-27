@@ -451,63 +451,46 @@ def turtle_bar_chart(data):
 
 ---
 
-
 ## 随堂练习
 
-### 加练 24.A · 平均分 🟢
+1. **极端分数**　给 `[92, 85, 64, 96, 78, 88]` 排序并求中位数。把最低分改成 4，平均分和中位数哪个变得更多？
+2. **拒绝重复编号**　读取表头为 `id,score`、至少有一行数据的 CSV 文件。每行含一个唯一编号和一个 0 到 100 的整数分数。把结果交给 `summarize`。若编号重复，要拒绝这份数据，不能覆盖旧分数。
 
-成绩为 `[80, 90, 70]`，平均分是多少？用代码思路说明。
+[核对两道题的解法](../appendices/appendix-e.md#第24章项目二数据小分析)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-24a--平均分-">成绩为 <code>[80, 90, 70]</code>，平均分是多少？用代码思路说明。</summary>
 
 总和 240，人数 3，平均 80。代码可用 `sum(scores) / len(scores)`。
 
 </details>
 
----
-
-### 加练 24.B · 前三名 🟢
-
-给成绩字典，怎样按分数从高到低取前三名？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-24b--前三名-">两人分数相同，希望按姓名升序显示。对 <code>scores.items()</code> 应用什么排序键？</summary>
 
-可用 `sorted(scores.items(), key=lambda x: x[1], reverse=True)[:3]`。
+用 `key=lambda pair: (-pair[1], pair[0])`。先按分数的相反数升序排列，分数相同再按姓名升序排列。
 
 </details>
 
----
-
-### 加练 24.C · 文字柱状图 🟡
-
-分数 8、5、3，怎样用星号画成三行柱状图？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-24c--文字柱状图-">分数 8、5、3，怎样用星号画成三行柱状图？</summary>
 
 每个分数打印对应数量的 `*`：`print("*" * score)`。这就是最小可视化。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
+每次只改一项统计规则，用同一张成绩单对照修改前后的结果。
 
----
-
-## Practice Problems
-
-🛠️ **项目工坊（扩展挑战）：** 把"成绩体检"改造成你自己的小分析工具。
-
----
-
-**Problem 24.1 — 找出"需要加油"的同学** 🟢 Easy
+### 选做 24.1 · 找出"需要加油"的同学 {#problem-24-1}
 
 在统计之后，打印出所有分数**低于平均分**的同学名字。提示：遍历 `scores.items()`，用 `if score < average` 判断。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 先有平均分，再过滤。
 
@@ -524,14 +507,12 @@ for name, score in scores.items():
 
 </details>
 
----
-
-**Problem 24.2 — 按名字排序（而不是分数）** 🟢 Easy
+### 选做 24.2 · 按名字排序（而不是分数） {#problem-24-2}
 
 把 `ranked` 改成"按名字从小到大"排（英文就是字母顺序；**中文是按字符编码排的，不一定等于拼音顺序**，做完记得留意这一点）。只改 `sorted` 的参数，其余不动。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 排序键换成名字（每对第 0 个），并去掉 `reverse`。
 
@@ -547,14 +528,12 @@ print(by_name)
 
 </details>
 
----
-
-**Problem 24.3 — 统计"及格率"** 🟡 Medium
+### 选做 24.3 · 统计"及格率" {#problem-24-3}
 
 设定 60 分及格。计算并输出：及格人数、不及格人数、及格率（百分比，保留 1 位小数）。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用计数器统计及格人数，再算比例。
 
@@ -574,14 +553,12 @@ print(f"及格 {passed} 人，不及格 {total - passed} 人，及格率 {rate:.
 
 </details>
 
----
-
-**Problem 24.4 — 给数据"分组"（区间统计）** 🔴 Hard
+### 选做 24.4 · 给数据"分组"（区间统计） {#problem-24-4}
 
 把分数分成三档：优秀(≥90)、良好(70–89)、待加油(<70)。输出每档有哪些人。提示：用字典 `buckets = {"优秀":[], "良好":[], "待加油":[]}` 收集。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 遍历时按区间 append 到对应列表。
 
@@ -604,14 +581,12 @@ for grade, names in buckets.items():
 
 </details>
 
----
-
-**Problem 24.5 — 换成"运动数据"做分析** 🏆 Challenge
+### 选做 24.5 · 换成"运动数据"做分析 {#problem-24-5}
 
 把 `scores` 改成一组"本周每日跑步里程"（比如 `{"周一":3.2, "周二":5.1, ...}`），复用本章的统计+排序+柱状图代码，算出总里程、单日最长/最短、并画里程柱状图。（提示：柱状图宽度可用 `int(mile * 10)` 控制。）
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 数据换成浮点里程，统计函数几乎不变；柱状图把 `score//2` 换成 `int(mile*10)`。
 

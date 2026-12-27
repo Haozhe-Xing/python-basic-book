@@ -331,7 +331,7 @@ if __name__ == "__main__":
 
 示例只用标准库。它把“路径、文件、异常、JSON、CSV”连成了一条完整数据流水线。
 ---
-## 16B.9 Common Mistakes
+## 16B.9 常见错误与修正 {#16b9-common-mistakes}
 
 | 常见错误 | 会发生什么 | 正确做法 |
 |----------|------------|----------|
@@ -344,7 +344,7 @@ if __name__ == "__main__":
 
 还有两个容易混淆的地方：`json.dump()` 面向文件，`json.dumps()` 面向字符串；`Path` 对象表示地址，但不会自动创建文件或目录。
 ---
-## 16B.10 Chapter Summary
+## 16B.10 本章回顾 {#16b10-chapter-summary}
 
 - **`Path` 表示路径**：用 `/` 拼接，用 `name`、`suffix` 查看组成。
 - **文本统一 UTF-8**：读写时明确指定 `encoding="utf-8"`。
@@ -353,8 +353,17 @@ if __name__ == "__main__":
 - **缺少文件要具体处理**：捕获 `FileNotFoundError` 或把首次缺少视为正常状态。
 - **JSON 保存嵌套结构**，**CSV 保存行列表格**，两者都来自标准库。
 文件是外部世界的一部分：它可能不存在、被移动或内容损坏。程序应校验读入的数据，而不是默认文件永远正确。
-## 16B.11 Practice Problems
-### Problem 16B.1 每日一句 🟢 Easy
+
+## 16B.11 随堂练习 {#16b11-practice-problems}
+
+1. **姓名中的逗号**　CSV 文件的两列是 `name,score`。前两行数据分别为 `Ava, Jr.` 得 8 分、`Zoë` 得 0 分。再加一行 `River, Sam` 得 9 分。用 `csv` 模块写入时，哪些姓名必须加引号？读回后把分数转回整数，检查三条记录是否都与原来相等。
+2. **文件缺失或损坏**　写一个 JSON 读取函数。文件不存在时返回空列表，存在时按原样解析。怎样确认文件里只有三个字符 `bad` 时，程序会明确报告格式问题？
+
+[核对两道题的解法](../appendices/appendix-e.md#chapter-16b文件路径与结构化数据)
+
+## 选做题
+
+### 选做 16B.1 · 每日一句 {#problem-16b1-每日一句--easy}
 
 创建 `notes` 文件夹，把两句中文以 UTF-8 写入 `today.txt`，再读取并打印。要求使用 `Path` 和 `with`。
 <details>
@@ -376,7 +385,8 @@ with path.open("r", encoding="utf-8") as file:
 ```
 `with` 负责关闭文件，`encoding="utf-8"` 负责稳定保存中文。
 </details>
-### Problem 16B.2 安全读取留言 🟡 Medium
+
+### 选做 16B.2 · 安全读取留言 {#problem-16b-2}
 
 编写 `read_message(path)`。文件存在时返回内容，不存在时返回 `"暂无留言"`。
 <details>
@@ -398,7 +408,8 @@ print(read_message("message.txt"))
 ```
 只捕获预期的 `FileNotFoundError`，其他异常仍会保留线索。
 </details>
-### Problem 16B.3 JSON 任务清单 🟡 Medium
+
+### 选做 16B.3 · JSON 任务清单 {#problem-16b-3}
 
 把包含 `title` 和 `done` 的三个任务保存到 `tasks.json`，再读回并打印尚未完成的标题。
 <details>
@@ -426,7 +437,8 @@ for task in loaded:
 ```
 `dumps()` 生成 JSON 字符串，`loads()` 把字符串还原为 Python 数据。
 </details>
-### Problem 16B.4 CSV 阅读记录 🏆 Challenge
+
+### 选做 16B.4 · CSV 阅读记录 {#problem-16b-4}
 
 把书名和阅读页数写入 `reading.csv`，再读回并计算总页数。使用 `csv.DictWriter` 和 `csv.DictReader`。
 <details>
@@ -455,6 +467,7 @@ print("共阅读", total, "页")
 ```
 CSV 读出的页数是字符串，所以求和前使用 `int()` 转换。
 </details>
+
 ---
 > **记住这一句：** 数据要保存，先找到正确路径；文本要可靠，记得 UTF-8；文件要收尾，交给 `with`。
 

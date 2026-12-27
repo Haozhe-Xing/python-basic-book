@@ -244,58 +244,41 @@ print("和是", total)
 
 ---
 
-
 ## 随堂练习
 
-### 加练 9.A · 报错分类 🟢
+1. **循环终点**　程序本来要打印 1 到 5，却写了 `range(1, 5)`。列出能说明问题的最短执行记录，再改正终点。
+2. **会漏报的测试**　程序用 `a + b / 2` 算两人成绩的平均分。找一组让它碰巧算对的输入，再找一组会算错的。修复后，给两组输入各写一个断言。
 
-`print(score)` 报 `NameError: name 'score' is not defined`。这说明什么？
+[核对两道题的解法](../appendices/appendix-e.md#第9章调试与调试思维)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-9a--报错分类-"><code>print(score)</code> 报 <code>NameError: name 'score' is not defined</code>。这说明什么？</summary>
 
 说明名字 `score` 从未定义，或拼写前后不一致。先检查有没有 `score = ...`，再查拼写。
 
 </details>
 
----
-
-### 加练 9.B · 插探针 🟢
-
-循环结果不对时，你会在哪些位置插入 `print()`？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-9b--插探针-">循环结果不对时，你会在哪些位置插入 <code>print()</code>？</summary>
 
 在循环开始、关键变量更新后、条件判断前后插入。目标是看中间值是否符合预期。
 
 </details>
 
----
-
-### 加练 9.C · 一次只改一处 🟡
-
-为什么调试时不建议一次改五六处？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-9c--一次只改一处-">为什么调试时不建议一次改五六处？</summary>
 
 因为结果变化后你不知道是哪一处起作用。正确做法：提出一个假设，只改一处，重新运行验证。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
+运行前先标出你怀疑的那一行。每次只改一处，再用原来的输入复查。
 
----
-
-## Practice Problems
-
-> 🩺 **错题诊所 · 本期作业：** 下面每题都带"病"，先当侦探读报错/看行为，再开药方。
-
----
-
-**Problem 9.1 — 诊断 SyntaxError** 🟢 Easy
+### 选做 9.1 · 诊断 SyntaxError {#problem-9-1}
 
 下面代码报错，请说出**错误类型**和**怎么改**：
 
@@ -305,7 +288,7 @@ if score > 60
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **诊断：** `SyntaxError`（语法错）——`if` 行末尾**少了冒号 `:`**。Python 在解析阶段就报错，根本没运行。
 
@@ -321,9 +304,7 @@ if score > 60:        # ✅ 补冒号
 
 </details>
 
----
-
-**Problem 9.2 — 诊断 TypeError** 🟡 Medium
+### 选做 9.2 · 诊断 TypeError {#problem-9-2}
 
 下面代码想打印"分数：90"，却报错，请说出**错误类型**和**两种改法**：
 
@@ -333,7 +314,7 @@ print("分数：" + score)
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **诊断：** `TypeError`——`"分数："` 是文字（str），`score` 是数字（int），不能 `+` 硬拼。
 
@@ -352,9 +333,7 @@ print("分数：" + str(score))
 
 </details>
 
----
-
-**Problem 9.3 — 用二分定位找"差一步"** 🔴 Hard
+### 选做 9.3 · 用二分定位找"差一步" {#problem-9-3}
 
 下面想打印 1 到 5，却只打出 `1 2 3 4`，少了 5。请先用"二分定位"思路说明**怎么缩小范围找到病根**，再给出修复。
 
@@ -366,7 +345,7 @@ while i < 5:
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **诊断思路（二分定位）：** 在循环前后各插探针：`print("进循环前 i=", i)` 和循环后 `print("出循环 i=", i)`。会发现出循环时 `i == 5`，而条件是 `i < 5`——所以 `i == 5` 那一轮**没进去**，5 被漏掉。病根：条件 `< 5` 不含 5。
 
@@ -385,9 +364,7 @@ while i <= 5:        # ✅ 用 <= 才包含 5
 
 </details>
 
----
-
-**Problem 9.4 — ⚔️ 挑战擂台：连环 bug 急诊室** 🏆 Challenge
+### 选做 9.4 · 逐个修复程序中的错误 {#problem-9-4}
 
 下面这段"算 1~n 偶数之和"的程序有 **2 个语法错误**，另外还用 `sum` 作变量名，存在遮蔽 Python 内置函数的命名隐患。请全部找出、说明，并给出修复后的完整可运行代码。
 
@@ -403,7 +380,7 @@ print("偶数和 =", sum)
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **两个语法错误 + 一个命名隐患：**
 1. 🔴 **语法错**：`while i <= n` 少了冒号 → `SyntaxError`。补 `:`。

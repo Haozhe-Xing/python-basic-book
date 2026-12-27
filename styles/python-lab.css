@@ -1,0 +1,97 @@
+/* The editor expands in place. Keep the original code in the document for print. */
+.python-lab {
+  max-width: 100%;
+  margin: 1.15em 0;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.python-lab [hidden] { display: none !important; }
+.content main .python-lab pre { margin: 0; border: 0; }
+.python-lab .lab-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--rule);
+}
+.python-lab .lab-bar button {
+  cursor: pointer;
+  min-height: 34px;
+  font: 580 14px/1.4 var(--reader-font);
+  color: var(--links);
+  padding: 5px 11px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+.python-lab .lab-bar button:hover { background: var(--highlight); }
+.python-lab .lab-bar button:disabled { opacity: .55; cursor: default; }
+.python-lab .lab-bar .lab-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-inline-start: auto;
+  padding-inline: 16px;
+  background: #2454c1;
+  color: white;
+}
+.python-lab .lab-bar .lab-run:hover { background: #183d97; }
+.python-lab .lab-run::before {
+  content: "";
+  width: 9px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.python-lab .lab-bar .lab-run[data-state="stop"] { background: #a6392e; }
+.python-lab .lab-run[data-state="stop"]::before { clip-path: none; }
+.python-lab textarea {
+  color: var(--fg);
+  background: var(--bg);
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 9px 12px;
+  font: 14px/1.7 var(--mono-font);
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+}
+.python-lab .lab-editor {
+  padding: 11px 17px;
+  white-space: pre;
+  border-radius: 0;
+  border: 0;
+  tab-size: 4;
+}
+.python-lab textarea:focus-visible { outline: 2px solid var(--links); outline-offset: -2px; }
+.python-lab .lab-result, .python-lab .lab-data {
+  display: block;
+  padding: 11px 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+.python-lab .lab-data textarea, .python-lab samp { margin-top: 6px; }
+.python-lab .lab-result { background: var(--bg); border-radius: 0 0 8px 8px; }
+.python-lab .lab-result samp {
+  display: block;
+  max-height: 18em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  font: 14px/1.65 var(--mono-font);
+}
+.content main .lab-result[data-status="done"] strong { color: var(--teal); }
+.content main .lab-result:is([data-status="error"],[data-status="missing"]) strong { color: color-mix(in srgb, #e15a41 69%, var(--fg)); }
+@media (max-width: 620px) {
+  .python-lab textarea { font-size: 16px; }
+  .python-lab .lab-bar button { min-height: 40px; padding-inline: 9px; }
+  .python-lab .lab-bar .lab-run { padding-inline: 14px; }
+}
+@media print {
+  .python-lab .lab-bar, .python-lab .lab-result, .python-lab .lab-data, .python-lab textarea { display: none; }
+  .python-lab pre > code[hidden] { display: block !important; }
+}

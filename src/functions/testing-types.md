@@ -345,7 +345,7 @@ uv run pytest
 ```
 `pytest` 会自动寻找以 `test_` 开头的函数。`pytest.raises(ValueError)` 用来说明“这里预期出现 `ValueError`”。项目是否使用 `pytest` 取决于任务需要；不要为了一个小脚本强行增加依赖。
 ---
-## 16C.10 Common Mistakes
+## 16C.10 常见错误与修正 {#16c10-common-mistakes}
 
 | 常见错误 | 为什么有问题 | 正确做法 |
 |----------|--------------|----------|
@@ -358,7 +358,7 @@ uv run pytest
 
 类型提示也不必写得过度复杂。先标清函数边界上的参数和返回值，再为重要容器补充元素类型，已经能显著提高可读性。
 ---
-## 16C.11 Chapter Summary
+## 16C.11 本章回顾 {#16c11-chapter-summary}
 
 - **参数提示写在冒号后**，返回值提示写在 `->` 后。
 - **容器提示说明元素类型**：如 `list[int]`、`dict[str, int]`。
@@ -369,8 +369,17 @@ uv run pytest
 - **`pytest` 是选读工具**：需要时用 `uv add --dev pytest` 和 `uv run pytest`。
 
 测试不能证明所有输入都正确，但能把最重要的规则固定下来。每修一个错误，就考虑补一条能重现它的测试。
-## 16C.12 Practice Problems
-### Problem 16C.1 补全类型提示 🟢 Easy
+
+## 16C.12 随堂练习 {#16c12-practice-problems}
+
+1. **意外的参数类型**　假设 `fare(count)` 只接受整数，传入其他类型就抛出 `TypeError`。可先用 `def fare(count):` 和缩进的 `return count * 30` 模拟一个忘记检查类型的版本。写一个测试，把 `"5"` 传进去。如果函数以后悄悄接受了字符串，测试要能发现。
+2. **保护原列表**　写 `passing(scores: list[int]) -> list[int]`，按原顺序返回所有不低于 60 的成绩。测试空列表、两个恰好及格的分数，并确认原列表没有变化。
+
+[核对两道题的解法](../appendices/appendix-e.md#chapter-16c类型提示与自动化测试)
+
+## 选做题
+
+### 选做 16C.1 · 补全类型提示 {#problem-16c1-补全类型提示--easy}
 
 为“找出最高分”函数补全参数和返回值类型，并处理空列表：空列表返回 `None`。
 <details>
@@ -388,7 +397,8 @@ print(highest([]))
 ```
 `list[int]` 说明元素是整数，`int | None` 说明结果有两种可能。
 </details>
-### Problem 16C.2 设计三类测试 🟡 Medium
+
+### 选做 16C.2 · 设计三类测试 {#problem-16c-2}
 
 函数 `is_valid_level(level)` 只接受 `1` 到 `10`。分别写一个正常测试、一个边界测试和一个错误测试的输入清单。
 <details>
@@ -401,7 +411,8 @@ print(highest([]))
 
 正常值检查常见路径，边界值检查比较符号，错误值检查拒绝规则。若函数还接收外部文本，则应另外测试 `"五"` 等无法转换的输入。
 </details>
-### Problem 16C.3 测试温度转换 🟡 Medium
+
+### 选做 16C.3 · 测试温度转换 {#problem-16c-3}
 
 编写 `celsius_to_fahrenheit(celsius: float) -> float`，公式为 `celsius * 9 / 5 + 32`。再写测试函数检查 `0`、`100` 和 `-40`。
 <details>
@@ -423,7 +434,8 @@ print("温度测试通过")
 ```
 三个值覆盖常见基准点和负数情况。
 </details>
-### Problem 16C.4 测试错误情况 🏆 Challenge
+
+### 选做 16C.4 · 测试错误情况 {#problem-16c-4}
 
 编写 `percentage(part, whole)`：`whole <= 0` 时抛出 `ValueError`，否则返回百分比。写测试确认正常结果和错误结果。
 <details>
@@ -451,6 +463,7 @@ print("百分比测试通过")
 ```
 测试中的 `assert` 检查结果；正式函数中的 `if` 和 `raise` 校验运行时参数。
 </details>
+
 ---
 
 > **记住这一句：** 类型提示告诉人“应该怎么用”，自动化测试反复确认“实际还能不能这样用”。

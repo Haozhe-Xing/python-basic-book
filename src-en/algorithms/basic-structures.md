@@ -78,7 +78,7 @@ A link lets you insert after a *known* node in O(1) time. Finding the node at po
 
 ## Practice
 
-1. Extend `balanced` to support curly braces. Predict the results for `"{[]}"`, `"{[}]"` and `"}"`.
-2. A queue starts with A and B. Serve one, add C, serve one, then add D. Which two remain? Repeat using a stack.
+1. **Three bracket types.** Extend `balanced` to support curly braces. Predict the results for `"{[]}"`, `"{[}]"` and `"}"`.
+2. **Who goes next.** A queue starts with A and B. Serve one, add C, serve one, then add D. Which two remain and which comes out next? Repeat with a stack that starts with B on top of A.
 
 [Inspect the two orders](../appendices/appendix-e.md#chapter-21)

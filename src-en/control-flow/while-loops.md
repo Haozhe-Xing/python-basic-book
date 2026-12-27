@@ -67,7 +67,7 @@ Swap the final two replies. If `done` arrives before `7`, the loop stops with 4 
 
 ## Practice
 
-1. Count down from 5, printing only odd positive numbers. Use `continue` and explain where the countdown must change.
-2. Make a guessing game with secret number 37. Give high or low hints, stop on success and report the number of guesses. Test 50, 25, 37. What must happen if the first guess is right?
+1. **Skip even numbers.** Count down from 5, printing only odd positive numbers. Use `continue` and explain where the countdown must change.
+2. **Count guesses.** Make a guessing game with secret number 37. Give high or low hints, stop on success and report the number of guesses. Test 50, 25, 37. What must happen if the first guess is right?
 
 [Trace both loops](../appendices/appendix-e.md#chapter-7)

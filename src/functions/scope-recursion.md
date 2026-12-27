@@ -262,63 +262,46 @@ turtle.done()
 
 ---
 
-
 ## 随堂练习
 
-### 加练 15.A · 变量房间 🟢
+1. **名单副本**　调用 `register(roster)`，把 Bo 加进名单，返回新列表。原名单 `roster = ["Ava"]` 不能改变。怎样做到？
+2. **递归加括号**　写递归函数，让星号两边出现 `n` 对圆括号，`n` 为非负整数。写出停止条件，并按返回顺序追踪 `n = 2`。
 
-函数里定义的 `temp`，函数外能直接访问吗？为什么？
+[核对两道题的解法](../appendices/appendix-e.md#第15章作用域与递归初步)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-15a--变量房间-">函数里定义的 <code>temp</code>，函数外能直接访问吗？为什么？</summary>
 
 不能。它是局部变量，只活在函数自己的房间里，函数结束后外面看不到。
 
 </details>
 
----
-
-### 加练 15.B · 阶乘关系 🟢
-
-写出 `factorial(5)` 的递归关系，不必写完整代码。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-15b--阶乘关系-">若阶乘写成 <code>n * factorial(n - 1)</code>，怎样让 <code>factorial(0)</code> 和 <code>factorial(1)</code> 都正确返回？</summary>
 
-`factorial(5) = 5 * factorial(4)`，一直缩小到 `factorial(1)=1`。
+对非负整数，用 `if n == 0: return 1` 即可。`factorial(1)` 会计算 `1 * factorial(0)`，也得到 1。
 
 </details>
 
----
-
-### 加练 15.C · 列表参数会变吗 🟡
-
-函数里对传入列表执行 `append(99)`，函数外的原列表会变吗？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-15c--列表参数会变吗-">函数里对传入列表执行 <code>append(99)</code>，函数外的原列表会变吗？</summary>
 
 会。列表是可变对象，函数里和外面指向同一个列表。若不想改原列表，先复制一份。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 15.1 — 写递归算 n 的阶乘** 🟢 Easy
+### 选做 15.1 · 写递归算 n 的阶乘 {#problem-15-1}
 
 用第 15.4 节的思路写一个递归 `factorial(n)`，要求 n 是非负整数，基例 `n == 0` 时返回 `1`。调用 `factorial(6)` 并打印。
 
 **输出示例** `720`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 先处理 `n == 0` 的情况。对于正整数，每次调用把 n 减少 1，直到基例返回 1。
 
@@ -339,9 +322,7 @@ print(factorial(6))     # 720
 
 </details>
 
----
-
-**Problem 15.2 — 递归倒计时** 🟡 Medium
+### 选做 15.2 · 递归倒计时 {#problem-15-2}
 
 写递归 `countdown(n)`：从 `n` 打印到 `1`；当 `n <= 0` 时直接 `return`（基线）。调用 `countdown(3)`。
 
@@ -353,7 +334,7 @@ print(factorial(6))     # 720
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 先打印当前的 `n`，再递归处理 `n-1`；基线 `n<=0` 时停手。注意打印要在递归调用**之前**，才能从大到小输出。
 
@@ -373,9 +354,7 @@ countdown(3)
 
 </details>
 
----
-
-**Problem 15.3 — 局部 vs 全局** 🟡 Medium
+### 选做 15.3 · 局部 vs 全局 {#problem-15-3}
 
 下面代码想让全局计数器 `visitors` 在调用后变成 2，但写错了。请修正并解释原因。
 
@@ -391,7 +370,7 @@ print(visitors)
 期望输出：`2`，实际会在第一次调用时抛出 `UnboundLocalError`：函数把 `visitors` 当作局部变量，却在赋值前先读取了它。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 函数内想用 `visitors = visitors + 1` 改全局变量，必须加 `global` 声明；否则它被判定为局部变量，右侧读取时还没有值。
 
@@ -412,16 +391,14 @@ print(visitors)                # 2
 
 </details>
 
----
-
-**Problem 15.4 — 🏆 Challenge：递归反转字符串** 🏆 Challenge
+### 选做 15.4 · 递归反转字符串 {#problem-15-4}
 
 写递归函数 `reverse(s)`，返回字符串 `s` 的反转。思路：反转 = "最后一个字符" + "前面部分的反转"。基线：空串或单字符直接返回。用 `reverse("算法游乐场")` 测试。
 
 **输出示例** `场乐游法算`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 递归步 `s[-1] + reverse(s[:-1])`——取出最后一个字符，拼上"去掉最后一位的前缀"的反转；基线：长度 ≤ 1 时直接返回。
 

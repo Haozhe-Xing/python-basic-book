@@ -65,7 +65,7 @@ Two consecutive full scans cost about `2n` steps, still O(n). A loop inside anot
 
 ## Practice
 
-1. Calculate the number of distinct pairs for 100 and 200 items. Explain why the ratio is a little above four.
-2. Estimate work and extra space for finding the largest value in one nonempty list by keeping only the largest value seen. Compare this with sorting a copy first.
+1. **Count pairs.** Calculate the number of distinct pairs for 100 and 200 items. Explain why the ratio is a little above four.
+2. **The cost of a maximum.** Estimate work and extra space for finding the largest value in one nonempty list by keeping only the largest value seen. Compare this with sorting a copy first.
 
 [Review the growth estimates](../appendices/appendix-e.md#chapter-17)

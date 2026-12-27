@@ -6,6 +6,7 @@ Run with Python 3.10+ from the repository root: python3 scripts/test_book_exampl
 import contextlib
 import io
 import itertools
+import json
 import re
 import subprocess
 import sys
@@ -51,29 +52,96 @@ def run(code, replies=(), **bindings):
 
 
 class ReaderExamples(unittest.TestCase):
+    def test_opening_ticket_count(self):
+        for lang in ("zh", "en"):
+            for page in ("README", "getting-started/hello-python"):
+                with self.subTest(lang=lang, page=page):
+                    code = example(page, 'print("20 - 17")', lang)
+                    self.assertEqual(run(code)[1], "20 - 17\n3\n")
+                    self.assertEqual(run(code.replace("17", "18"))[1], "20 - 18\n2\n")
+
     def test_chapter_index(self):
         chapters = re.findall(r"\[第(\d+[ABC]?)章 [^\]]+\]\(([^)]+)\.md\)", chapter("SUMMARY").read_text())
         self.assertEqual(len(chapters), 30)
         index = chapter("appendices/appendix-e").read_text()
-        listed = re.findall(r"^\| `Problem (\d+[ABC]?\.\d+)`：(.*?) \|.*?\(\.\./(.+?)\.md#", index, re.M)
+        listed = re.findall(
+            r"^\| \[(\d+[ABC]?\.\d+) · (.*?)\]\(\.\./(.+?)\.md#([^)]+)\)", index, re.M
+        )
         self.assertEqual(len(listed), 121)
         expected = []
         key = chapter("appendices/appendix-e", "en").read_text()
         for number, name in chapters:
-            sections = re.split(r"^(?:\*\*|### )Problem (\d+[ABC]?\.\d+)", chapter(name).read_text(), flags=re.M)
-            for i, (label, text) in enumerate(zip(sections[1::2], sections[2::2]), start=1):
+            text = chapter(name).read_text()
+            self.assertNotIn("Practice Problems", text)
+            headings = list(re.finditer(
+                r"^### 选做 (\d+[ABC]?\.\d+) · (.*?) \{#([^}]+)\}$", text, re.M
+            ))
+            for i, heading in enumerate(headings, start=1):
+                label, title, anchor = heading.groups()
                 self.assertEqual(label, f"{number}.{i}")
-                self.assertRegex(text, r"(?s)<details>.*?<summary>.+?</summary>.+?</details>")
-                expected.append((label, name))
-            practice = chapter(name, "en").read_text().split("\n## Practice\n")[1]
-            answer = key.split(f"\n## Chapter {number}\n")[1].split("\n## Chapter ")[0]
-            self.assertIn(f"../{name}.md#practice", answer)
-            for section in (practice, answer):
-                self.assertEqual(re.findall(r"^([0-9]+)\. ", section, re.M), ["1", "2"])
-        self.assertEqual([(label, name) for label, _, name in listed], expected)
-        for label, title, name in listed:
-            heading = next(s for s in chapter(name).read_text().splitlines() if "Problem " + label in s)
-            self.assertIn(title, heading)
+                end = headings[i].start() if i < len(headings) else len(text)
+                problem = text[heading.end():end]
+                self.assertRegex(problem, r"(?s)<details>.*?<summary>.+?</summary>.+?</details>")
+                expected.append((label, title, name, anchor))
+
+            question = re.search(r"^## (?:16[A-C]\.\d+ )?随堂练习(?: \{#([^}]+)\})?$", text, re.M)
+            self.assertIsNotNone(question, name)
+            practice = text[question.end():].split("\n## 选做题")[0]
+            heading = re.search(rf"^## 第{number}章　.*? \{{#([^}}]+)\}}$", index, re.M)
+            self.assertIsNotNone(heading, name)
+            answer = index[heading.end():].split("\n| 选做题")[0]
+            self.assertIn(f"../appendices/appendix-e.md#{heading[1]})", practice)
+            self.assertIn(f"../{name}.md#{question[1] or '随堂练习'})", answer)
+            en_practice = chapter(name, "en").read_text().split("\n## Practice\n")[1]
+            en_answer = key.split(f"\n## Chapter {number}\n")[1].split("\n## Chapter ")[0]
+            self.assertIn(f"../appendices/appendix-e.md#chapter-{number.lower()})", en_practice)
+            self.assertIn(f"../{name}.md#practice)", en_answer)
+            for section in (practice, answer, en_practice, en_answer):
+                self.assertEqual(re.findall(r"^([0-9]+)\. ", section, re.M), ["1", "2"], name)
+        self.assertEqual(listed, expected)
+
+    def test_practice_solutions(self):
+        key = "appendices/appendix-e"
+        for lang in ("zh", "en"):
+            with self.subTest(lang=lang):
+                ns, _ = run(example(key, "def test_invalid_type()", lang))
+                lesson = run(example("functions/testing-types", "def test_totals()", "en"))[0]
+                ns["fare"] = lesson["fare"]
+                ns["test_invalid_type"]()
+                ns["fare"] = lambda count: count * 30
+                with self.assertRaises(AssertionError):
+                    ns["test_invalid_type"]()
+                parse = run(example(key, "def parse_score(", lang))[0]["parse_score"]
+                with self.assertRaisesRegex(ValueError, "whole number"):
+                    parse("A")
+                with self.assertRaisesRegex(ValueError, "outside"):
+                    parse("101")
+
+        balanced = run(example(key, "def balanced("))[0]["balanced"]
+        for text, expected in [("{[]}", True), ("{[}]", False), ("}", False), ("(", False), ("", True)]:
+            self.assertEqual(balanced(text), expected)
+
+    def test_practice_file_readers(self):
+        for lang in ("zh", "en"):
+            with self.subTest(lang=lang), tempfile.TemporaryDirectory() as folder:
+                key = "appendices/appendix-e"
+                load = run(example(key, "def load_scores(", lang))[0]["load_scores"]
+                file = Path(folder) / "scores.json"
+                self.assertEqual(load(file), [])
+                file.write_text("bad", encoding="utf-8")
+                with self.assertRaises(json.JSONDecodeError):
+                    load(file)
+                self.assertEqual(file.read_text(encoding="utf-8"), "bad")
+                file.write_text("[0, 100]", encoding="utf-8")
+                self.assertEqual(load(file), [0, 100])
+                read = run(example(key, "def read_scores(", lang))[0]["read_scores"]
+                file = Path(folder) / "scores.csv"
+                file.write_text("id,score\nA,0\nB,100\n", encoding="utf-8")
+                self.assertEqual(read(file), {"A": 0, "B": 100})
+                for data in ("", "A,0\nA,90", "A,101", "A,90,extra", ",10", "A"):
+                    file.write_text("id,score\n" + data, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        read(file)
 
     def test_counting(self):
         name = "algorithms/big-o"

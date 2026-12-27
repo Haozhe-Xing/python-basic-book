@@ -73,7 +73,7 @@ The square brackets collect the three legal moves. [Chapter 10](../data-structur
 
 ## Practice
 
-1. Award A for 90–100, B for 75–89 and C for 0–74. Reject other integer scores. Test 74, 75, 90 and 101.
-2. A child of 10 enters free on a birthday, while older visitors and younger children follow the original rules. Add the exception without accepting a negative age.
+1. **Grade boundaries.** Award A for 90–100, B for 75–89 and C for 0–74. Reject other integer scores. Test 74, 75, 90 and 101.
+2. **A birthday exception.** Give free entry to children on their tenth birthday. Keep the original prices for everyone else. Add the exception without accepting a negative age.
 
 [Compare branch order](../appendices/appendix-e.md#chapter-6)

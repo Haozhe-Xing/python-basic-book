@@ -75,7 +75,7 @@ If you set up the optional pytest project in [Chapter 16](modules.md), place the
 
 ## Practice
 
-1. Add a test for an invalid type such as `"5"`. Make sure it fails if the function stops rejecting strings.
-2. Write `passing(scores: list[int]) -> list[int]` for scores of 60 or higher. Test an empty list, a tie at the threshold and preservation of the original list.
+1. **Wrong input type.** Check that `fare("5")` raises `TypeError`. Make sure the test fails if the function starts accepting strings.
+2. **Protect the input.** Write `passing(scores: list[int]) -> list[int]` for scores of 60 or higher. Test an empty list, a tie at the threshold and preservation of the original list.
 
 [Open the test solutions](../appendices/appendix-e.md#chapter-16c)

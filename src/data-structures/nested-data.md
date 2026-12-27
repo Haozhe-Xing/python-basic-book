@@ -366,56 +366,39 @@ champion()
 
 ---
 
-
 ## 随堂练习
 
-### 加练 13.A · 游客档案 🟢
+1. **游玩次数**　A7 的游玩记录是 `["maze", "boat"]`，B2 的记录是 `[]`。给 B2 追加 `"wheel"`。更新前后两人的总游玩次数各是多少？同一个项目玩两次要算两次。
+2. **按商品分组**　把 `[("pen", 2), ("map", 1), ("pen", 3)]` 整理成字典，每种商品对应一个数量列表。再分别打印每种商品的总数。
 
-用列表套字典表示两名游客：姓名、积分、玩过项目列表。
+[核对两道题的解法](../appendices/appendix-e.md#第13章嵌套与结构化数据)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-13a--游客档案-">用列表套字典表示两名游客：姓名、积分、玩过项目列表。</summary>
 
 形如 `[{"name":"小明","score":80,"played":["过山车"]}, ...]`。列表管多人，字典管一人属性。
 
 </details>
 
----
-
-### 加练 13.B · 取深层数据 🟢
-
-给定 `visitors[0]["played"]` 是项目列表，怎样取第一个项目？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-13b--取深层数据-"><code>visitors[0]["played"]</code> 是空列表时，怎样显示“还没玩过”，避免直接取第一项？</summary>
 
-继续接索引：`visitors[0]["played"][0]`。每一层都要确认当前是列表还是字典。
+先把列表存成 `rides`。用 `if rides:` 判断非空后再取 `rides[0]`，否则显示“还没玩过”。
 
 </details>
 
----
-
-### 加练 13.C · 平均积分 🟡
-
-游客列表中每个字典都有 `score`，用循环计算平均积分。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-13c--平均积分-">每位游客都有积分。当天没有游客时，平均分应该怎样显示？</summary>
 
-遍历 visitors，累加 `v["score"]`，最后除以 `len(visitors)`。
+先检查名单是否为空。为空就显示“暂无数据”，有游客时才用总分除以人数。平均分为零和没有数据是两回事。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 13.1 — 读取嵌套里的字段** 🟢 Easy
+### 选做 13.1 · 读取嵌套里的字段 {#problem-13-1}
 
 给定 `students = [{"name":"小明","score":80}, {"name":"小红","score":95}]`。请打印第 2 个学生的名字，以及第 1 个学生的分数。
 
@@ -426,7 +409,7 @@ champion()
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 先按列表索引取字典，再按 key 取字段。注意索引从 0 起。
 
@@ -442,9 +425,7 @@ print(f"小明的分数：{students[0]['score']}")
 
 </details>
 
----
-
-**Problem 13.2 — 字典套列表：统计每组人数** 🟡 Medium
+### 选做 13.2 · 字典套列表：统计每组人数 {#problem-13-2}
 
 `roster = {"一组":["小明","小红"], "二组":["小刚","小美","阿强"], "三组":["小兰"]}`。请遍历打印每组人数，并算出全班总人数。
 
@@ -457,7 +438,7 @@ print(f"小明的分数：{students[0]['score']}")
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 外层 `items()` 拿组名和成员列表，内层 `len` 得人数，累加得总数。
 
@@ -476,9 +457,7 @@ print("全班共", total, "人")
 
 </details>
 
----
-
-**Problem 13.3 — 分别找出最高分游客和游玩项目最多的游客** 🟡 Medium
+### 选做 13.3 · 分别找出最高分游客和游玩项目最多的游客 {#problem-13-3}
 
 沿用第 13.1 节开头的 `visitors`：`[{"name":"小明","score":80,"played":["过山车","摩天轮"]}, {"name":"小红","score":95,"played":["碰碰车"]}, {"name":"小刚","score":60,"played":["过山车","碰碰车","摩天轮"]}]`。请分别找出"分数最高"和"玩项目最多"的游客名字。
 
@@ -489,7 +468,7 @@ print("全班共", total, "人")
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路**　遍历一次。每看一个人，都分别更新最高分和最多项目数。两个 `if` 独立判断，同一个人也可能同时领先。
 
@@ -519,9 +498,7 @@ print(f"玩得最多：{best_play}")
 
 </details>
 
----
-
-**Problem 13.4 — 🏆 Challenge：把游乐场档案导出成 JSON** 🏆 Challenge
+### 选做 13.4 · 把游乐场档案导出成 JSON {#problem-13-4}
 
 用本章"项目工坊"的 `visitors` 结构（或自建一个小例子），用 `json.dumps` 把它转成带中文、带缩进的 JSON 文本并打印；再用 `json.loads` 读回，验证能正确取回某个游客的分数。体会"程序里的嵌套数据 ⇄ 网络上的 JSON"这条桥。
 
@@ -540,7 +517,7 @@ print(f"玩得最多：{best_play}")
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 把数据装进一个顶层字典，用 `json.dumps(..., ensure_ascii=False, indent=2)` 转文本；`json.loads` 读回后按嵌套路径取值。
 

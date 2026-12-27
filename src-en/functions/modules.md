@@ -87,7 +87,7 @@ The project records a development dependency on pytest. The built-in tests in [C
 
 ## Practice
 
-1. Use `math` to calculate the circumference of a circle of radius 5. Show two decimal places.
-2. Draw three distinct visitor IDs from 1 through 10 and make the draw repeatable. How will you check that the IDs are distinct?
+1. **Circumference.** Use `math` to calculate the circumference of a circle of radius 5. Show two decimal places.
+2. **Repeat a draw.** Draw three distinct visitor IDs from 1 through 10 and make the draw repeatable. How will you check that the IDs are distinct?
 
 [Check both imports](../appendices/appendix-e.md#chapter-16)

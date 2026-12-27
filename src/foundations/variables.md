@@ -302,56 +302,39 @@ print("欢迎光临，玩得开心！")
 
 ---
 
-
 ## 随堂练习
 
-### 加练 2.A · 门票价格盒子 🟢
+1. **保存计算结果**　一趟车开 3 分钟。先把时长换算成秒并保存，再把分钟数改成 4。打印之前保存的秒数和重新算出的秒数。
+2. **合计票数**　订单里成人票的张数是字符串 `"12"`，儿童票的张数是整数 `3`。保留原值，输出 `15 tickets`。如果把 `3` 也改成字符串再相加，结果会怎样？
 
-创建变量 `ticket_price = 30`，再把它改成 35，最后打印“新票价：35”。
+[核对两道题的解法](../appendices/appendix-e.md#第2章变量与数据类型)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-2a--门票价格盒子-">票价从 30 涨到 35。怎样保存原价，让屏幕上同时显示新旧票价？</summary>
 
-先赋值 `ticket_price = 30`，再重新赋值 `ticket_price = 35`。变量盒子里的旧值会被新值替换。
+先写 `ticket_price = 30` 和 `old_price = ticket_price`，再写 `ticket_price = 35`。此时 `print(old_price, ticket_price)` 输出 `30 35`。
 
 </details>
 
----
-
-### 加练 2.B · 类型侦探 🟢
-
-判断下面值的类型：`100`、`3.5`、`"100"`、`True`。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-2b--类型侦探-">判断下面值的类型：<code>100</code>、<code>3.5</code>、<code>"100"</code>、<code>True</code>。</summary>
 
 依次是 `int`、`float`、`str`、`bool`。注意 `"100"` 有引号，是字符串，不是整数。
 
 </details>
 
----
-
-### 加练 2.C · 年龄加一岁 🟡
-
-用户输入年龄得到字符串 `age = "12"`。怎样算出明年年龄 13？
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-2c--年龄加一岁-">用户输入年龄得到字符串 <code>age = "12"</code>。怎样算出明年年龄 13？</summary>
 
 先转换：`age = int(age)`，再 `age + 1`。如果直接 `"12" + 1` 会类型错误。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-
----
-
-## Practice Problems
-
----
-
-**Problem 2.1 — 给书包贴标签** 🟢 Easy
+### 选做 2.1 · 给书包贴标签 {#problem-2-1}
 
 创建三个变量：`book`（书名，字符串）、`pages`（页数，整数）、`finished`（是否读完，布尔值），然后用 f-string 打印一句："《{book}》共 {pages} 页，读完了吗？{finished}"。
 
@@ -364,7 +347,7 @@ finished = False
 **输出示例** `《小王子》共 96 页，读完了吗？False`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 按类型选值，再用 f-string 把三个变量拼进一句话。
 
@@ -381,9 +364,7 @@ print(f"《{book}》共 {pages} 页，读完了吗？{finished}")
 
 </details>
 
----
-
-**Problem 2.2 — 单位换算小助手** 🟢 Easy
+### 选做 2.2 · 单位换算小助手 {#problem-2-2}
 
 用变量存"公里数"，算出对应的"米"和"厘米"并打印（1 公里 = 1000 米 = 100000 厘米）。
 
@@ -398,7 +379,7 @@ km = 3
 ```
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 把原始值存进 `km`，用算术算出衍生值，f-string 输出。
 
@@ -416,9 +397,7 @@ print(f"{km} 公里 = {centimeters} 厘米")
 
 </details>
 
----
-
-**Problem 2.3 — 修复类型错误** 🟡 Medium
+### 选做 2.3 · 修复类型错误 {#problem-2-3}
 
 下面代码会报错，请找出问题并改正，让它正确打印 `年龄之和：27`。
 
@@ -431,7 +410,7 @@ print("年龄之和：" + a + b)
 **输出示例** `年龄之和：27`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** `"13"` 是字符串，`14` 是数字，字符串和数字不能用 `+` 直接加（会报 `TypeError`）。需要先把 `a` 转成数字再相加；或者都用字符串拼。两种改法：
 
@@ -451,9 +430,7 @@ print("年龄之和：" + str(int(a) + b))   # int(a)=13，13+14=27，再转回 
 
 </details>
 
----
-
-**Problem 2.4 — 游乐场年龄分段（挑战）** 🏆 Challenge
+### 选做 2.4 · 游乐场年龄分段 {#problem-2-4}
 
 变量 `age` 存游客年龄。请用变量和 f-string 打印一句话：若 `age < 12` 显示"儿童票"，否则显示"标准票"。提示：这里会用到 `if` 判断（正式讲在第 6 章），但你可以先照下面样子写，体会"根据变量值选不同输出"的思路。
 
@@ -464,7 +441,7 @@ age = 10
 **输出示例** `年龄 10 → 儿童票`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 用 `if ... else ...` 比较 `age` 与 `12`，把结果存进变量 `ticket`，再打印。这是"条件判断"的雏形，第 6 章会正式拆开。
 

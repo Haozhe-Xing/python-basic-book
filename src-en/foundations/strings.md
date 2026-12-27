@@ -63,7 +63,7 @@ The checks read from left to right. If the length is wrong, `and` stops before l
 
 ## Practice
 
-1. Extract `"42"` from `"AB-042"` with one positive and one negative slice. Why would `code[-2]` be too short?
-2. Turn `"  blue  sky  "` into `"BLUE-SKY"` even if the gap contains several spaces. Try `split()` without a separator.
+1. **Slice a code.** Extract `"42"` from `"AB-042"` with one positive and one negative slice. Why would `code[-2]` be too short?
+2. **Normalize spaces.** Turn `"  blue  sky  "` into `"BLUE-SKY"` even if the gap contains several spaces. Try `split()` without a separator.
 
 [Open the string solutions](../appendices/appendix-e.md#chapter-3)

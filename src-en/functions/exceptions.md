@@ -64,7 +64,7 @@ The order protects later steps from invalid data. No failed attempt reaches the 
 
 ## Practice
 
-1. Add a `quit` command, ignoring case and surrounding spaces. Where should you check it so the user sees no error?
-2. Write `parse_score(text)` for whole numbers from 0 to 100. Distinguish malformed text from an out-of-range number and try both endpoints.
+1. **A clean exit.** Add a `quit` command, ignoring case and surrounding spaces. Where should you check it so the user sees no error?
+2. **Two failure modes.** Write `parse_score(text)` for whole numbers from 0 to 100. Distinguish malformed text from an out-of-range number and try both endpoints.
 
 [Review the two failure paths](../appendices/appendix-e.md#chapter-16a)

@@ -6,16 +6,13 @@
 
 # Chapter 0: 安装开发环境：Python + VS Code（Windows / Mac 分讲）
 
-本书的完整示例需要 **Python 3.10 或更高版本**。在交互解释器的 `>>>` 后输入 `17 // 4`，你会看到 `4`。保存成文件时写 `print(17 // 4)`，再运行文件。脚本里的计算结果要用 `print` 才会显示。
+想接着改摩天轮的票数，可以直接打开[第 1 章](hello-python.md)，在代码旁点**编辑**和**运行**。
 
-只想先试试语法，可以直接到下一章用在线编辑器。想把作品存在自己的电脑上，按操作系统挑一节读。遇到“找不到命令”，先核对当前窗口和命令名。
-
-[开篇导言](../) · [第1章 你好，Python！](hello-python.md)
+如果你想把程序保存在自己的电脑上，请安装 **Python 3.10 或更高版本**。这一章的目标是把同一个文件运行两次，第二次能看到自己改过的结果。
 
 ---
 
 ## 0.0 两条路怎么选
-你其实有两条路，先决定走哪条：
 
 <div style="text-align:center; margin:20px 0;">
 <svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
@@ -23,21 +20,21 @@
     <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4A6CF7"/></marker>
   </defs>
   <rect x="20" y="20" width="250" height="70" rx="8" fill="#e8ecff" stroke="#4A6CF7" stroke-width="2"/>
-  <text x="145" y="50" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">路 A：在线环境</text>
-  <text x="145" y="72" text-anchor="middle" font-size="13" fill="#64748b">浏览器打开即用，零安装</text>
+  <text x="145" y="50" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">路 A：在书中运行</text>
+  <text x="145" y="72" text-anchor="middle" font-size="13" fill="#64748b">试着改一行，再看输出</text>
   <rect x="330" y="20" width="250" height="70" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
   <text x="455" y="50" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">路 B：本地环境</text>
   <text x="455" y="72" text-anchor="middle" font-size="13" fill="#64748b">装好长期写代码 / 参赛</text>
   <line x1="270" y1="55" x2="328" y2="55" stroke="#4A6CF7" stroke-width="2" marker-end="url(#ar)"/>
   <text x="300" y="190" text-anchor="middle" font-size="13" fill="#64748b">建议：先用路 A 尝鲜，再回头走路 B</text>
 </svg>
-<p style="color:#888; font-size:0.9em; margin-top:6px;">两条路不冲突：在线先玩起来，本地环境随时再装。</p>
+<p>先试几行代码，等需要保存文件或画图时再安装。</p>
 </div>
 
-- **路 A（只想先学着玩）** → 直接用第 1 章的在线环境（Replit / Google Colab / 国内可访问的类似平台），**不用装任何东西**。
-- **路 B（想长期写、参加竞赛、用 VS Code）** → 先完成 0.1 的 VS Code 安装，再按 0.2（Windows）或 0.3（macOS）安装 Python。
+- **在书中运行**。网页版带有**运行**按钮的例子，可以在本页编辑、运行和重置。直接双击打开离线书页时，请用本地 Python 运行，或改用网页版。
+- **在电脑上运行**。要保存多个文件或用 `turtle` 画图，先看 0.1 的 VS Code 设置，再按系统选择 0.2（Windows）或 0.3（macOS）。
 
-> 💡 **要点** 装环境的目的只有一个——让你在自己的电脑上随时写、随时运行 Python。它**不是学编程的前提**，所以别被它卡住；卡住了就先走在线环境。
+> 做完本章，在电脑里找到刚才改过的文件，再次打开它。程序关掉之后，还能找回上次的修改，这就是保存文件的好处。
 
 ---
 
@@ -207,6 +204,8 @@ Python 验证成功后，回到上面的 [0.1 步骤 3](#01-先安装-vs-codewin
 | 算一下 | 在 `>>>` 后输入 `17 // 4`，应得 `4`。输入 `exit()` 退出 | 同左 |
 
 再把 `print(17 // 4)` 保存到 `check.py`，运行后也应看到 `4`。如果屏幕上一片空白，看看文件里是不是只写了 `17 // 4`。
+
+把 `17` 改成 `20`，保存后再运行。看到 `5`，就可以去[第 1 章](hello-python.md)了。后面的工具等到需要安装第三方库时再学。
 
 ![Windows 与 macOS 安装要点对比](../images/windows-vs-mac-install.svg)
 
@@ -391,7 +390,7 @@ uv run main.py
 
 | 概念 | 要点 | 为什么重要 |
 |------|------|------------|
-| 两条路 | 在线环境零安装；本地环境长期用 | 不被安装卡住，先跑起来最重要 |
+| 两条路 | 在书中试运行，或在本地保存文件 | 需要画图窗口时用本地 Python |
 | Windows 关键 | 试 `py -3` 和 `python` 的版本命令 | 选择能启动 Python 3.10 或更高版本的命令 |
 | macOS 关键 | 用 `python3 --version` 检测 Python 3 | `python` 可能不存在或指向其他用户环境 |
 | 验证三连 | 版本 / 交互 `>>>` / 打印测试 | 装没装好，三步走一遍就知道 |
@@ -399,8 +398,8 @@ uv run main.py
 
 ### 常见问题
 
-**Q1: 我能不能完全不装，一直用在线环境？**
-> A: 可以。在线环境足够学完本书大部分内容。只有想认真长期写、参加竞赛、用 VS Code 的智能提示时，本地环境才更舒服。
+**哪些练习需要先安装？**
+> 看到**运行**按钮就可以直接在书页里试。练习保存文件、读写项目目录或打开海龟画图窗口时，请使用自己的电脑。
 
 **Q2: 从 Microsoft Store 装的可以用吗？**
 > A: 可以。先确认启动的是解释器。能用合适的版本运行 `hello.py` 就可以继续。如果只打开了商店，按 0.2 检查别名和运行时。
@@ -413,48 +412,40 @@ uv run main.py
 
 ### 延伸阅读
 
-- **[Chapter 1: 你好，Python！](hello-python.md)** 会让你用刚装好的环境（或在线环境）跑出第一行 `print` 和第一幅海龟画。
+- [第 1 章](hello-python.md)先在书中练习 `print`，再用本地 Python 画出一个正方形。
 - **第四篇 · 模块与标准库** 正式讲用 `uv` 管理第三方库，并带你用别人写好的"积木"；`python -m pip` 只作为旧项目兼容方式说明。
 - **第六篇 · 下一步去哪？** 会给出竞赛、AI、Web 等多条路线，那时本地环境就是你的主战场。
 
 ---
 
-
 ## 随堂练习
 
-### 加练 0.A · 帮同学选路线 🟢
+1. **验证一次修改**　把两行代码存为 `sign.py`，让第一行输出 `Open`，第二行输出 `9`。怎样只改一个数字，就能确认自己运行的是刚保存的文件？
+2. **找到运行的文件**　编辑器里写的是 `Gate B`，终端却还在显示 `Gate A`。先怀疑文件没保存，再怀疑运行了别的同名文件。你会分别怎么查？
 
-同学说：“我只想今天先跑一段 Python，不想安装。”请你建议他走在线环境还是本地环境，并说明原因。
+[核对两道题的解法](../appendices/appendix-e.md#第0章安装开发环境python--vs-codewindows--mac-分讲)
+
+**快速自测**
 
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-0a--帮同学选路线-">同学想先试一行 <code>print</code>，随后要把作品保存成 <code>.py</code> 文件。两步各用哪种环境？</summary>
 
-建议先走在线环境。原因：不用安装，浏览器打开就能跑；等确定长期学习后，再回头装本地环境。
+先在书中点**运行**检查输出。再把代码复制到本地编辑器，保存为 `.py` 文件，在终端运行。
 
 </details>
 
----
-
-### 加练 0.B · PATH 迷路修复 🟡
-
-Windows 上输入 `python` 提示“不是内部或外部命令”。你会再试哪条命令？根据结果决定下一步。
-
 <details>
-<summary>💡 提示 / 答案要点</summary>
+<summary id="加练-0b--path-迷路修复-">Windows 上输入 <code>python</code> 提示“不是内部或外部命令”。你会再试哪条命令？根据结果决定下一步。</summary>
 
 在新终端试 `py -3 --version`。版本满足要求就用 `py -3`。若也找不到，检查是否安装了运行时、别名是否可用。使用传统安装器时再核对 PATH 选项。
 
 </details>
 
----
+## 选做题 {#practice-problems}
 
-## Practice Problems
+前两题在本地完成。还没安装 Python，可以先读第三题，看看命令、解释器和文件夹分别会影响什么。
 
-做完这几题，确认你的环境真的能用了。
-
----
-
-**Problem 0.1 — 查看你的 Python 版本** 🟢 Easy
+### 选做 0.1 · 查看你的 Python 版本 {#problem-0-1}
 
 在终端（Windows 用 `cmd`，Mac 用"终端"）输入版本命令，把看到的版本号写下来。
 
@@ -473,15 +464,13 @@ python3 --version
 **输出示例** `Python 3.12.1`（具体数字看你装的版本）
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 写下命令和它显示的版本。Python 3.10 或更高版本符合本书要求。较低版本也会显示版本号，但不能直接运行后面的全部类型提示示例。
 
 </details>
 
----
-
-**Problem 0.2 — 打印一句问候** 🟢 Easy
+### 选做 0.2 · 打印一句问候 {#problem-0-2}
 
 在 VS Code（或在线环境）新建 `hello.py`，写入下面代码并运行，把输出抄下来。
 
@@ -492,7 +481,7 @@ print("你好，Python！")
 **输出示例** `你好，Python！`
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 验证"写文件 → 运行 → 看到输出"这条完整链路通不通。
 
@@ -506,9 +495,7 @@ print("你好，Python！")   # 运行时，引号里的内容会被原样打印
 
 </details>
 
----
-
-**Problem 0.3 — 排障：三个新手现场** 🟡 Medium
+### 选做 0.3 · 排查命令、解释器与工作区设置 {#problem-0-3}
 
 下面三位同学都卡住了。请分别说出**最可能的原因**和你建议的**下一步动作**（不用真的重做一遍，先在纸上写出判断）。
 
@@ -517,7 +504,7 @@ print("你好，Python！")   # 运行时，引号里的内容会被原样打印
 3. 同学说自己"完全按教程走了 `uv run main.py`"，但 VS Code 左侧从头到尾都**没有出现过 `.venv` 文件夹**。
 
 <details>
-<summary>💡 展开参考解答</summary>
+<summary>查看参考解答</summary>
 
 **思路** 这三题对应的正是本章最容易踩的三个坑——PATH、解释器、项目工作区。
 

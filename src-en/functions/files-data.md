@@ -82,7 +82,7 @@ A missing file can be normal before the first save. Invalid JSON in an existing 
 
 ## Practice
 
-1. Add a third record whose name contains a comma. Predict which line of CSV needs quotes and run the equality check.
-2. Write a loader that returns an empty list only when its JSON file is missing. Explain how you would test an existing file containing the three characters `bad`.
+1. **Commas in names.** Add `{"name": "River, Sam", "score": 9}` as the third record. Predict which names need quotes in the CSV file and run the equality check.
+2. **Missing or invalid.** Write a loader that returns an empty list if the JSON file is missing and otherwise parses its contents. Explain how you would test an existing file containing the three characters `bad`.
 
 [Review the file solutions](../appendices/appendix-e.md#chapter-16b)
